@@ -1,8 +1,22 @@
 const $ = (selector) => document.querySelector(selector)
 const labels =
   document.documentElement.lang === 'en'
-    ? { play: 'Play overview video', pause: 'Pause overview video', copied: 'Copied', selected: 'Selected' }
-    : { play: '播放总览视频', pause: '暂停总览视频', copied: '已复制', selected: '已选中' }
+    ? {
+        play: 'Play overview video',
+        pause: 'Pause overview video',
+        playGrid: 'Play the robot comparison',
+        pauseGrid: 'Pause the robot comparison',
+        copied: 'Copied',
+        selected: 'Selected',
+      }
+    : {
+        play: '播放总览视频',
+        pause: '暂停总览视频',
+        playGrid: '播放九宫格对比视频',
+        pauseGrid: '暂停九宫格对比视频',
+        copied: '已复制',
+        selected: '已选中',
+      }
 
 const main = $('#main-video'),
   head = $('#head')
@@ -22,18 +36,25 @@ for (const button of tasks) {
 }
 
 const overview = $('#overview-film')
+const sceneFilm = $('#scene-film')
 const playVideo = (v) =>
   v.play().catch((err) => {
-    if (v !== overview && err.name !== 'AbortError') v.controls = true
+    if (v !== overview && v !== sceneFilm && err.name !== 'AbortError') v.controls = true
   })
-const toggle = $('#playback')
-toggle.onclick = () => (overview.paused ? playVideo(overview) : overview.pause())
-function updatePlaybackLabel() {
-  toggle.setAttribute('aria-label', overview.paused ? labels.play : labels.pause)
+function bindPlayback(video, button, playLabel, pauseLabel) {
+  button.onclick = () => {
+    if (video.paused) {
+      loadVideo(video)
+      playVideo(video)
+    } else video.pause()
+  }
+  const updateLabel = () => button.setAttribute('aria-label', video.paused ? playLabel : pauseLabel)
+  video.addEventListener('play', updateLabel)
+  video.addEventListener('pause', updateLabel)
+  updateLabel()
 }
-overview.addEventListener('play', updatePlaybackLabel)
-overview.addEventListener('pause', updatePlaybackLabel)
-updatePlaybackLabel()
+bindPlayback(overview, $('#playback'), labels.play, labels.pause)
+bindPlayback(sceneFilm, $('#scene-playback'), labels.playGrid, labels.pauseGrid)
 
 const wrists = [...document.querySelectorAll('.views video')].slice(1)
 const sync = () =>
@@ -67,6 +88,7 @@ const preload = new IntersectionObserver(
   },
   { rootMargin: '300px 0px' },
 )
+preload.observe(sceneFilm)
 preload.observe(head)
 preload.observe(main)
 
@@ -74,7 +96,7 @@ preload.observe(main)
 const visible = new Set(),
   pausedByViewer = new Set(),
   automaticPause = new WeakSet()
-const films = [overview, head, main]
+const films = [overview, sceneFilm, head, main]
 function refresh() {
   for (const v of films) {
     if (visible.has(v) && !document.hidden) {

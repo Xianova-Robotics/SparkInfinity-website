@@ -289,8 +289,7 @@ h3 {
 .views,
 .hands,
 .comparison,
-.results,
-.scenes {
+.results {
   display: grid;
   align-items: center;
 }
@@ -326,18 +325,34 @@ h3 {
   margin-top: 14px;
 }
 .scenes {
-  grid-template-columns: 59px repeat(3, 1fr);
+  display: grid;
+  grid-template-columns: 59px minmax(0, 1fr);
   gap: 10px;
   max-width: 995px;
   margin: auto;
   font-size: 16px;
   text-align: center;
 }
-.scenes img {
-  aspect-ratio: 1.18;
-  object-fit: cover;
-  border-radius: 5px;
-  object-position: center 30%;
+/* Align the labels with the 18 px gutters in the 1788 × 1524 film. */
+.scene-columns {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: calc(100% * 18 / 1788);
+}
+.scene-rows {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  row-gap: calc(100% * 18 / 1524);
+  align-items: center;
+  line-height: 1.2;
+}
+.scene-player {
+  position: relative;
+}
+#scene-film {
+  height: auto;
+  background: white;
 }
 .hands {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -634,10 +649,7 @@ pre {
   .scenes {
     font-size: 12px;
     gap: 4px;
-    grid-template-columns: 40px repeat(3, 1fr);
-  }
-  .scenes img {
-    aspect-ratio: 1.08;
+    grid-template-columns: 40px minmax(0, 1fr);
   }
   .hands {
     grid-template-columns: repeat(3, 1fr);
@@ -722,12 +734,14 @@ pre {
   aspect-ratio: 1920/736;
   border-radius: 9px;
 }
-#playback {
+#playback,
+#scene-playback {
   position: absolute;
   inset: 0;
   border-radius: 9px;
 }
-#playback:focus-visible {
+#playback:focus-visible,
+#scene-playback:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -840,7 +854,7 @@ html:lang(en) .prose {
   line-height: 1.75;
 }
 html:lang(en) .scenes {
-  grid-template-columns: 85px repeat(3, minmax(0, 1fr));
+  grid-template-columns: 85px minmax(0, 1fr);
 }
 html:lang(en) .playlist button {
   gap: 8px;
@@ -864,7 +878,7 @@ h2,
 }
 @media (max-width: 680px) {
   html:lang(en) .scenes {
-    grid-template-columns: 60px repeat(3, minmax(0, 1fr));
+    grid-template-columns: 60px minmax(0, 1fr);
     font-size: 11px;
   }
   html:lang(en) .hands figcaption,

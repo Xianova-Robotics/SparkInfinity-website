@@ -15,7 +15,7 @@
     <link rel="alternate" hreflang="en" href="../en/" />
     <link rel="alternate" hreflang="zh-Hans" href="../zh/" />
     <link rel="alternate" hreflang="x-default" href="../" />
-    <link rel="stylesheet" href="../assets/site.css?v=3" />
+    <link rel="stylesheet" href="../assets/site.css?v=4" />
   </head>
   <body>
     <svg style="display: none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -164,25 +164,27 @@
             One pencil case transfer yields nine layouts across three robots and three environments.
           </p>
           <div class="scenes" id="scenes">
-            <div></div>
-            <b>AlphaBot2</b><b>PaXini T21</b><b>O1</b><strong>Kitchen</strong
-            ><img loading="lazy" src="../assets/demo/mix00b.png" alt="AlphaBot2 in a kitchen" /><img
-              loading="lazy"
-              src="../assets/demo/01b.png"
-              alt="PaXini T21 in a kitchen"
-            /><img loading="lazy" src="../assets/demo/02b.png" alt="O1 in a kitchen" /><strong
-              >Living room</strong
-            ><img loading="lazy" src="../assets/demo/mix10a.png" alt="AlphaBot2 in a living room" /><img
-              loading="lazy"
-              src="../assets/demo/11a.png"
-              alt="PaXini T21 in a living room"
-            /><img loading="lazy" src="../assets/demo/mix12a.png" alt="O1 in a living room" /><strong
-              >Workshop</strong
-            ><img loading="lazy" src="../assets/demo/mix20j.png" alt="AlphaBot2 in a workshop" /><img
-              loading="lazy"
-              src="../assets/demo/21acool.png"
-              alt="PaXini T21 in a workshop"
-            /><img loading="lazy" src="../assets/demo/mix22a.png" alt="O1 in a workshop" />
+            <div class="scene-columns">
+              <b>AlphaBot2</b><b>PaXini T21</b><b>O1</b>
+            </div>
+            <div class="scene-rows">
+              <strong>Kitchen</strong><strong>Living room</strong><strong>Workshop</strong>
+            </div>
+            <div class="scene-player">
+              <video
+                id="scene-film"
+                data-src="../assets/demo/generalization.mp4"
+                poster="../assets/demo/generalization.jpg"
+                preload="none"
+                width="1788"
+                height="1524"
+                muted
+                loop
+                playsinline
+                aria-label="Nine synchronized pencil case transfers. Columns show robots and rows show environments."
+              ></video>
+              <button id="scene-playback" aria-label="Play the robot comparison" aria-controls="scene-film"></button>
+            </div>
           </div>
           <p class="foot">
             <a href="../assets/papers/main_en.pdf#page=9" target="_blank" rel="noopener">Figure 5 ↗</a> In
@@ -437,6 +439,6 @@
         </section>
       </div>
     </main>
-    <script src="../assets/site.js?v=3"></script>
+    <script src="../assets/site.js?v=4"></script>
   </body>
 </html>

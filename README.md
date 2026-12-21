@@ -11,7 +11,7 @@ Project page for *SparkInfinity: Large-Scale Synthesis of Cross-Embodiment Robot
 - `assets/site.css` and `assets/site.js` provide the shared layout, video controls, task selector, results chart and citation copy button.
 - `assets/overview.mp4` and `assets/overview.jpg` are the 15-second opening film and poster. The three synchronized columns show the original human camera orientation, simulation and robot execution.
 - `assets/tasks/` contains the six original task videos and their posters. Each language page sets the playlist labels and video paths.
-- `assets/demo/` contains the scene gallery and synchronized head and wrist camera clips. The multi-view and task players load as they approach the viewport.
+- `assets/demo/` contains the synchronized 3 × 3 comparison (`generalization.mp4` and its poster) and the head and wrist camera clips. Both languages share one video with localized HTML labels. The comparison, multi-view and task players load as they approach the viewport.
 - `assets/figures/`, `assets/hands/` and `assets/results/` contain the architecture diagram, end-effector renders, comparison images and localized result tables. Keep the chart and CSV values consistent with the reports in `assets/papers/`.
 - `assets/fonts/` contains Lato and its license.
 

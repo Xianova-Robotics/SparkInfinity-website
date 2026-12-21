@@ -12,7 +12,7 @@
     <link rel="alternate" hreflang="en" href="../en/" />
     <link rel="alternate" hreflang="zh-Hans" href="../zh/" />
     <link rel="alternate" hreflang="x-default" href="../" />
-    <link rel="stylesheet" href="../assets/site.css?v=3" />
+    <link rel="stylesheet" href="../assets/site.css?v=4" />
   </head>
   <body>
     <svg style="display: none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -140,23 +140,27 @@
           <h2>一次演示，多种合成结果</h2>
           <p class="sub">同一条笔盒搬运演示，生成三款机器人在三种环境下的九种操作布局。</p>
           <div class="scenes" id="scenes">
-            <div></div>
-            <b>AlphaBot2</b><b>PaXini T21</b><b>O1</b><strong>厨房</strong
-            ><img loading="lazy" src="../assets/demo/mix00b.png" alt="厨房中的AlphaBot2" /><img
-              loading="lazy"
-              src="../assets/demo/01b.png"
-              alt="厨房中的PaXini T21"
-            /><img loading="lazy" src="../assets/demo/02b.png" alt="厨房中的O1" /><strong>客厅</strong
-            ><img loading="lazy" src="../assets/demo/mix10a.png" alt="客厅中的AlphaBot2" /><img
-              loading="lazy"
-              src="../assets/demo/11a.png"
-              alt="客厅中的PaXini T21"
-            /><img loading="lazy" src="../assets/demo/mix12a.png" alt="客厅中的O1" /><strong>工作间</strong
-            ><img loading="lazy" src="../assets/demo/mix20j.png" alt="工作间中的AlphaBot2" /><img
-              loading="lazy"
-              src="../assets/demo/21acool.png"
-              alt="工作间中的PaXini T21"
-            /><img loading="lazy" src="../assets/demo/mix22a.png" alt="工作间中的O1" />
+            <div class="scene-columns">
+              <b>AlphaBot2</b><b>PaXini T21</b><b>O1</b>
+            </div>
+            <div class="scene-rows">
+              <strong>厨房</strong><strong>客厅</strong><strong>工作间</strong>
+            </div>
+            <div class="scene-player">
+              <video
+                id="scene-film"
+                data-src="../assets/demo/generalization.mp4"
+                poster="../assets/demo/generalization.jpg"
+                preload="none"
+                width="1788"
+                height="1524"
+                muted
+                loop
+                playsinline
+                aria-label="九组笔盒搬运动作同步播放，每列对应一款机器人，每行对应一种场景。"
+              ></video>
+              <button id="scene-playback" aria-label="播放九宫格对比视频" aria-controls="scene-film"></button>
+            </div>
           </div>
           <p class="foot">
             <a href="../assets/papers/main_zh.pdf#page=9" target="_blank" rel="noopener">论文图 5 ↗</a
@@ -411,6 +415,6 @@
         </section>
       </div>
     </main>
-    <script src="../assets/site.js?v=3"></script>
+    <script src="../assets/site.js?v=4"></script>
   </body>
 </html>

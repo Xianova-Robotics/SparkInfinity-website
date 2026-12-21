@@ -8,12 +8,15 @@ Project page for *SparkInfinity: Large-Scale Synthesis of Cross-Embodiment Robot
 
 - `index.html` selects Chinese for a Chinese browser locale and English otherwise. Share the language-specific links for a fixed language.
 - `en/index.html` and `zh/index.html` are independent static documents. Keep section IDs and task order consistent. Each report uses its own PDF page numbers.
-- `assets/site.css` and `assets/site.js` provide shared layout, previews, playback and language switching.
-- `assets/tasks/` holds the posters, short previews and full videos. Each film's four start times are in seconds in its `data-times` attribute.
-- `assets/demo/`, `robots/`, `figures/`, `replay/` and `papers/` hold the demonstration, robot renders, paper figures, hardware frames and reports. Lato fonts and their license are in `assets/fonts/`.
+- `assets/site.css` and `assets/site.js` provide the shared layout, video controls, task selector, results chart and citation copy button.
+- `assets/overview.mp4` and `assets/overview.jpg` are the 15-second opening film and poster. The three synchronized columns show the original human camera orientation, simulation and robot execution.
+- `assets/tasks/` contains the six original task videos and their posters. Each language page sets the playlist labels and video paths.
+- `assets/demo/` contains the scene gallery and synchronized head and wrist camera clips. The multi-view and task players load as they approach the viewport.
+- `assets/figures/`, `assets/hands/` and `assets/results/` contain the architecture diagram, end-effector renders, comparison images and localized result tables. Keep the chart and CSV values consistent with the reports in `assets/papers/`.
+- `assets/fonts/` contains Lato and its license.
 
 ## Preview and deployment
 
-Open either language's HTML file directly or serve the repository with a static server that supports HTTP byte ranges for video seeking. For example, run `npx --yes http-server . -p 8080 -c-1` and visit `http://localhost:8080/zh/` or `http://localhost:8080/en/`.
+Serve the repository with a static server that supports HTTP byte ranges for video seeking. Run `npx --yes http-server . -p 8080 -c-1` and visit [Chinese](http://localhost:8080/zh/) or [English](http://localhost:8080/en/).
 
-GitHub Pages serves the root of `main`. The site has no build step. Keep links relative to support the project subdirectory. Verify both language pages, PDF links and video chapters after changes.
+GitHub Pages serves the root of `main` without a build step. Keep links relative to support the project subdirectory. Check both languages on mobile and desktop, including the opening loop, task switching, synchronized views, report links and CSV downloads.

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 126 126" role="img" aria-label="SparkInfinity"><title>SparkInfinity</title><defs>
+<linearGradient id="spark" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#2d38d4"/><stop offset="1" stop-color="#0797ef"/></linearGradient>
+<linearGradient id="shift" x1="0" x2=".85" y1=".5" y2=".3"><stop stop-color="#0649bd"/><stop offset="1" stop-color="#05bfa8"/></linearGradient>
+</defs><g transform="translate(9 6) skewX(-5)" ><path d="M111 4H58C36 4 22 11 9 28L-1 42H19L10 54H41L59 33Q65 26 79 26H95Z" fill="url(#spark)" /><g transform="rotate(180 55 58)" ><path d="M111 4H58C36 4 22 11 9 28L-1 42H19L10 54H41L59 33Q65 26 79 26H95Z" fill="url(#shift)" /></g><path d="M84 34C83 40 78 46 73 51L39 82H20L42 57L60 38Q64 34 71 34Z" fill="#102445" /><g transform="translate(99 44) scale(0.875)" ><path d="M0 -16 Q2 -2 16 0 Q2 2 0 16 Q-2 2 -16 0 Q-2 -2 0 -16Z" fill="#ff8628" /></g></g></svg>

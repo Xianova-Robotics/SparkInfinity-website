@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparkInfinity: Large-Scale Synthesis of Cross-Embodiment Robotic Dexterous Manipulation Data from Human Visuo-Tactile Demonstrations</title>
+  <meta name="description" content="SparkInfinity turns visuo-tactile demonstrations into robot manipulation data. Explore cross-embodiment synthesis, paired simulations and open-loop replay on hardware.">
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5m-10 5h6m-6 4h5"/></symbol>
+  <symbol id="lang" viewBox="0 0 24 24"><path d="M2 5h13M8 2v3m4 0C10 12 6 15 2 17m2-9 7 7m1 6 5-13 5 13m-8-4h6"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+</svg>
+<main>
+  <div class="language" aria-label="Language">
+    <strong aria-current="page">EN</strong><span aria-hidden="true">/</span><a lang="zh-Hans" hreflang="zh-Hans" href="../zh/">中文</a>
+  </div>
+  <header class="paper-title">
+    <h1>
+      <img src="../assets/brand.svg" alt="SparkInfinity" class="wordmark">
+      <span>Large-Scale Synthesis of <span class="term">Cross-Embodiment</span></span>
+      <span>Robotic Dexterous Manipulation Data</span>
+      <span>from Human <span class="term">Visuo-Tactile</span> Demonstrations</span>
+    </h1>
+    <p class="authors">SparkInfinity Technical Report Team<sup>1,2</sup></p>
+    <p class="institutions">
+      <a href="https://www.xianova.ai" target="_blank" rel="noopener"><sup>1</sup> Xianova Robotics</a>
+      <a href="https://paxini.com" target="_blank" rel="noopener"><sup>2</sup> PaXini AI</a>
+    </p>
+    <div class="resources">
+      <a href="../assets/papers/main_en.pdf" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper</a>
+      <a href="../assets/papers/main_zh.pdf" target="_blank" rel="noopener" lang="zh-CN"><svg><use href="#lang"/></svg>中文报告</a>
+      <a href="#tasks"><svg><use href="#video"/></svg>Videos</a>
+      <a href="#citation"><svg><use href="#code"/></svg>BibTeX</a>
+    </div>
+  </header>
+
+  <section id="tasks" aria-label="Real-world manipulation videos">
+    <div class="task-videos">
+      <a class="film" href="../assets/tasks/pour.mp4" data-times="0 10.9 21.7 35.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/pour.jpg" src="../assets/tasks/pour-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:48</span>
+        </span>
+        <strong>Pouring dish soap</strong>
+        <span class="description">Position the cup, then tilt the bottle.</span>
+      </a>
+      <a class="film" href="../assets/tasks/cap.mp4" data-times="0 29.1 58.1 89.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/cap.jpg" src="../assets/tasks/cap-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>1:41</span>
+        </span>
+        <strong>Unscrewing a bottle cap</strong>
+        <span class="description">Hold the bottle steady while twisting the cap.</span>
+      </a>
+      <a class="film" href="../assets/tasks/tube.mp4" data-times="0 11.7 24.5 38.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/tube.jpg" src="../assets/tasks/tube-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:47</span>
+        </span>
+        <strong>Inserting a test tube</strong>
+        <span class="description">Turn the tube upright and align it with the rack.</span>
+      </a>
+      <a class="film" href="../assets/tasks/fruit.mp4" data-times="0 10.1 20.1 40.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/fruit.jpg" src="../assets/tasks/fruit-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>1:15</span>
+        </span>
+        <strong>Packing fruit</strong>
+        <span class="description">Place differently shaped fruit in a basket.</span>
+      </a>
+      <a class="film" href="../assets/tasks/spatula.mp4" data-times="0 7.3 14.3 21.9" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/spatula.jpg" src="../assets/tasks/spatula-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:29</span>
+        </span>
+        <strong>Moving a spatula</strong>
+        <span class="description">Grasp a narrow handle and move the utensil.</span>
+      </a>
+      <a class="film" href="../assets/tasks/carton.mp4" data-times="0 9.7 19.1 28.5" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/carton.jpg" src="../assets/tasks/carton-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:38</span>
+        </span>
+        <strong>Transferring a juice carton</strong>
+        <span class="description">Lift the carton and set it down upright.</span>
+      </a>
+    </div>
+    <div class="film-note">
+      <p><b>Real-world manipulation.</b> Open a video to follow the human demonstration, simulation and robot execution.</p>
+      <button type="button" id="previews" hidden>Play previews</button>
+    </div>
+  </section>
+
+  <section id="abstract" class="text">
+    <h2>Abstract</h2>
+    <p>Collecting manipulation data by teleoperation is costly when robot hardware and environments change. Can a single human grasp serve as a reference for robots with different hands, arm lengths and workspaces?</p>
+    <p>We present <strong>SparkInfinity</strong>, a system that separates the physics of a grasp from the motion of the robot carrying it out. We combine glove measurements with multi-view video to reconstruct finger contacts and object motion. We then verify the grasp in simulation for a chosen hand or gripper. Keeping the resulting hand–object motion fixed lets us adapt the arms and torso to new robots and table layouts.</p>
+    <p>Across 80 demonstrations and four dexterous hands, tactile guidance raises simulated execution success from <b>58.75% to 81.25%</b>. The report also examines open-loop replay on a physical dual-arm robot across five tabletop tasks.</p>
+  </section>
+
+  <section id="demo">
+    <h2>One Demonstration, Multiple Robots</h2>
+    <p class="text">A person picks up a pencil case and moves it across a table. The same recording supplies the reference for three of the nine simulated layouts in <a href="../assets/papers/main_en.pdf#page=9" target="_blank" rel="noopener">Figure 5</a>.</p>
+    <div class="transfer">
+      <figure><video id="glove" controls muted playsinline preload="metadata" poster="../assets/demo/glove.jpg" src="../assets/demo/glove.mp4" aria-label="PaXini Ex2 glove demonstration"></video><figcaption>Human demonstration <span>PaXini Ex2</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/demo/mix00b.png" alt="AlphaBot2 in the kitchen"><figcaption>AlphaBot2 <span>Kitchen</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/demo/11a.png" alt="PaXini T21 in the living room"><figcaption>PaXini T21 <span>Living room</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/demo/mix22a.png" alt="O1 in the workshop"><figcaption>O1 <span>Workshop</span></figcaption></figure>
+    </div>
+    <figure class="views">
+      <div class="grid">
+        <figure><video id="head" controls muted playsinline preload="metadata" src="../assets/demo/39head.mp4" poster="../assets/demo/39head.jpg" aria-label="O1 head view, controls all three cameras"></video><figcaption>Head camera</figcaption></figure>
+        <figure><video muted playsinline preload="metadata" src="../assets/demo/39left_wrist.mp4" poster="../assets/demo/39left_wrist.jpg" aria-label="Left wrist camera"></video><figcaption>Left wrist</figcaption></figure>
+        <figure><video muted playsinline preload="metadata" src="../assets/demo/39right_wrist.mp4" poster="../assets/demo/39right_wrist.jpg" aria-label="Right wrist camera"></video><figcaption>Right wrist</figcaption></figure>
+      </div>
+      <figcaption><b>Synchronized robot views.</b> Play or scrub the head camera to follow the same instant at both wrists. This kitchen sequence uses O1 with Sharpa Wave hands.</figcaption>
+    </figure>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <h3>Physical retargeting with tactile guidance</h3>
+    <p class="text">An Ex2 glove records which fingers touch the object and when. Multi-view cameras recover the object trajectory. We map contact onto a MANO hand and use it to guide the robot fingers as they move a freely simulated object. We save the wrist, finger and object trajectories together after checking the execution.</p>
+    <figure class="plate">
+      <img loading="lazy" src="../assets/figures/fig2_phase1_source.png" alt="The glove demonstration is reconstructed on MANO, transferred to robot hands and checked in simulation.">
+      <figcaption><a target="_blank" rel="noopener" href="../assets/papers/main_en.pdf#page=7">Figure 3.</a> The first phase produces a verified hand–object trajectory for each target end effector.</figcaption>
+    </figure>
+    <h3>Cross-embodiment adaptation with BodyFit</h3>
+    <p class="text">A reachable grasp for one robot can lie beyond another robot’s arm span. BodyFit selects layouts within each robot’s workspace and adjusts the waist and arms while preserving the verified hand–object interaction. Each accepted motion yields synchronized images, camera poses and joint states.</p>
+    <figure class="plate">
+      <img loading="lazy" src="../assets/figures/fig3_phase2_bodyfit.png" alt="BodyFit adapts the upper body to a range of reachable tabletop layouts.">
+      <figcaption><a target="_blank" rel="noopener" href="../assets/papers/main_en.pdf#page=8">Figure 4.</a> The second phase reuses the interaction across robot bodies and layouts.</figcaption>
+    </figure>
+    <h3>Across six robot bodies</h3>
+    <figure class="teaser">
+    <div class="grid robots">
+      <figure><img loading="lazy" src="../assets/robots/G1.png" alt="Unitree G1 lifting a white container in a kitchen"><figcaption>Unitree G1 <span>XHand1</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/L7.png" alt="Robotera L7 holding a basket by its handle"><figcaption>Robotera L7 <span>Sharpa Wave</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/A3.png" alt="AGIBOT A3 grasping a pink bottle"><figcaption>AGIBOT A3 <span>XHand1</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/AlphaBot2.png" alt="AlphaBot2 using a parallel gripper to handle a bottle"><figcaption>AlphaBot2 <span>AG2F120S</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/T21.png" alt="PaXini T21 grasping a red ball"><figcaption>PaXini T21 <span>DexH13</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/O1.png" alt="O1 reaching for a pear on a workshop table"><figcaption>O1 <span>DexH13</span></figcaption></figure>
+    </div>
+    <figcaption><b>Cross-embodiment synthesis.</b> Six simulated robots perform different tabletop tasks derived from human visuo-tactile demonstrations.</figcaption>
+    </figure>
+  </section>
+
+  <section id="experiments">
+    <h2>Experiments</h2>
+    <h3>How much does touch improve a grasp?</h3>
+    <p class="text">Our <a target="_blank" rel="noopener" href="../assets/papers/main_en.pdf#page=11">benchmark</a> contains 80 two- and three-finger grasps across 56 object categories, split evenly between left and right hands. Each demonstration runs with and without tactile guidance on four dexterous hands, giving 320 pairs and 640 simulations. To pass, the execution must complete the full trajectory with valid states, meet stability checks and keep the object position error below 10 cm at every saved frame.</p>
+    <p class="text">In MANO fitting, weighting the active pads reduces their mean position residual against the calibrated glove targets from 0.259 to 0.148 mm. The mean over all valid pads increases slightly, from 0.366 to 0.377 mm.</p>
+    <div class="results">
+      <table>
+        <caption>Simulated execution success</caption>
+        <thead><tr><th scope="col">Hand</th><th scope="col">Tactile off</th><th scope="col">Tactile on</th><th scope="col">Gain</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">XHand1</th><td>72.50%</td><td>91.25%</td><td>+18.75 pp</td></tr>
+          <tr><th scope="row">Sharpa Wave</th><td>82.50%</td><td>96.25%</td><td>+13.75 pp</td></tr>
+          <tr><th scope="row">PaXini DexH13</th><td>38.75%</td><td>66.25%</td><td>+27.50 pp</td></tr>
+          <tr><th scope="row">WUJI</th><td>41.25%</td><td>71.25%</td><td>+30.00 pp</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Overall</th><td>58.75%</td><td>81.25%</td><td>+22.50 pp</td></tr></tfoot>
+      </table>
+      <p class="note">Success increased from 188 to 260 of 320 executions. Gains are in percentage points (pp).</p>
+    </div>
+    <p class="text">During the replay interval shared by each pair, the fraction of contacts reproduced by the same finger within 20 mm rose from <b>21.9% to 42.8%</b>. The average longest interruption in a pinch fell from <b>768 to 388 ms</b>. See the <a href="../assets/papers/main_en.pdf#page=13" target="_blank" rel="noopener">per-hand results in Figure 7</a>.</p>
+    <figure class="plate cases">
+      <img loading="lazy" src="../assets/figures/fig8_tactile_cases.png" alt="Four paired comparisons of MANO and robot contacts on a storage bin, milk carton, cucumber and detergent jug.">
+      <figcaption><a href="../assets/papers/main_en.pdf#page=14" target="_blank" rel="noopener">Figure 8.</a> Small changes in the reconstructed hand can change which robot fingers make contact. Each pair shows the same instant with tactile guidance off and on.</figcaption>
+    </figure>
+  </section>
+
+  <section id="hardware">
+    <h2>Real-World Replay</h2>
+    <p class="text">We replay arm and finger commands at 30 Hz on a dual-arm Tianji Marvin with two XHand1 hands. After aligning the initial object layout, the robot executes the trajectory open loop without visual or tactile feedback. The five examples from the report are qualitative. The <a href="#tasks">video gallery</a> also shows test tube insertion and fruit packing.</p>
+    <figure>
+      <div class="matrix">
+        <div class="headings" aria-hidden="true"><b>Task</b><b>Human demo</b><b>Simulation</b><b>Contact</b><b>Action</b><b>Release</b></div>
+        <div class="task">
+          <strong>Spatula transfer</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-0.png" alt="Spatula transfer · Human demo"><figcaption>Human demo</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-1.png" alt="Spatula transfer · Simulation"><figcaption>Simulation</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-2.png" alt="Spatula transfer · Contact"><figcaption>Contact</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-3.png" alt="Spatula transfer · Action"><figcaption>Action</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-4.png" alt="Spatula transfer · Release"><figcaption>Release</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>Juice carton transfer</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-5.png" alt="Juice carton transfer · Human demo"><figcaption>Human demo</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-6.png" alt="Juice carton transfer · Simulation"><figcaption>Simulation</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-7.png" alt="Juice carton transfer · Contact"><figcaption>Contact</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-8.png" alt="Juice carton transfer · Action"><figcaption>Action</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-9.png" alt="Juice carton transfer · Release"><figcaption>Release</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>Lint rolling</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-10.png" alt="Lint rolling · Human demo"><figcaption>Human demo</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-11.png" alt="Lint rolling · Simulation"><figcaption>Simulation</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-12.png" alt="Lint rolling · Contact"><figcaption>Contact</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-13.png" alt="Lint rolling · Action"><figcaption>Action</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-14.png" alt="Lint rolling · Release"><figcaption>Release</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>Dish soap pouring</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-15.png" alt="Dish soap pouring · Human demo"><figcaption>Human demo</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-16.png" alt="Dish soap pouring · Simulation"><figcaption>Simulation</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-17.png" alt="Dish soap pouring · Contact"><figcaption>Contact</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-18.png" alt="Dish soap pouring · Action"><figcaption>Action</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-19.png" alt="Dish soap pouring · Release"><figcaption>Release</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>Bottle cap removal</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-20.png" alt="Bottle cap removal · Human demo"><figcaption>Human demo</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-21.png" alt="Bottle cap removal · Simulation"><figcaption>Simulation</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-22.png" alt="Bottle cap removal · Contact"><figcaption>Contact</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-23.png" alt="Bottle cap removal · Action"><figcaption>Action</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-24.png" alt="Bottle cap removal · Release"><figcaption>Release</figcaption></figure>
+        </div>
+
+      </div>
+      <figcaption><a href="../assets/papers/main_en.pdf#page=15" target="_blank" rel="noopener">Figure 9.</a> Each sequence pairs the human demonstration and simulated execution with three frames from hardware replay.</figcaption>
+    </figure>
+  </section>
+
+  <section id="limitations" class="text">
+    <h2>Limitations</h2>
+    <p>We model rigid objects and evaluate short, segmented manipulation tasks. Deformable objects and long sequences with repeated grasps remain open challenges. The paired experiment changes both hand fitting and robot contact guidance, so it cannot isolate the contribution of each. Open-loop replay is also sensitive to initial object alignment and changes in surface contact.</p>
+  </section>
+  <section id="citation" class="text">
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button id="copyBib"><svg><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+      <pre id="bibtex">@techreport{sparkinfinity,
+  title = {{SparkInfinity}: Large-Scale Synthesis of Cross-Embodiment Robotic Dexterous Manipulation Data from Human Visuo-Tactile Demonstrations},
+  author = {{SparkInfinity Technical Report Team}},
+  institution = {Xianova Robotics and PaXini AI},
+  year = {2026}
+}</pre>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="caption">
+  <div><span id="caption"></span><button aria-label="Close">×</button></div>
+  <div class="enlarged"><img id="large" alt=""></div>
+</dialog>
+<dialog id="player" aria-labelledby="film-title" aria-describedby="film-detail">
+  <div class="player-heading">
+    <strong id="film-title"></strong>
+    <button type="button" aria-label="Close video" id="close-player">×</button>
+  </div>
+  <video id="full-film" controls playsinline preload="none"></video>
+  <div class="chapters" role="group" aria-label="Jump to stage">
+    <button>Human demo</button>
+    <button>Simulation</button>
+    <button>Robot execution</button>
+    <button>Side by side</button>
+  </div>
+  <div class="player-footer">
+    <p id="film-detail"></p>
+    <div class="switch">
+      <button id="previous" aria-label="Previous task">←</button>
+      <span id="position"></span>
+      <button id="next" aria-label="Next task">→</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

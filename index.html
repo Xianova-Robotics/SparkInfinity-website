@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparkInfinity</title>
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="alternate" hreflang="zh-Hans" href="zh/">
+  <script>
+    const language = /^zh\b/i.test(navigator.language) ? 'zh' : 'en';
+    const entry = location.protocol === 'file:' ? '/index.html' : '/';
+    location.replace(language + entry + location.search + location.hash);
+  </script>
+  <style>
+    body {margin:15vh auto;text-align:center;font:18px system-ui,sans-serif}
+    img {width:min(72vw,320px);filter:brightness(0)}
+    a {display:inline-block;padding:1em;color:#161616}
+  </style>
+</head>
+<body>
+  <img src="assets/brand.svg" alt="SparkInfinity">
+  <p><a href="en/index.html" lang="en">English</a><a href="zh/index.html" lang="zh-Hans">简体中文</a></p>
+</body>
+</html>

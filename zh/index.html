@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SparkInfinity：从人类视触觉演示到跨本体机器人灵巧操作数据的大规模合成</title>
+  <meta name="description" content="SparkInfinity 将人类视触觉演示转化为跨本体机器人灵巧操作数据。浏览六段真机视频、两阶段方法与四款灵巧手的配对实验。">
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="alternate" hreflang="zh-Hans" href="../zh/">
+  <link rel="alternate" hreflang="x-default" href="../">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/site.js"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5m-10 5h6m-6 4h5"/></symbol>
+  <symbol id="lang" viewBox="0 0 24 24"><path d="M2 5h13M8 2v3m4 0C10 12 6 15 2 17m2-9 7 7m1 6 5-13 5 13m-8-4h6"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+</svg>
+<main>
+  <div class="language" aria-label="语言">
+    <a lang="en" hreflang="en" href="../en/">EN</a><span aria-hidden="true">/</span><strong aria-current="page">中文</strong>
+  </div>
+  <header class="paper-title">
+    <h1>
+      <img src="../assets/brand.svg" alt="SparkInfinity" class="wordmark">
+      <span>从人类视触觉演示到跨本体机器人</span><span>灵巧操作数据的大规模合成</span>
+    </h1>
+    <p class="authors">SparkInfinity 技术报告团队<sup>1,2</sup></p>
+    <p class="institutions">
+      <a href="https://www.xianova.ai" target="_blank" rel="noopener"><sup>1</sup> Xianova Robotics</a>
+      <a href="https://paxini.com" target="_blank" rel="noopener"><sup>2</sup> PaXini AI</a>
+    </p>
+    <div class="resources">
+      <a href="../assets/papers/main_zh.pdf" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>中文报告</a>
+      <a href="../assets/papers/main_en.pdf" target="_blank" rel="noopener" lang="en"><svg><use href="#lang"/></svg>English PDF</a>
+      <a href="#tasks"><svg><use href="#video"/></svg>视频</a>
+      <a href="#citation"><svg><use href="#code"/></svg>BibTeX</a>
+    </div>
+  </header>
+
+  <section id="tasks" aria-label="真机操作视频">
+    <div class="task-videos">
+      <a class="film" href="../assets/tasks/pour.mp4" data-times="0 10.9 21.7 35.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/pour.jpg" src="../assets/tasks/pour-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:48</span>
+        </span>
+        <strong>倒洗洁精</strong>
+        <span class="description">先移动杯子，再倾斜瓶身对准杯口。</span>
+      </a>
+      <a class="film" href="../assets/tasks/cap.mp4" data-times="0 29.1 58.1 89.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/cap.jpg" src="../assets/tasks/cap-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>1:41</span>
+        </span>
+        <strong>双手拧瓶盖</strong>
+        <span class="description">一只手扶稳瓶身，另一只手旋下瓶盖。</span>
+      </a>
+      <a class="film" href="../assets/tasks/tube.mp4" data-times="0 11.7 24.5 38.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/tube.jpg" src="../assets/tasks/tube-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:47</span>
+        </span>
+        <strong>插试管</strong>
+        <span class="description">将试管转至竖直，对准试管架孔位插入。</span>
+      </a>
+      <a class="film" href="../assets/tasks/fruit.mp4" data-times="0 10.1 20.1 40.1" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/fruit.jpg" src="../assets/tasks/fruit-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>1:15</span>
+        </span>
+        <strong>水果收纳</strong>
+        <span class="description">将形状各异的水果依次放入收纳篮。</span>
+      </a>
+      <a class="film" href="../assets/tasks/spatula.mp4" data-times="0 7.3 14.3 21.9" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/spatula.jpg" src="../assets/tasks/spatula-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:29</span>
+        </span>
+        <strong>拿取锅铲</strong>
+        <span class="description">抓住细长的铲柄，将锅铲移至另一侧。</span>
+      </a>
+      <a class="film" href="../assets/tasks/carton.mp4" data-times="0 9.7 19.1 28.5" aria-haspopup="dialog">
+        <span class="shot">
+          <video aria-hidden="true" tabindex="-1" muted playsinline preload="none" poster="../assets/tasks/carton.jpg" src="../assets/tasks/carton-preview.mp4"></video>
+          <span class="duration"><svg><use href="#video"/></svg>0:38</span>
+        </span>
+        <strong>搬运果汁盒</strong>
+        <span class="description">提起纸盒，平移后竖直放稳。</span>
+      </a>
+    </div>
+    <div class="film-note">
+      <p><b>真机操作。</b>点击视频，可查看真人演示、仿真复现、真机执行及三者的并排对照。</p>
+      <button type="button" id="previews" hidden>播放预览</button>
+    </div>
+  </section>
+
+  <section id="abstract" class="text">
+    <h2>摘要</h2>
+    <p>更换机器人或操作环境后，往往需要重新采集遥操作数据。一次真人抓取演示，能否为手型、臂长和工作空间各不相同的机器人提供参考？</p>
+    <p>我们提出 <strong>SparkInfinity</strong>，将抓取过程中手与物体的物理交互和机器人身体的运动分开处理。系统结合手套读数与多视角视频，重建手指接触与物体运动，随后针对选定的灵巧手或夹爪在仿真中验证抓取。保持已验证的手物运动不变，即可调整腰部与手臂，让不同机器人在多种桌面布局下复现这一动作。</p>
+    <p>在 80 条演示和四款灵巧手的配对实验中，引入触觉引导后，仿真执行成功率从 <b>58.75% 提升至 81.25%</b>。技术报告还展示了双臂机器人在五项桌面任务中的真机开环回放。</p>
+  </section>
+
+  <section id="demo">
+    <h2>一次演示，多款机器人</h2>
+    <p class="text">演示者拿起笔盒，将它移到桌面另一侧。下方三组仿真结果来自同一条演示，完整的九种布局见<a href="../assets/papers/main_zh.pdf#page=9" target="_blank" rel="noopener">图 5</a>。</p>
+    <div class="transfer">
+      <figure><video id="glove" controls muted playsinline preload="metadata" poster="../assets/demo/glove.jpg" src="../assets/demo/glove.mp4" aria-label="PaXini Ex2 手套演示"></video><figcaption>真人演示 <span>PaXini Ex2</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/demo/mix00b.png" alt="厨房中的 AlphaBot2"><figcaption>AlphaBot2 <span>厨房</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/demo/11a.png" alt="客厅中的 PaXini T21"><figcaption>PaXini T21 <span>客厅</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/demo/mix22a.png" alt="工作间中的 O1"><figcaption>O1 <span>工作间</span></figcaption></figure>
+    </div>
+    <figure class="views">
+      <div class="grid">
+        <figure><video id="head" controls muted playsinline preload="metadata" src="../assets/demo/39head.mp4" poster="../assets/demo/39head.jpg" aria-label="O1 头部相机，控制三路视频"></video><figcaption>头部相机</figcaption></figure>
+        <figure><video muted playsinline preload="metadata" src="../assets/demo/39left_wrist.mp4" poster="../assets/demo/39left_wrist.jpg" aria-label="左腕相机"></video><figcaption>左腕</figcaption></figure>
+        <figure><video muted playsinline preload="metadata" src="../assets/demo/39right_wrist.mp4" poster="../assets/demo/39right_wrist.jpg" aria-label="右腕相机"></video><figcaption>右腕</figcaption></figure>
+      </div>
+      <figcaption><b>同步相机视角。</b>播放或拖动头部视频的进度条，即可同时查看两个腕部相机在该时刻的画面。这里展示的是 O1 搭配 Sharpa Wave 灵巧手在厨房中的仿真。</figcaption>
+    </figure>
+  </section>
+
+  <section id="method">
+    <h2>方法</h2>
+    <h3>触觉引导的物理重定向</h3>
+    <p class="text">Ex2 手套记录哪些手指在何时接触物体，多视角相机用于恢复物体轨迹。系统将接触位置映射到 MANO 手部表面，再据此引导机器人手指操纵可自由运动的仿真物体。执行通过验证后，系统一同保存手腕、手指与物体的轨迹。</p>
+    <figure class="plate">
+      <img loading="lazy" src="../assets/figures/fig2_phase1_source.png" alt="在 MANO 上重建手套演示，重定向到机器人末端，并在仿真中验证。">
+      <figcaption><a href="../assets/papers/main_zh.pdf#page=6" target="_blank" rel="noopener">图 3</a>　第一阶段针对各个目标末端执行器生成经过物理验证的手物轨迹。</figcaption>
+    </figure>
+    <h3>基于 BodyFit 的跨本体适配</h3>
+    <p class="text">同一个抓取位置，对另一款机器人可能超出了臂展。系统根据各本体的工作空间选择布局，BodyFit 在保持手物交互不变的前提下调整腰部与手臂。每条通过验证的动作都对应时间同步的图像、相机位姿与关节状态。</p>
+    <figure class="plate">
+      <img loading="lazy" src="../assets/figures/fig3_phase2_bodyfit.png" alt="BodyFit 将机器人上身动作适配到多种可达的桌面布局。">
+      <figcaption><a href="../assets/papers/main_zh.pdf#page=8" target="_blank" rel="noopener">图 4</a>　第二阶段将已验证的手物交互复用于不同本体和桌面布局。</figcaption>
+    </figure>
+    <h3>六款机器人本体</h3>
+    <figure class="teaser">
+    <div class="grid robots">
+      <figure><img loading="lazy" src="../assets/robots/G1.png" alt="Unitree G1 在厨房提起白色容器"><figcaption>Unitree G1 <span>XHand1</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/L7.png" alt="Robotera L7 提起篮子"><figcaption>Robotera L7 <span>Sharpa Wave</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/A3.png" alt="AGIBOT A3 抓取粉色瓶子"><figcaption>AGIBOT A3 <span>XHand1</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/AlphaBot2.png" alt="AlphaBot2 使用平行夹爪操作瓶子"><figcaption>AlphaBot2 <span>AG2F120S</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/T21.png" alt="PaXini T21 抓取红球"><figcaption>PaXini T21 <span>DexH13</span></figcaption></figure>
+      <figure><img loading="lazy" src="../assets/robots/O1.png" alt="O1 伸手抓取工作台上的梨"><figcaption>O1 <span>DexH13</span></figcaption></figure>
+    </div>
+    <figcaption><b>跨本体合成。</b>六款仿真机器人分别执行由真人视触觉演示生成的桌面任务。</figcaption>
+    </figure>
+  </section>
+
+  <section id="experiments">
+    <h2>实验</h2>
+    <h3>触觉引导对抓取有多大帮助？</h3>
+    <p class="text">我们的<a href="../assets/papers/main_zh.pdf#page=10" target="_blank" rel="noopener">评测集</a>包含 80 条两指或三指精细抓取演示，覆盖 56 类物体，左右手各 40 条。每条演示在四款灵巧手上分别开启和关闭触觉引导，共进行 320 组配对实验、640 次仿真。成功执行要求完整跟踪轨迹、仿真状态有效、通过稳定性检查，且每个保存帧的物体位置误差均小于 10 厘米。</p>
+    <p class="text">在 MANO 拟合中，提高接触区域的权重后，接触指腹相对手套标定目标的平均位置残差从 0.259 毫米降至 0.148 毫米。所有有效指腹的平均残差则从 0.366 毫米略升至 0.377 毫米。</p>
+    <div class="results">
+      <table>
+        <caption>仿真执行成功率</caption>
+        <thead><tr><th scope="col">灵巧手</th><th scope="col">关闭触觉</th><th scope="col">开启触觉</th><th scope="col">增幅</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">XHand1</th><td>72.50%</td><td>91.25%</td><td>+18.75 pp</td></tr>
+          <tr><th scope="row">Sharpa Wave</th><td>82.50%</td><td>96.25%</td><td>+13.75 pp</td></tr>
+          <tr><th scope="row">PaXini DexH13</th><td>38.75%</td><td>66.25%</td><td>+27.50 pp</td></tr>
+          <tr><th scope="row">WUJI</th><td>41.25%</td><td>71.25%</td><td>+30.00 pp</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">总体</th><td>58.75%</td><td>81.25%</td><td>+22.50 pp</td></tr></tfoot>
+      </table>
+      <p class="note">每种条件下各执行 320 次，成功次数从 188 次增至 260 次。增幅以百分点（pp）计。</p>
+    </div>
+    <p class="text">在每组配对共有的回放区间内，由同一手指在目标接触点 20 毫米以内复现接触的比例从 <b>21.9% 提升至 42.8%</b>。每次抓取中最长的捏持中断时长平均从 <b>768 毫秒缩短至 388 毫秒</b>。各款灵巧手的对比见<a href="../assets/papers/main_zh.pdf#page=13" target="_blank" rel="noopener">图 7</a>。</p>
+    <figure class="plate cases">
+      <img loading="lazy" src="../assets/figures/fig8_tactile_cases.png" alt="收纳盒、牛奶盒、黄瓜和洗衣液壶上的 MANO 拟合与机器人接触对比。">
+      <figcaption><a href="../assets/papers/main_zh.pdf#page=14" target="_blank" rel="noopener">图 8</a>　重建手型的细微差异可能改变机器人手指与物体的接触。每组对比展示同一时刻关闭和开启触觉引导的结果。</figcaption>
+    </figure>
+  </section>
+
+  <section id="hardware">
+    <h2>真机开环回放</h2>
+    <p class="text">我们在配备两只 XHand1 灵巧手的 Tianji Marvin 双臂机器人上，以 30 Hz 回放手臂和手指的关节指令。初始物体位置对齐后，机器人全程开环执行，不使用视觉或触觉反馈。下面是报告中的五项定性案例。<a href="#tasks">页首视频</a>还展示了插试管和水果收纳。</p>
+    <figure>
+      <div class="matrix">
+        <div class="headings" aria-hidden="true"><b>任务</b><b>真人演示</b><b>仿真复现</b><b>接触</b><b>操作</b><b>释放</b></div>
+        <div class="task">
+          <strong>移动锅铲</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-0.png" alt="移动锅铲 · 真人演示"><figcaption>真人演示</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-1.png" alt="移动锅铲 · 仿真复现"><figcaption>仿真复现</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-2.png" alt="移动锅铲 · 接触"><figcaption>接触</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-3.png" alt="移动锅铲 · 操作"><figcaption>操作</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-4.png" alt="移动锅铲 · 释放"><figcaption>释放</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>搬运果汁盒</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-5.png" alt="搬运果汁盒 · 真人演示"><figcaption>真人演示</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-6.png" alt="搬运果汁盒 · 仿真复现"><figcaption>仿真复现</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-7.png" alt="搬运果汁盒 · 接触"><figcaption>接触</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-8.png" alt="搬运果汁盒 · 操作"><figcaption>操作</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-9.png" alt="搬运果汁盒 · 释放"><figcaption>释放</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>滚筒粘毛</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-10.png" alt="滚筒粘毛 · 真人演示"><figcaption>真人演示</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-11.png" alt="滚筒粘毛 · 仿真复现"><figcaption>仿真复现</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-12.png" alt="滚筒粘毛 · 接触"><figcaption>接触</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-13.png" alt="滚筒粘毛 · 操作"><figcaption>操作</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-14.png" alt="滚筒粘毛 · 释放"><figcaption>释放</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>倒洗洁精</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-15.png" alt="倒洗洁精 · 真人演示"><figcaption>真人演示</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-16.png" alt="倒洗洁精 · 仿真复现"><figcaption>仿真复现</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-17.png" alt="倒洗洁精 · 接触"><figcaption>接触</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-18.png" alt="倒洗洁精 · 操作"><figcaption>操作</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-19.png" alt="倒洗洁精 · 释放"><figcaption>释放</figcaption></figure>
+        </div>
+        <div class="task">
+          <strong>拧瓶盖</strong>
+          <figure><img loading="lazy" src="../assets/replay/real-20.png" alt="拧瓶盖 · 真人演示"><figcaption>真人演示</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-21.png" alt="拧瓶盖 · 仿真复现"><figcaption>仿真复现</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-22.png" alt="拧瓶盖 · 接触"><figcaption>接触</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-23.png" alt="拧瓶盖 · 操作"><figcaption>操作</figcaption></figure>
+          <figure><img loading="lazy" src="../assets/replay/real-24.png" alt="拧瓶盖 · 释放"><figcaption>释放</figcaption></figure>
+        </div>
+
+      </div>
+      <figcaption><a href="../assets/papers/main_zh.pdf#page=15" target="_blank" rel="noopener">图 9</a>　每行依次展示真人演示、仿真执行以及真机回放中接触、操作和释放三个时刻的画面。</figcaption>
+    </figure>
+  </section>
+
+  <section id="limitations" class="text">
+    <h2>局限性</h2>
+    <p>当前方法将被操作物体视为刚体，评测集中于分段明确的短时操作。可变形物体和需要反复抓取的长程任务仍有待研究。配对实验同时改变了手部拟合权重和机器人接触引导，无法单独衡量各自的贡献。开环回放也容易受到初始物体对齐误差和接触条件变化的影响。</p>
+  </section>
+  <section id="citation" class="text">
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button id="copyBib"><svg><use href="#copy"/></svg><span aria-live="polite">复制</span></button>
+      <pre id="bibtex">@techreport{sparkinfinity,
+  title = {{SparkInfinity}: Large-Scale Synthesis of Cross-Embodiment Robotic Dexterous Manipulation Data from Human Visuo-Tactile Demonstrations},
+  author = {{SparkInfinity Technical Report Team}},
+  institution = {Xianova Robotics and PaXini AI},
+  year = {2026}
+}</pre>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="caption">
+  <div><span id="caption"></span><button aria-label="关闭">×</button></div>
+  <div class="enlarged"><img id="large" alt=""></div>
+</dialog>
+<dialog id="player" aria-labelledby="film-title" aria-describedby="film-detail">
+  <div class="player-heading">
+    <strong id="film-title"></strong>
+    <button type="button" aria-label="关闭视频" id="close-player">×</button>
+  </div>
+  <video id="full-film" controls playsinline preload="none"></video>
+  <div class="chapters" role="group" aria-label="跳转到指定阶段">
+    <button>真人演示</button>
+    <button>仿真复现</button>
+    <button>真机执行</button>
+    <button>三路对照</button>
+  </div>
+  <div class="player-footer">
+    <p id="film-detail"></p>
+    <div class="switch">
+      <button id="previous" aria-label="上一项任务">←</button>
+      <span id="position"></span>
+      <button id="next" aria-label="下一项任务">→</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

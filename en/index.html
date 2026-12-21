@@ -15,15 +15,12 @@
     <link rel="alternate" hreflang="en" href="../en/" />
     <link rel="alternate" hreflang="zh-Hans" href="../zh/" />
     <link rel="alternate" hreflang="x-default" href="../" />
-    <link rel="stylesheet" href="../assets/site.css?v=2" />
+    <link rel="stylesheet" href="../assets/site.css?v=3" />
   </head>
   <body>
     <svg style="display: none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
       <symbol id="doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5m-10 5h6m-6 4h5" /></symbol>
       <symbol id="code" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16" /></symbol>
-      <symbol id="play" viewBox="0 0 24 24">
-        <path d="M6 3L21 12L6 21Z" fill="currentColor" stroke="none" />
-      </symbol>
       <symbol id="copy" viewBox="0 0 24 24">
         <rect x="8" y="8" width="13" height="13" rx="2" />
         <path d="M16 5V3H3v13h2" />
@@ -39,8 +36,6 @@
         <rect x="14" y="14" width="7" height="7" rx="1" />
       </symbol>
       <symbol id="stats" viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7" stroke-width="4" /></symbol>
-      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M7 5v14M17 5v14" /></symbol>
-      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" /></symbol>
     </svg>
     <main>
       <div class="sheet" id="lead">
@@ -81,28 +76,10 @@
             muted
             playsinline
             loop
-            controls
             poster="../assets/overview.jpg"
             aria-label="Human demonstration, simulation and robot execution from left to right. Six tasks include pouring, moving a carton, lifting a spatula, sorting fruit, inserting a test tube and unscrewing a cap. Playback speeds are adjusted to align the actions."
           ></video>
-          <div class="transport" hidden>
-            <button id="playback" aria-label="Pause">
-              <svg><use href="#pause" /></svg>
-            </button>
-            <time id="elapsed">0:00</time>
-            <input
-              id="seek"
-              aria-label="Overview video progress"
-              type="range"
-              step="0.01"
-              min="0"
-              value="0"
-            />
-            <time id="duration">0:15</time>
-            <button id="expand-film" aria-label="Full screen">
-              <svg><use href="#expand" /></svg>
-            </button>
-          </div>
+          <button id="playback" aria-label="Play overview video" aria-controls="overview-film"></button>
         </section>
       </div>
 
@@ -460,6 +437,6 @@
         </section>
       </div>
     </main>
-    <script src="../assets/site.js?v=2"></script>
+    <script src="../assets/site.js?v=3"></script>
   </body>
 </html>

@@ -714,6 +714,7 @@ pre {
   scroll-padding-top: 22px;
 }
 #overview {
+  position: relative;
   max-width: 1080px;
   margin: auto;
 }
@@ -721,37 +722,14 @@ pre {
   aspect-ratio: 1920/736;
   border-radius: 9px;
 }
-.transport:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 10px;
-  color: #262626;
-  line-height: 1;
+#playback {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
 }
-.transport button {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 30px;
-}
-.transport svg {
-  width: 18px;
-  height: 18px;
-}
-.transport time {
-  min-width: 27px;
-  color: #454545;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-#seek {
-  margin: 0;
-  flex: 1;
-  min-width: 0;
-  height: 4px;
-  accent-color: black;
-  cursor: pointer;
+#playback:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 #lead {
   padding-bottom: 32px;
@@ -811,10 +789,6 @@ pre {
   .links svg {
     width: 13px;
     height: 13px;
-  }
-  .transport:not([hidden]) {
-    gap: 6px;
-    margin-top: 3px;
   }
   .architecture figcaption,
   .demo-note,
@@ -887,9 +861,6 @@ h1,
 h2,
 .metrics div {
   text-wrap: balance;
-}
-#overview-film:fullscreen {
-  object-fit: contain;
 }
 @media (max-width: 680px) {
   html:lang(en) .scenes {

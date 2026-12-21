@@ -1,8 +1,8 @@
 const $ = (selector) => document.querySelector(selector)
 const labels =
   document.documentElement.lang === 'en'
-    ? { play: 'Play', pause: 'Pause', copied: 'Copied', selected: 'Selected' }
-    : { play: '播放', pause: '暂停', copied: '已复制', selected: '已选中' }
+    ? { play: 'Play overview video', pause: 'Pause overview video', copied: 'Copied', selected: 'Selected' }
+    : { play: '播放总览视频', pause: '暂停总览视频', copied: '已复制', selected: '已选中' }
 
 const main = $('#main-video'),
   head = $('#head')
@@ -24,38 +24,17 @@ for (const button of tasks) {
 const overview = $('#overview-film')
 const playVideo = (v) =>
   v.play().catch((err) => {
-    if (err.name !== 'AbortError') v.controls = true
+    if (v !== overview && err.name !== 'AbortError') v.controls = true
   })
-const transport = $('.transport'),
-  seek = $('#seek'),
-  toggle = $('#playback')
-overview.controls = false
-transport.hidden = false
-const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0')
-function drawTransport() {
-  if (Number.isFinite(overview.duration)) {
-    seek.max = overview.duration
-    $('#duration').textContent = clock(Math.round(overview.duration))
-  }
-  seek.value = overview.currentTime
-  $('#elapsed').textContent = clock(overview.currentTime)
-  toggle.querySelector('use').setAttribute('href', overview.paused ? '#play' : '#pause')
+const toggle = $('#playback')
+toggle.onclick = () => (overview.paused ? playVideo(overview) : overview.pause())
+function updatePlaybackLabel() {
   toggle.setAttribute('aria-label', overview.paused ? labels.play : labels.pause)
 }
-for (const event of ['timeupdate', 'play', 'pause', 'loadedmetadata'])
-  overview.addEventListener(event, drawTransport)
-drawTransport()
-toggle.onclick = overview.onclick = () => (overview.paused ? playVideo(overview) : overview.pause())
-seek.oninput = () => {
-  overview.currentTime = Number(seek.value)
-}
-$('#expand-film').onclick = () => {
-  if (overview.requestFullscreen) overview.requestFullscreen()
-  else if (overview.webkitEnterFullscreen) overview.webkitEnterFullscreen()
-}
-document.addEventListener('fullscreenchange', () => {
-  overview.controls = document.fullscreenElement === overview
-})
+overview.addEventListener('play', updatePlaybackLabel)
+overview.addEventListener('pause', updatePlaybackLabel)
+updatePlaybackLabel()
+
 const wrists = [...document.querySelectorAll('.views video')].slice(1)
 const sync = () =>
   wrists.forEach((v) => {

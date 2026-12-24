@@ -20,7 +20,7 @@ const icons={
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const state={touch:1,method:0,explore:0,sample:0,task:0,layout:1};
-const bodyNames=['Unitree G1','AGIBOT A3 Ultra','PaXini T21','O1','AlphaBot2','Robotera L7'];
+const bodyNames=['Unitree G1','AGIBOT A3 Ultra','PaXini T21','O1','AlphaBot2','RobotEra L7'];
 const hands=['XHand1','Sharpa Wave','AG2F120S','WUJI','PaXini DexH13','EG2'];
 const imagePath=n=>"assets/"+(typeof n==="number"?n+".jpeg":n);
 function photo(n,label,cls='',eager=false){
@@ -52,9 +52,9 @@ function contact(){
  const i=state.touch;
  const [id,hand,sec,count,rec0,rec1,pos0,pos1]=tests[i];
  const title=touchLabels()[i]+' · '+hand;
- const message=i===0?'Three fingers touch the handle in both replays. With guidance, distances to the target contacts fall from 26–36 mm to 5–19 mm.':('At this instant, '+count+' fingers reach their targets with guidance. The metrics below cover this example across time.');
+ const message=i===0?'Three fingers touch the handle in both replays. With guidance, distances to the target contacts fall from 26–36 mm to 5–19 mm.':('With tactile guidance, '+count+' of 3 target fingers make contact within 20 mm of their annotated regions at this frame.');
  const figs=['Guidance off','Guidance on'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span><strong>'+(j?count:0)+' / 3 '+'matched'+'</strong></figcaption></figure>').join('');
- $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">'+'Replay frame'+' · '+sec+' s</span><h3>'+title+'</h3><p>'+message+'</p><dl><div><dt>'+'Recall within 20 mm · shared replay'+'</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>'+'Peak position error · optimization'+'</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>'+'Within 20 mm'+'</span><span><b class="dot red"></b>'+'Beyond 20 mm'+'</span><span>'+'No dot means no contact'+'</span></div>';
+ $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">'+'Replay frame'+' · '+sec+' s</span><h3>'+title+'</h3><p>'+message+'</p><dl><div><dt>'+'Recall within 20 mm · shared replay'+'</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>'+'Peak position error · optimization'+'</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>'+'Within 20 mm'+'</span><span><b class="dot red"></b>'+'Beyond 20 mm'+'</span><span>'+'No marker: no contact'+'</span></div>';
 }
 // Tables 3–4 give the unrounded tracking labels and the recall values.
 // The per-hand longest interruptions are the means displayed in Figure 8.
@@ -121,7 +121,7 @@ function placements(){
  const pins=labels.map(([left,top],i)=>`<button aria-label="${i+1} · ${records[897-i].join(' · ')}" style="left:${left}%;top:${top}%">${i+1}</button>`);
  $('#examples').innerHTML=`<div class="placements">
    <div><div class="tabletop"><svg aria-hidden="true">${shapes.join('')}</svg><span></span>${pins.join('')}</div>
-   <p class="caption">${'Select a number to see the case position and orientation at 4.00 s.'}</p></div>
+   <p class="caption">${'Select a layout to inspect the pencil case pose at t = 4.00 s.'}</p></div>
    <div id="pose"></div></div>`;
  const buttons=$$('.tabletop button');
  const guides=$$('.tabletop g');
@@ -146,10 +146,10 @@ function examples(){
  const data=scenes();
  const frames=i===0?[5,7,9].map((n,j)=>frame('ep'+n+'.webp',hands[j],'cutout')):(i===1?[896,895]:[896,893,890]).map(n=>frame(n,data[n][i===1?0:2],'',data[n].join(' · ')));
  const desc=[
- 'XHand1 and Sharpa Wave use articulated fingers. AG2F120S grips the case between two jaws.',
- 'PaXini T21 and O1 both use Sharpa Wave in the kitchen. Compare the shoulder, elbow and wrist poses in these example layouts.',
+ 'Under a unified execution interface, the same human demonstration transfers to both multi-fingered dexterous hands (XHand1, Sharpa Wave) and a parallel gripper (AG2F120S).',
+ 'PaXini T21 and O1 both mount Sharpa Wave in the kitchen—highlighting how Phase 2 adapts shoulder, elbow, and wrist postures to each robot’s kinematics.',
  null,
- 'PaXini T21 with Sharpa Wave in three rooms. The layouts and camera positions also vary across these examples.'
+ 'PaXini T21 with Sharpa Wave rendered across three visual environments with varied tabletop layouts and camera viewpoints.'
  ];
  $('#examples').innerHTML='<div class="examples-grid '+(i===1?'dual':'')+'">'+frames.join('')+'</div><p class="caption">'+desc[i]+'</p>';
 }
@@ -157,7 +157,7 @@ function catalog(){
  $('#catalog').innerHTML='<div class="catalog-grid">'+hands.map((name,i)=>frame('hand'+(i*2+5)+'.webp',name,'cutout')).join('')+'</div><div class="catalog-grid">'+bodyNames.map((name,i)=>frame(311+i,name)).join('')+'</div>'
 }
 function phases(){return ['Playback','All views','Approach','Grasp','Transfer','Release']}
-function cameras(){return ['Head','Third person','Left wrist','Right wrist']}
+function cameras(){return ['Head','External view','Left wrist','Right wrist']}
 function sample(){
  const i=state.sample-1;
  $('#timeline').hidden=i>=0;

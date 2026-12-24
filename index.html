@@ -21,7 +21,7 @@
       <a class="current" href="#overview">Overview</a>
       <a href="#abstract">Abstract</a>
       <a href="#explore">One to Many</a>
-      <a href="#touch">Why Touch?</a>
+      <a href="#touch">Tactile Guidance</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#sample">Data Sample</a>
@@ -39,7 +39,7 @@
     <div class="intro">
       <h1>Spark<span>Infinity</span></h1>
       <p class="tagline">One Human Demonstration. Many Robots. Diverse Worlds.</p>
-      <p class="lead">SparkInfinity turns human motion and touch into physics-validated training data for robot manipulation.</p>
+      <p class="lead">SparkInfinity turns wearable visuo-tactile human demonstrations into physics-validated, cross-embodiment training data for robot manipulation.</p>
       <div class="logos"><img src="assets/xianova.png" alt="Xianova Robotics"><b></b><img src="assets/paxini.png" alt="PaXini AI"></div>
     </div>
     <div class="film hero-film" id="project-video">
@@ -59,7 +59,7 @@
         <div class="abstract-text abstract-brief" lang="en">
           <p>Collecting demonstrations by teleoperation often means repeating the same task for each robot. Even when a robot copies the motion of a human hand, a small shift in fingertip contact can make the object slip.</p>
           <p><strong>SparkInfinity</strong> combines camera observations with tactile glove readings to recover where and when each finger touches the object. It solves and verifies a grasp in simulation for each hand or gripper.</p>
-          <p>With the same end effector, different robots can reuse that grasp. Each robot adapts its upper body to reachable layouts, and we render the resulting motion in different scenes.</p>
+          <p>Robots sharing the same end effector can reuse this verified grasp by adapting their upper bodies to reachable layouts across diverse scenes. Across 640 simulations on four dexterous hands, tactile guidance raises object tracking success from <strong>58.75% to 81.25%</strong>.</p>
         </div>
         <details class="abstract-full">
           <summary>
@@ -71,7 +71,7 @@
           <p>Training general-purpose robot manipulation policies at scale requires physically realistic data across a wide range of robots, end effectors and visual environments. Teleoperation and centralized data collection are costly, tied to specific hardware and often limited to a few settings. Wearable and vision-only systems can capture human demonstrations without a robot, but differences in human and robot workspaces and a lack of contact dynamics make transfer to different hands unreliable.</p>
           <p>We present <strong>SparkInfinity</strong>, a physics-constrained pipeline that combines vision and touch to turn wearable human demonstrations into robot manipulation data for policy training. It separates the problem into two stages.</p>
           <p><strong>Phase 1</strong> maps glove kinematics and tactile readings onto a continuous MANO hand surface. We combine reconstructed hand motion, contact timing, synchronized multi-view RGB-D observations and 6D object trajectories to solve for physically feasible motion in free-body simulation. A common execution interface supports fully actuated hands (XHand1, Sharpa Wave, WUJI), an underactuated hand (PaXini DexH13) and parallel grippers (AG2F120S, EG2).</p>
-          <p><strong>Phase 2</strong> freezes each validated hand–object trajectory. Robot-specific workspace maps, touch-gated upper-body optimization and independent geometry checks adapt it to six platforms (AlphaBot2, O1, PaXini T21, Unitree G1, AGIBOT A3 and Robotera L7). We render synchronized views across scenes without projecting full-body human poses onto the robots.</p>
+          <p><strong>Phase 2</strong> freezes each validated hand–object trajectory. Robot-specific workspace maps, touch-gated upper-body optimization and independent geometry checks adapt it to six platforms (AlphaBot2, O1, PaXini T21, Unitree G1, AGIBOT A3 and RobotEra L7). We render synchronized views across scenes without projecting full-body human poses onto the robots.</p>
           <p>Across 80 real tabletop demonstrations, the mean MANO finger-pad position residual relative to calibrated glove targets was 0.377 mm overall and 0.148 mm for active pads. In 640 MuJoCo Warp simulations across four dexterous hands, joint tactile guidance raised physical retargeting success from <strong>58.75% to 81.25%</strong> (+22.50 percentage points). Same-finger contact recall within 20 mm rose from 21.9% to 42.8%, and the mean longest pinch interruption fell by 49.5%, from 768 to 388 ms.</p>
           <p>We conclude with practical lessons on tactile anchoring, resolving 6D pose ambiguities with vision and touch, and targeting data augmentation to reachable workspaces.</p>
         </div>
@@ -92,8 +92,8 @@
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">One to Many</span>
-        <h2>How far can one demonstration go?</h2>
-        <p>One fruit-sorting demonstration yields 12 examples. Read across for four robot and end-effector pairs, and down for three environments. Select any clip to enlarge it.</p>
+        <h2>Cross-Embodiment &amp; Multi-Scene Synthesis from One Demo</h2>
+        <p>From a single human fruit-sorting demonstration, SparkInfinity synthesizes physics-verified rollouts across four robot–hand pairings and three visual environments—without collecting new robot data.</p>
         <button class="video-link" id="source" aria-haspopup="dialog"><i data-icon="play"></i><span>Watch the human demonstration</span></button>
       </div>
       <div class="matrix">
@@ -103,33 +103,34 @@
         <div class="rooms"><span>Kitchen</span><span>Living room</span><span>Workshop</span></div>
         <div class="reel" id="variations" data-clip="fruit-grid"></div>
       </div>
+      <p class="caption matrix-hint">Select any tile to enlarge.</p>
       <div class="subheading">
-        <h3>What changes when a robot moves a pencil case?</h3>
-        <p>A second demonstration produced nine distinct motions. Explore how the grasp, posture, placement and surroundings vary.</p>
+        <h3>Decomposing Generalization Across Hands, Bodies, Layouts, and Scenes</h3>
+        <p>Using a pencil-case manipulation task as a controlled case study, inspect how a single demonstration adapts across end effectors, robot bodies, tabletop placements, and scenes.</p>
         <button class="video-link" aria-haspopup="dialog" data-video-start="59"><i data-icon="play"></i><span>Watch all nine variations</span><time datetime="PT59S">0:59</time></button>
       </div>
       <div id="exploreTabs" class="tabs"></div>
       <div id="examples" aria-live="polite"></div>
       <details id="coverage">
-        <summary><span>All six end effectors and six robot bodies</span><i data-icon="chevron"></i></summary>
+        <summary><span>Supported Hardware: 6 End Effectors &amp; 6 Robot Platforms</span><i data-icon="chevron"></i></summary>
         <div id="catalog"></div>
-        <p>These are the supported hands, grippers and bodies. The images show selected combinations, with the detergent jug task illustrating end effectors.</p>
+        <p>Supported end effectors and robot platforms. The images show representative combinations, with the detergent-jug task illustrating each end effector.</p>
       </details>
     </div>
   </section>
   <section id="touch" class="block">
     <div class="wrap">
       <div class="heading">
-        <span class="eyebrow">Why Touch?</span>
-        <h2>Why isn’t motion alone enough?</h2>
-        <p>The same carton, two nearly identical hand poses. Watch what happens to the carton as the fingers lift.</p>
+        <span class="eyebrow">Tactile Guidance</span>
+        <h2>Kinematics Alone Cannot Guarantee Stable Contact</h2>
+        <p>Same carton, nearly identical hand poses—yet without tactile contact anchors, millimeter-scale fingertip shifts cause the grasp to slip during lift.</p>
       </div>
       <div class="touch-intro">
         <div class="reel" id="lift" data-clip="grasp"></div>
         <div>
-          <h3>Where the fingers land matters</h3>
+          <h3>Sub-Millimeter Pose Similarity, Centimeter Contact Drift</h3>
           <p>In four selected examples, corresponding vertices on the two fitted MANO hands differ by just 0.50–1.49 mm on average. Yet the robot fingers land on different parts of the object.</p>
-          <p>The glove records which fingers touch and when. The hand model and object pose locate those contacts so the robot can target the same regions.</p>
+          <p>Tactile gloves capture per-finger contact timing; projecting these signals onto the MANO surface and 6D object pose establishes explicit contact anchors for physical retargeting.</p>
           <button class="video-link" data-video-start="14.2" aria-haspopup="dialog"><i data-icon="play"></i><span>Watch the MANO and robot comparison</span><time>0:14</time></button>
         </div>
       </div>
@@ -140,9 +141,9 @@
   <section class="block tinted" id="method">
     <div class="wrap">
       <div class="heading">
-        <span class="eyebrow">How It Works</span>
+        <span class="eyebrow">Method</span>
         <h2>Verify a grasp. Reuse it across robots.</h2>
-        <p>Each end effector needs its own grasp. Robots using that end effector can keep the verified hand–object motion and plan their own torso and arm movements.</p>
+        <p>Phase 1 solves a physics-verified hand–object trajectory for each end effector. Phase 2 freezes that trajectory and adapts torso and arm motion to each robot’s reachable workspace.</p>
       </div>
       <div class="method-layout">
         <div id="steps"></div>
@@ -167,8 +168,8 @@
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Experimental Results</span>
-        <h2>Tactile guidance improves tracking on all four hands</h2>
-        <p>We tested four hands on the same 80 single-hand tabletop demonstrations. Running each with and without tactile guidance gave 320 pairs across 640 phase-one simulations.</p>
+        <h2>Tactile Guidance Improves Execution and Contact Fidelity Across All Four Hands</h2>
+        <p>We evaluated four dexterous hands on 80 real single-hand tabletop demonstrations with and without tactile guidance, totaling 320 paired trials (640 Phase 1 simulations).</p>
       </div>
       <div id="chart"></div>
       <p class="caption">Tracking success measures optimized execution. Contact recall and pinch gaps use the shared interval of independent replays.</p>
@@ -177,7 +178,7 @@
         <p>Guidance changes both MANO fitting weights and object-surface contact anchors. Successful tracking requires full execution, stability checks and less than 10 cm of object position error at every saved frame. With guidance, 79 pairs changed from failure to success and seven from success to failure.</p>
         <p>Contact metrics use the shared interval of paired replays without optimizer correction. Recall counts target contacts reproduced by the same finger within 20 mm of the target center on the object. For each grasp we measure the longest pinch interruption, then average across grasps.</p>
         <div class="extras">
-          <div><b>Contact finger F1 (out of 100)</b><strong>59.5 → 76.3</strong><p>Agreement between the fingers in contact and the annotated fingers across 320 pairs.</p></div>
+          <div><b>Contact Finger F1 (0–100)</b><strong>59.5 → 76.3</strong><p>Agreement between the fingers in contact and the annotated fingers across 320 pairs.</p></div>
           <div><b>Mean contact error</b><strong>23.98 → 18.91 mm</strong><p>Across 314 pairs with target-finger contact in both conditions.</p></div>
         </div>
         <a class="video-link" href="SparkInfinity.pdf#page=16" target="_blank" rel="noopener">See Tables 3–4 and Figure 8 ↗</a>
@@ -188,8 +189,8 @@
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Data Sample</span>
-        <h2>Four views, one timeline.</h2>
-        <p>Follow O1 moving the pencil case in a kitchen. Scrub three camera streams alongside joint angles, or inspect a keyframe with a fourth, external view.</p>
+        <h2>Four Views, One Timeline</h2>
+        <p>Follow O1 moving the pencil case in a kitchen. Scrub three synchronized camera streams alongside joint angles, or inspect a keyframe with a fourth external view.</p>
       </div>
       <div id="sampleTabs" class="tabs"></div>
       <div id="timeline">
@@ -198,7 +199,7 @@
       </div>
       <div id="views" aria-live="polite"></div>
       <div class="sample-meta">
-        <div><h3>What comes with an episode?</h3>
+        <div><h3>Included in Each Episode</h3>
           <p>O1 with Sharpa Wave · Kitchen · Simulation</p></div>
         <ul>
           <li><i data-icon="camera"></i><span>Synchronized RGB frames and camera calibration</span></li>
@@ -212,8 +213,8 @@
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Hardware Replay</span>
-        <h2>From demonstration to hardware</h2>
-        <p>Compare the human demonstration, simulation and hardware replay. The robot follows joint commands open loop, without visual or tactile feedback during execution.</p>
+        <h2>From Demonstration to Hardware</h2>
+        <p>Side-by-side comparison of human demonstration, physics simulation, and real-world replay. The robot executes joint commands in open loop, without visual or tactile feedback.</p>
       </div>
       <div id="taskTabs" class="tabs"></div>
       <div id="tasks" class="reel" data-clip="cap"></div>
@@ -222,7 +223,7 @@
   </section>
   <section class="closing tinted" id="citation">
     <div class="wrap">
-      <div><h3>Scope and limitations</h3><p>The reported metrics cover stage-one simulation of single-hand tabletop tasks. Real-world policy performance remains to be evaluated.</p>
+      <div><h3>Scope and limitations</h3><p>The reported metrics cover Phase 1 simulation of single-hand tabletop tasks. Real-world policy performance remains to be evaluated.</p>
         <button class="video-link" aria-haspopup="dialog" data-video-start="81"><i data-icon="play"></i><span>Watch the hardware replay</span><time datetime="PT1M21S">1:21</time></button></div>
       <div class="reference"><h3>Cite SparkInfinity</h3><p>SparkInfinity Technical Report Team<br>Xianova Robotics · PaXini AI</p>
       <button class="pill outline open-cite"><i data-icon="quote"></i>BibTeX</button></div>

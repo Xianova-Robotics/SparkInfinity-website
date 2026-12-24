@@ -115,6 +115,7 @@ details p{margin-bottom:26px}
 .examples-grid.dual .photo{aspect-ratio:1.32}
 .examples-grid .cutout{padding:26px;background:linear-gradient(#f5f8fe,#ebf1fb)}
 .caption{margin-top:24px}
+.matrix-hint{margin-top:10px;font-size:14px}
 #coverage{margin-top:42px}
 .catalog-grid{grid-template-columns:repeat(6,minmax(0,1fr));margin:20px 0 28px}
 .catalog-grid figcaption{font-size:14px}

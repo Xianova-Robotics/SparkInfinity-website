@@ -1,40 +1,39 @@
-﻿SparkInfinity 论文项目页  |  第 8 版
-=================================
+SparkInfinity research project page
+===================================
 
-快速预览
---------
-完整解压 ZIP 后，双击 index.html 即可预览页面。请保留原有目录结构。
-本项目使用原生 HTML、CSS 和 JavaScript，无需安装 npm 依赖或执行构建。
+Preview
+-------
+This static site uses HTML, CSS and JavaScript. No build step is required.
+For video seeking, serve this directory with an HTTP server that supports
+byte ranges. For example, with Node.js installed, run
 
-部分浏览器会限制本地文件加载字幕或访问剪贴板。要测试完整功能，
-请在解压后包含 index.html 的目录打开终端，使用 Python 3 启动本地服务。
+    npx --yes http-server . -a 127.0.0.1 -p 8000 -c-1
 
-Windows
-    py -m http.server 8000 --bind 127.0.0.1
+Open http://127.0.0.1:8000/ in a browser.
 
-macOS 或 Linux
-    python3 -m http.server 8000 --bind 127.0.0.1
+Files
+-----
+index.html           Page structure, project video, abstract and paper links
+style.css            Typography, colors and responsive layout
+app.js               Interactive charts, galleries, diagrams and video controls
+angles.js            217 samples of left J4 and thumb and index MCP angles in degrees
+SparkInfinity.pdf    English technical report
+assets/              Paper figures, logos, fonts and licenses
+media/               Videos, posters and English captions
 
-在浏览器打开 http://127.0.0.1:8000/ ，结束预览时在终端按 Ctrl+C。
+Media and data
+--------------
+The 90-second stable-lift film has chapter links at 14.2, 59 and 81 seconds.
+The grasp clip compares two Sharpa Wave simulations at half speed.
+The fruit-grid and fruit-source clips show fruit sorting. The grid preserves
+the column order of Episode82-Grid. The cap, fridge, tube and fruit clips
+align human, simulation and hardware footage by action phase for comparison.
 
-常用文件
---------
-index.html           页面结构、标题、摘要、静态中英文文案、视频及论文链接
-style.css            页面样式、配色、字体和移动端布局
-app.js               语言切换、交互图表、动态文案、图片放大和视频播放
-assets/              论文插图、机构标志、字体和字体许可
-assets/figure-5.png  方法模块中的论文图 5
-mark.svg             网站图标
-wordmark.svg         项目标志
-SparkInfinity.pdf    页面链接的完整论文
-media/               90 秒、1080p 的网页视频、封面和中英文字幕
+The pencil-case layout map uses positions and orientations at frame 120
+from layouts.csv. The sample clip combines the head and wrist cameras from
+episode_a7_261109_fA9wUor_O4p.hdf5. The timeline aligns the frames with
+o1-left-joints.csv and displays angles to one decimal place. The external
+render is available at the 4-second keyframe.
 
-维护与发布
-----------
-替换视频时，可沿用 media/ 下的文件名并同时更新封面与两份 VTT 字幕。
-如果时间轴变化，请同步修改 index.html 中两个 data-video-start 的秒数、
-相邻的 time 标签和显示时间。当前两个起点分别是 59 秒和 81 秒。
-
-发布到静态网站时，把 index.html 所在目录下的网页文件和资源目录一同上传。
-README.txt 仅供维护时查阅，可以不上传。压缩包内含论文全文和视频，
-如计划公开发布，请先确认这些材料可以公开。
+See Tables 3 and 4 and Figure 8 for aggregate results, and Figure 9 and
+Table 5 for individual examples.

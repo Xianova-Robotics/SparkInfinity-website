@@ -5,7 +5,6 @@ const icons={
  flowchart:'<rect x="2" y="9" width="6" height="6" rx="1.4"/><rect x="16" y="3" width="6" height="6" rx="1.4"/><rect x="16" y="15" width="6" height="6" rx="1.4"/><path d="M8 12h4m4-6h-4v12h4"/>',
  minus:'<path d="M5 12h14"/>',
  plus:'<path d="M5 12h14M12 5v14"/>',
- globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/>',
  paper:'<path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8zM14 2v6h6M8 12h8M8 16h6"/>',
  play:'<path d="M6 4a1.3 1.3 0 0 1 2-1l13 8a1.24 1.24 0 0 1 0 2L8 21a1.3 1.3 0 0 1-2-1Z" fill="currentColor" stroke="none"/>',
  quote:'<path d="M10 5H4a1 1 0 0 0-1 1v7h5q0 4-4 5M21 5h-6a1 1 0 0 0-1 1v7h5q0 4-4 5M10 5v8q0 5-6 7M21 5v8q0 5-6 7"/>',
@@ -20,19 +19,16 @@ const icons={
 };
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-let zh=false;
-try{zh=localStorage.getItem("spark-language")==="zh"}catch{}
-const t=(en,cn)=>zh?cn:en;
-const state={touch:0,method:0,explore:0,sample:0};
+const state={touch:1,method:0,explore:0,sample:0,task:0,layout:1};
 const bodyNames=['Unitree G1','AGIBOT A3 Ultra','PaXini T21','O1','AlphaBot2','Robotera L7'];
 const hands=['XHand1','Sharpa Wave','AG2F120S','WUJI','PaXini DexH13','EG2'];
 const imagePath=n=>"assets/"+(typeof n==="number"?n+".jpeg":n);
 function photo(n,label,cls='',eager=false){
- return '<button type="button" class="photo '+cls+'" aria-label="'+t('Enlarge ','放大查看 ')+label+'"><img src="'+imagePath(n)+'" loading="'+(eager?'eager':'lazy')+'" alt="'+label+'"><i class="zoom">'+icon("zoom")+'</i></button>'
+ return '<button type="button" class="photo '+cls+'" aria-label="'+'Enlarge '+label+'"><img src="'+imagePath(n)+'" loading="'+(eager?'eager':'lazy')+'" alt="'+label+'"><i class="zoom">'+icon("zoom")+'</i></button>'
 }
 const frame=(n,label,cls='',alt=label)=>'<figure>'+photo(n,alt,cls)+'<figcaption>'+label+'</figcaption></figure>';
 function scenes(){
- const [k,l,w]=t(['Kitchen','Living room','Workshop'],['厨房','客厅','工坊']);
+ const [k,l,w]=['Kitchen','Living room','Workshop'];
  return {897:['AlphaBot2','XHand1',k],896:['PaXini T21','Sharpa Wave',k],895:['O1','Sharpa Wave',k],894:['AlphaBot2','Sharpa Wave',l],893:['PaXini T21','Sharpa Wave',l],892:['O1','XHand1',l],891:['AlphaBot2','AG2F120S',w],890:['PaXini T21','Sharpa Wave',w],889:['O1','XHand1',w]}
 }
 function tabs(selector,key,labels,update){
@@ -51,78 +47,150 @@ const tests=[
  ['cuc','DexH13','4.09',3,'21.6','76.9','153.9','61.5'],
  ['jug','WUJI','5.72',2,'3.7','24.9','100.1','51.1']
 ];
-function touchLabels(){return t(['Storage bin','Milk carton','Cucumber','Detergent jug'],['收纳盒','椰奶盒','黄瓜','洗衣液壶'])}
+function touchLabels(){return ['Storage bin','Milk carton','Cucumber','Detergent jug']}
 function contact(){
  const i=state.touch;
  const [id,hand,sec,count,rec0,rec1,pos0,pos1]=tests[i];
  const title=touchLabels()[i]+' · '+hand;
- const message=i===0?t('Both hands touch the handle with three fingers. With guidance, distances to the target contacts fall from 26–36 mm to 5–19 mm.','两边都有三根手指接触提手。开启触觉引导后，接触点到各自目标的距离从 26–36 mm 缩小到 5–19 mm。'):t('At this instant, '+count+' fingers reach their targets with guidance. The metrics below cover this example across time.','开启触觉引导后，这一帧有 '+count+' 根手指命中目标。下方指标对应这条样本的时序表现。');
- const figs=[t('Guidance off','关闭触觉引导'),t('Guidance on','开启触觉引导')].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span><strong>'+(j?count:0)+' / 3 '+t('matched','命中')+'</strong></figcaption></figure>').join('');
- $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">'+t('Replay frame','回放关键帧')+' · '+sec+' s</span><h3>'+title+'</h3><p>'+message+'</p><dl><div><dt>'+t('Same-finger recall · shared replay interval','同指召回率 · 共同回放时段')+'</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>'+t('Peak position error · optimization','位置误差峰值 · 物理优化')+'</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>'+t('Within 20 mm','同指命中 ≤ 20 mm')+'</span><span><b class="dot red"></b>'+t('Beyond 20 mm','偏差 > 20 mm')+'</span><span>'+t('No dot means no contact','无标记表示没有接触')+'</span></div>';
+ const message=i===0?'Three fingers touch the handle in both replays. With guidance, distances to the target contacts fall from 26–36 mm to 5–19 mm.':('At this instant, '+count+' fingers reach their targets with guidance. The metrics below cover this example across time.');
+ const figs=['Guidance off','Guidance on'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span><strong>'+(j?count:0)+' / 3 '+'matched'+'</strong></figcaption></figure>').join('');
+ $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">'+'Replay frame'+' · '+sec+' s</span><h3>'+title+'</h3><p>'+message+'</p><dl><div><dt>'+'Recall within 20 mm · shared replay'+'</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>'+'Peak position error · optimization'+'</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>'+'Within 20 mm'+'</span><span><b class="dot red"></b>'+'Beyond 20 mm'+'</span><span>'+'No dot means no contact'+'</span></div>';
 }
+// Tables 3–4 give the unrounded tracking labels and the recall values.
+// The per-hand longest interruptions are the means displayed in Figure 8.
 function metrics(){
- const data=[
- [t('Object tracking success','物体跟踪成功率'),'58.75%','81.25%',t('During physics optimization','第一阶段物理优化执行')],
- [t('Same-finger recall','同指接触召回率'),'21.9%','42.8%',t('20 mm threshold during shared replay','共同回放时段 · 20 mm 阈值')],
- [t('Mean longest pinch gap','最长连续捏持中断均值'),'768 ms','388 ms',t('49.5% shorter in replay','回放中缩短 49.5%')]
+ const names=['XHand1','Sharpa Wave','DexH13','WUJI'];
+ const series=[
+  {title:'Object tracking success ↑',unit:'%',max:100,precision:2,
+   summary:['58.75%','81.25%'],change:'+22.5 percentage points',
+   pairs:[[72.5,91.25],[82.5,96.25],[38.75,66.25],[41.25,71.25]]},
+  {title:'Same-finger recall at 20 mm ↑',unit:'%',max:100,precision:1,
+   summary:['21.9%','42.8%'],change:'+20.9 percentage points',
+   pairs:[[17.2,42.9],[33.8,51.0],[17.1,40.7],[19.5,36.6]]},
+  {title:'Mean longest pinch gap ↓',unit:' ms',max:1000,precision:0,
+   summary:['768 ms','388 ms'],change:'49.5% shorter',
+   pairs:[[908,457],[638,393],[804,372],[721,330]]}
  ];
- $('#metrics').innerHTML=data.map(d=>'<div class="stat"><b>'+d[0]+'</b><div><span>'+d[1]+' →</span>'+d[2]+'</div><p>'+d[3]+'</p></div>').join('');
- const bars=[['XHand1',72.50,91.25],['Sharpa Wave',82.50,96.25],['DexH13',38.75,66.25],['WUJI',41.25,71.25]];
- $('#chart').innerHTML='<div class="legend"><span><b class="dot off"></b>'+t('Guidance off','关闭触觉引导')+'</span><span><b class="dot on"></b>'+t('Guidance on','开启触觉引导')+'</span></div>'+bars.map(([name,a,b])=>'<div class="bars"><b>'+name+'</b><div class="track">'+[a,b].map(val=>'<div class="bar" style="width:'+val+'%"><span>'+val.toFixed(2)+'%</span></div>').join('')+'</div></div>').join('');
+ const labels=['Guidance off','Guidance on'];
+ const charts=series.map(({title,unit,max,precision,summary,change,pairs})=>{
+  const bars=pairs.map((pair,i)=>{
+   const columns=pair.map((v,k)=>{
+    const value=v.toFixed(precision);
+    return `<span style="height:${v/max*100}%" title="${labels[k]} · ${value}${unit}"><b>${value}</b></span>`;
+   });
+   return `<div class="pair" data-hand="${i}" tabindex="0" aria-label="${names[i]} · ${pair[0]}${unit} → ${pair[1]}${unit}">${columns.join('')}<small>${names[i]}</small></div>`;
+  });
+  return `<figure><h3>${title}</h3><strong><span>${summary[0]} → </span>${summary[1]}</strong><p>${change}</p>
+    <div class="plot"><span class="axis">${max}${unit}</span>${bars.join('')}<span class="axis">0</span></div></figure>`;
+ });
+ $('#chart').innerHTML=`<div class="legend"><span><b class="dot off"></b>${labels[0]}</span><span><b class="dot on"></b>${labels[1]}</span></div><div class="plots">${charts.join('')}</div>`;
+ // Highlight the same robot across all three measures.
+ const pairs=$$('.pair');
+ function highlight(id){
+  pairs.forEach(el=>el.classList.toggle('muted',id!=null && el.dataset.hand!==id));
+ }
+ pairs.forEach(el=>{
+  el.onmouseenter=el.onfocus=()=>highlight(el.dataset.hand);
+  el.onmouseleave=el.onblur=()=>highlight();
+ });
 }
 function method(){
  const steps=[
- [t('Stage 1 · Capture','阶段一 · 采集'),t('Locate each fingertip contact','定位每根手指的接触目标'),t('Align RGB-D video and Ex2 glove readings. Fit a MANO hand model and record where each finger touches the tracked object.','同步 RGB-D 画面与 Ex2 手套读数，拟合 MANO 手模。结合物体的 6D 位姿，记录各指在物体表面的接触位置。'),t('Glove measurements, the fitted hand and contact timing','手套测量、拟合后的手模与接触时序'),[['glove0.webp','Ex2'],['glove2.webp','MANO'],['tactile2.jpg',t('Contact timing','接触时序'),'wide']]],
- [t('Stage 1 · Physics','阶段一 · 物理仿真'),t('Validate each grasp','逐个验证末端的抓法'),t('Solve the motion for each hand or gripper in MuJoCo Warp. Keep trajectories that move the object through physical contact and pass tracking checks.','在 MuJoCo Warp 中为每款灵巧手或夹爪求解轨迹。用接触带动物体，保留通过物体跟踪检查的手物轨迹。'),t('From a human grasp to XHand1, Sharpa Wave and AG2F120S','从人手抓取到 XHand1、Sharpa Wave 和 AG2F120S'),[[ 'ep1.webp','MANO'],['ep5.webp','XHand1'],['ep7.webp','Sharpa Wave'],['ep9.webp','AG2F120S']]],
- [t('Stage 2 · BodyFit','阶段二 · BodyFit'),t('Adapt the upper body','重新求解上身动作'),t('Find reachable layouts in the workspace atlas. Keep the verified hand–object motion fixed while fitting the torso and arms, then check collisions before rendering.','从工作空间图谱筛选可达布局。固定已验收的手物轨迹，优化躯干和双臂动作，检查碰撞后再渲染。'),t('Workspace maps identify reachable positions for different robots.','用工作空间图谱筛选不同机器人的可达位置。'),[['atlas2.jpg',t('Workspace atlas','工作空间图谱'),'solo']]]
+ ['Phase 1 · Capture','Locate each fingertip contact','Align RGB-D video and Ex2 glove readings. Fit a MANO hand model and record where each finger touches the tracked object.','Glove measurements, the fitted hand and contact timing',[['glove0.webp','Ex2'],['glove2.webp','MANO'],['tactile2.jpg','Contact timing','wide']]],
+ ['Phase 1 · Physics','Validate each grasp','Solve the motion for each hand or gripper in MuJoCo Warp. Keep trajectories that move the object through physical contact and pass tracking checks.','From a human grasp to XHand1, Sharpa Wave and AG2F120S',[[ 'ep1.webp','MANO'],['ep5.webp','XHand1'],['ep7.webp','Sharpa Wave'],['ep9.webp','AG2F120S']]],
+ ['Phase 2 · BodyFit','Adapt the upper body','Find reachable layouts in the workspace atlas. Keep the verified hand–object motion fixed while fitting the torso and arms, then check collisions before rendering.','Workspace maps identify reachable positions for different robots.',[['atlas2.jpg','Workspace atlas','solo']]],
+ ['Phase 2 · Rendering','Render synchronized views','Keep the accepted robot and object trajectories fixed. Render camera views in different rooms, aligned to the same joint-state clock.','O1 at 4.00 s. Head, external view and both wrists.',[888,887,886,885].map((v,i)=>[v,cameras()[i]])]
  ];
  tabs('#steps','method',steps.map(s=>'<small>'+s[0]+'</small><strong>'+s[1]+'</strong><span>'+s[2]+'</span>'),()=>{
  const s=steps[state.method];
  $('#stepView').innerHTML='<div class="step-art">'+s[4].map(img=>photo(...img)).join('')+'</div><p>'+s[3]+'</p>'
  });
 }
+// Frame 120 in figure5-multiview-synthesis/layouts.csv, shared table coordinates.
+const layouts=[[-0.059996, -0.206393, 144.37], [0.113194, -0.202083, 117.609], [-0.075243, -0.20551, 130.259], [-0.010437, -0.214094, 125.954], [-0.04946, -0.21894, 95.035], [-0.314542, -0.243605, 144.37], [0.19322, -0.125415, 137.43], [0.029176, -0.08988, 142.132], [0.08082, -0.23062, 136.706]];
+function placements(){
+ const records=scenes();
+ // Label offsets keep nearby projected centers independently selectable.
+ const labels=[[45,24],[85,49],[29,48],[62,38],[47,87],[12,54],[91,16],[62,12],[77,86]];
+ const shapes=layouts.map(([x,y],i)=>{
+  const [left,top]=labels[i];
+  const cx=(x+.40)*145,cy=(-y-.02)*345;
+  return `<g><line x1="${left}%" y1="${top}%" x2="${cx}%" y2="${cy}%"/>
+    <circle cx="${cx}%" cy="${cy}%" r="3.4"/></g>`;
+ });
+ const pins=labels.map(([left,top],i)=>`<button aria-label="${i+1} · ${records[897-i].join(' · ')}" style="left:${left}%;top:${top}%">${i+1}</button>`);
+ $('#examples').innerHTML=`<div class="placements">
+   <div><div class="tabletop"><svg aria-hidden="true">${shapes.join('')}</svg><span></span>${pins.join('')}</div>
+   <p class="caption">${'Select a number to see the case position and orientation at 4.00 s.'}</p></div>
+   <div id="pose"></div></div>`;
+ const buttons=$$('.tabletop button');
+ const guides=$$('.tabletop g');
+ function select(i){
+  state.layout=i;
+  buttons.forEach((el,j)=>{
+   el.setAttribute('aria-pressed',i===j);
+   guides[j].classList.toggle('selected',i===j);
+  });
+  const [x,y,angle]=layouts[i];
+  Object.assign($('.tabletop span').style,{
+   left:((x+.40)*145)+'%',top:((-y-.02)*345)+'%',transform:`translate(-50%,-50%) rotate(${-angle}deg)`
+  });
+  $('#pose').innerHTML=frame(897-i,(i+1)+' · '+records[897-i].join(' · '));
+ }
+ buttons.forEach((el,i)=>el.onclick=()=>select(i));
+ select(state.layout);
+}
 function examples(){
  const i=state.explore;
+ if(i===2)return placements();
  const data=scenes();
  const frames=i===0?[5,7,9].map((n,j)=>frame('ep'+n+'.webp',hands[j],'cutout')):(i===1?[896,895]:[896,893,890]).map(n=>frame(n,data[n][i===1?0:2],'',data[n].join(' · ')));
  const desc=[
- t('XHand1 and Sharpa Wave use articulated fingers. AG2F120S grips the case between two jaws.','XHand1 与 Sharpa Wave 用多根手指配合抓取，AG2F120S 用两片夹爪夹住文具盒。'),
- t('PaXini T21 and O1 both use Sharpa Wave in the kitchen. Compare the shoulder, elbow and wrist poses in these example layouts.','PaXini T21 和 O1 在厨房中都搭载 Sharpa Wave。对比这两个布局示例中的肩、肘、腕姿态。'),
- t('PaXini T21 with Sharpa Wave in three rooms. The layouts and camera positions also vary across these examples.','PaXini T21 搭载 Sharpa Wave 进入三个房间。示例中的布局和相机位置也有变化。')
+ 'XHand1 and Sharpa Wave use articulated fingers. AG2F120S grips the case between two jaws.',
+ 'PaXini T21 and O1 both use Sharpa Wave in the kitchen. Compare the shoulder, elbow and wrist poses in these example layouts.',
+ null,
+ 'PaXini T21 with Sharpa Wave in three rooms. The layouts and camera positions also vary across these examples.'
  ];
  $('#examples').innerHTML='<div class="examples-grid '+(i===1?'dual':'')+'">'+frames.join('')+'</div><p class="caption">'+desc[i]+'</p>';
 }
 function catalog(){
  $('#catalog').innerHTML='<div class="catalog-grid">'+hands.map((name,i)=>frame('hand'+(i*2+5)+'.webp',name,'cutout')).join('')+'</div><div class="catalog-grid">'+bodyNames.map((name,i)=>frame(311+i,name)).join('')+'</div>'
 }
-function phases(){return t(['All views','Approach','Grasp','Transfer','Release'],['同步四视角','接近','抓住','搬运','松开'])}
-function cameras(){return t(['Head','Third person','Left wrist','Right wrist'],['头部','第三人称','左腕','右腕'])}
+function phases(){return ['Playback','All views','Approach','Grasp','Transfer','Release']}
+function cameras(){return ['Head','Third person','Left wrist','Right wrist']}
 function sample(){
- const i=state.sample;
+ const i=state.sample-1;
+ $('#timeline').hidden=i>=0;
+ $('#views').hidden=i<0;
+ if(i<0)return;
  const names=cameras();
  const files=i===0?[888,887,886,885]:[886-i*2,885-i*2];
  const labels=i===0?names:[names[0],names[2]];
- $('#views').innerHTML='<div class="views-grid">'+files.map((f,j)=>frame(f,labels[j],'',phases()[i]+' · '+labels[j])).join('')+'</div><p class="caption">'+(i===0?t('Four cameras at the same moment. Select a view to enlarge it.','四路相机拍摄的同一时刻。点击任一画面可放大。'):t('The report shows head and left-wrist keyframes for each phase.','论文为每个阶段提供了头部和左腕两个视角的关键帧。'))+'</p>'
+ const keyframe=[120,65,96,120,194][i];
+ const caption=i===0?'The external view is rendered from the same state as the three camera frames.':'Head and left-wrist keyframes from the report.';
+ $('#views').innerHTML=`<div class="views-grid">${files.map((f,j)=>frame(f,labels[j],'',phases()[i+1]+' · '+labels[j])).join('')}</div>
+   <p class="caption">${caption}</p>
+   <button class="video-link" id="jump">${icon('play')}${'Inspect joint angles at'} ${(keyframe/30).toFixed(2)} s</button>`;
+ $('#jump').onclick=()=>{
+  const player=reels.get($('#streams'));
+  player.playing=false;
+  player.video.pause();
+  $('#sampleTabs button').click();
+  player.visible=true;
+  player.update();
+  player.video.currentTime=keyframe/30;
+  $('#timeline').scrollIntoView({block:'center'});
+  $('#streams .toggle').focus({preventScroll:true});
+ };
 }
-const translated=$$('[data-zh]').map(el=>[el,el.textContent]);
-const figureAlts=$$('[data-alt-zh]').map(img=>[img,img.alt]);
 function render(){
- document.documentElement.lang=zh?'zh-CN':'en';
- document.title=t('SparkInfinity — Visuo-Tactile Robot Data Synthesis','SparkInfinity · 跨本体机器人灵巧操作数据合成');
- translated.forEach(([el,english])=>el.textContent=t(english,el.dataset.zh));
- figureAlts.forEach(([img,english])=>img.alt=t(english,img.dataset.altZh));
- $('#language').setAttribute('aria-label',t('切换中文','Switch to English'));
- $('#menu').setAttribute('aria-label',t('Menu','导航'));
- $('.close').setAttribute('aria-label',t('Close','关闭'));
- $('#project-video video').setAttribute('aria-label',t('SparkInfinity · Project video','SparkInfinity · 项目视频'));
  tabs('#touchTabs','touch',touchLabels(),contact);
  metrics();method();
- tabs('#exploreTabs','explore',t(['Hands','Robots','Scenes'],['换末端','换本体','换场景']),examples);
+ tabs('#exploreTabs','explore',['Hands','Robots','Layouts','Scenes'],examples);
  catalog();
  tabs('#sampleTabs','sample',phases(),sample);
+ renderMedia();
 }
-render();
-$('#language').onclick=()=>{zh=!zh;try{localStorage.setItem('spark-language',zh?'zh':'en')}catch{}render();drawWaves()};
 const menu=$('#menu');
 function menuOpen(open){
  $('#main-nav').classList.toggle('open',open);
@@ -130,7 +198,7 @@ function menuOpen(open){
  menu.querySelector('i').innerHTML=icon(open?'close':'menu')
 }
 menu.onclick=()=>menuOpen(menu.getAttribute('aria-expanded')!=='true');
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menuOpen(false)});
+document.addEventListener('click',e=>{if(!e.composedPath().includes(menu))menuOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)});
 const links=$$('nav a');
 function activeNav(){
@@ -158,11 +226,11 @@ function showDiagram(figure){
  openModal(title,
   '<div class="diagram-window" tabindex="0" role="region" aria-label="'+title+'"><img draggable="false" src="'+src.getAttribute('src')+'" alt="'+src.alt+'"></div>'+
   '<div class="diagram-toolbar"><div class="diagram-tools">'+
-  '<button id="smaller" aria-label="'+t('Zoom out','缩小')+'">'+icon('minus')+'</button>'+
+  '<button id="smaller" aria-label="'+'Zoom out'+'">'+icon('minus')+'</button>'+
   '<output aria-live="polite"></output>'+
-  '<button id="larger" aria-label="'+t('Zoom in','放大')+'">'+icon('plus')+'</button>'+
-  '<button id="fit">'+t('Fit view','查看全图')+'</button></div>'+
-  '<a href="SparkInfinity.pdf#page='+page+'" target="_blank" rel="noopener">'+t('Paper · p. '+page,'论文第 '+page+' 页')+'</a></div>',
+  '<button id="larger" aria-label="'+'Zoom in'+'">'+icon('plus')+'</button>'+
+  '<button id="fit">'+'Fit view'+'</button></div>'+
+  '<a href="SparkInfinity.pdf#page='+page+'" target="_blank" rel="noopener">'+('Paper · p. '+page)+'</a></div>',
   'diagram-dialog');
  const view=$('.diagram-window'), img=view.querySelector('img');
  const ratio=Number(src.getAttribute('height'))/Number(src.getAttribute('width'));
@@ -215,9 +283,9 @@ document.addEventListener('click',event=>{
  const img=event.target.closest('.photo')?.querySelector('img');
  if(img)openModal(img.alt,'<img class="full-image" src="'+img.getAttribute('src')+'" alt="'+img.alt+'">');
 });
-const bib='@techreport{sparkinfinity2026,\n  title = {SparkInfinity：从人类视触觉演示到跨本体机器人灵巧操作数据的大规模合成},\n  author = {{SparkInfinity Technical Report Team}},\n  institution = {Xianova Robotics and PaXini AI},\n  year = {2026}\n}';
+const bib='@techreport{sparkinfinity2026,\n  title = {SparkInfinity: Large-Scale Synthesis of Cross-Embodiment Robotic Dexterous Manipulation Data from Human Visuo-Tactile Demonstrations},\n  author = {{SparkInfinity Technical Report Team}},\n  institution = {Xianova Robotics and PaXini AI},\n  year = {2026}\n}';
 $$('.open-cite').forEach(b=>b.onclick=()=>{
- openModal('BibTeX','<pre>'+bib+'</pre><button id="copy" class="pill blue"><i>'+icon('copy')+'</i><span>'+t('Copy citation','复制引用')+'</span></button>','citing');
+ openModal('BibTeX','<pre>'+bib+'</pre><button id="copy" class="pill blue"><i>'+icon('copy')+'</i><span>'+'Copy citation'+'</span></button>','citing');
  const btn=$('#copy span');
  $('#copy').onclick=async()=>{
  let copied=false;
@@ -229,10 +297,10 @@ $$('.open-cite').forEach(b=>b.onclick=()=>{
  try{copied=document.execCommand('copy')}catch{}
  if(copied)sel.removeAllRanges();
  }
- btn.textContent=copied?t('Copied','已复制'):t('Text selected · Copy manually','已选中文字，请手动复制');
+ btn.textContent=copied?'Copied':'Text selected · Copy manually';
  };
 });
-// Use the browser's native media controls and both WebVTT tracks.
+// Use the browser's native media controls and the English WebVTT track.
 function connectVideo(root){
  const video=root.querySelector('video');
  const error=root.querySelector('.video-error');
@@ -273,7 +341,7 @@ function playProject(start){
  for(const attr of ['autoplay','loop','muted'])video.removeAttribute(attr);
  video.preload='metadata';
  copy.querySelector('.video-error').hidden=true;
- openModal(t('SparkInfinity · Project video','SparkInfinity · 项目视频'),copy.innerHTML,'film');
+ openModal('SparkInfinity · Project video',copy.innerHTML,'film');
  const clip=connectVideo(modal);
  cleanup=()=>{
   clip.onerror=null;
@@ -314,7 +382,145 @@ function drawWaves(){
  ctx.restore()
  }
 }
-drawWaves();
 new ResizeObserver(drawWaves).observe($('.hero'));
 document.fonts.ready.then(drawWaves);
 
+
+// Each comparison uses a single encoded timeline, including when a panel is enlarged.
+const autoMotion=matchMedia('(prefers-reduced-motion: no-preference)');
+const reels=new Map();
+function reel(root,labels,cols,rows=1){
+ const clip=root.dataset.clip;
+ let player=reels.get(root);
+ if(!player){
+  root.innerHTML=`<div class="screen"><video playsinline muted loop preload="none"></video><div class="tiles"></div></div>
+   <div class="panel-labels"></div><div class="transport"><button class="toggle"></button>
+   <input type="range" value="0" min="0" max="1" step="0.001"><output></output></div>`;
+  const video=root.querySelector('video');
+  const toggle=root.querySelector('.toggle');
+  const range=root.querySelector('input');
+  const output=root.querySelector('output');
+  player={video,playing:autoMotion.matches,visible:false,clip:null};
+  reels.set(root,player);
+  player.update=()=>{
+   const active=player.visible && !modal.open && !document.hidden;
+   if(active && !video.src){
+    video.preload='auto';
+    video.src='media/'+player.clip+'.mp4';
+   }
+   if(active && player.playing){
+    video.play().catch(err=>{if(err.name!=='AbortError')player.playing=false});
+   }else video.pause();
+  };
+  const sync=(time=video.currentTime)=>{
+   range.value=time/(video.duration||1);
+   output.value=time.toFixed(2)+' s';
+   if(root.id==='streams')markFrame(Math.min(jointDegrees.length-1,Math.round(time*30)));
+  };
+  player.label=()=>{
+   toggle.innerHTML=video.paused?icon('play'):'<span aria-hidden="true">Ⅱ</span>';
+   toggle.setAttribute('aria-label',video.paused?'Play':'Pause');
+   range.setAttribute('aria-label','Seek video');
+  };
+  video.onplay=video.onpause=player.label;
+  video.ontimeupdate=video.onloadedmetadata=()=>sync();
+  if(root.id==='streams' && video.requestVideoFrameCallback){
+   function followFrame(now,frame){
+    sync(frame.mediaTime);
+    video.requestVideoFrameCallback(followFrame);
+   }
+   video.requestVideoFrameCallback(followFrame);
+  }
+  toggle.onclick=()=>{player.playing=video.paused;player.update()};
+  range.oninput=()=>{
+   player.playing=false;
+   video.pause();
+   if(video.duration)video.currentTime=range.value*video.duration;
+   sync();
+  };
+  const observer=new IntersectionObserver(([entry])=>{
+   player.visible=entry.isIntersecting;
+   player.update();
+  },{rootMargin:'-60px 0px 0px'});
+  observer.observe(root);
+ }
+ const {video}=player;
+ if(player.clip!==clip){
+  player.clip=clip;
+  player.playing=autoMotion.matches;
+  video.poster='media/'+clip+'.jpg';
+  video.removeAttribute('src');
+  video.load();
+  root.querySelector('output').value='0.00 s';
+  root.querySelector('input').value=0;
+  player.update();
+ }
+ player.label();
+ root.style.setProperty('--cols',cols);
+ root.style.setProperty('--rows',rows);
+ video.setAttribute('aria-label',labels.join(' / '));
+ root.querySelector('.panel-labels').innerHTML=rows===1?labels.map(l=>'<span>'+l+'</span>').join(''):'';
+ const tiles=root.querySelector('.tiles');
+ tiles.replaceChildren(...labels.map((label,i)=>{
+  const button=document.createElement('button');
+  button.setAttribute('aria-label','Enlarge '+label);
+  button.setAttribute('aria-haspopup','dialog');
+  button.innerHTML=icon('zoom');
+  button.onclick=()=>zoomClip(video,label,i,cols,rows);
+  return button;
+ }));
+}
+function zoomClip(video,label,i,cols,rows){
+ const ratio=video.closest('.screen').getBoundingClientRect();
+ const aspect=ratio.width/ratio.height*rows/cols;
+ const start=video.currentTime;
+ openModal(label,`<div class="crop" style="aspect-ratio:${aspect};max-width:${aspect*65}dvh">
+  <video autoplay muted loop playsinline src="media/${video.closest('.reel').dataset.clip}.mp4" style="width:${100*cols}%;left:-${100*(i%cols)}%;top:-${100*Math.floor(i/cols)}%"></video>
+ </div><button class="video-link zoom-toggle"></button>`,'detail-film');
+ const large=$('.crop video');
+ large.currentTime=start;
+ const btn=$('.zoom-toggle');
+ large.onplay=large.onpause=()=>btn.textContent=large.paused?'Play':'Pause';
+ large.onpause();
+ btn.onclick=()=>large.paused?large.play():large.pause();
+ cleanup=()=>{video.currentTime=large.currentTime;large.pause()};
+}
+function updateReels(){reels.forEach(player=>player.update())}
+document.addEventListener('visibilitychange',updateReels);
+new MutationObserver(updateReels).observe(modal,{attributes:true,attributeFilter:['open']});
+$('#source').onclick=()=>openModal('Fruit sorting · Human demonstration',
+ '<video controls autoplay loop muted playsinline poster="media/fruit-source.jpg" src="media/fruit-source.mp4"></video>','film');
+
+function anglePlot(){
+ const labels=['Left arm J4','Thumb MCP','Index MCP'];
+ const lines=labels.map((name,k)=>{
+  const points=jointDegrees.map((frame,i)=>i*4+','+(111-frame[k])).join(' ');
+  return `<polyline points="${points}" stroke="var(--trace${k})" />`;
+ });
+ $('#angles').innerHTML=`<div class="traces">${labels.map((l,i)=>`<span style="--key:var(--trace${i})">${l} <b></b></span>`).join('')}</div>
+ <div class="waveform"><svg viewBox="0 0 864 135" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 11H864 M0 61H864 M0 111H864" stroke="#dce5f4" />${lines.join('')}
+ <line y2="135" stroke="#101a33" id="cursor"/></svg>
+ <span>100°</span><span>50°</span><span>0°</span></div>`;
+ markFrame(Math.round($('#streams video').currentTime*30));
+}
+function markFrame(i){
+ if(!jointDegrees[i]||!$('#cursor'))return;
+ $('#cursor').setAttribute('transform','translate('+i*4+' 0)');
+ $$('.traces b').forEach((el,k)=>el.textContent=jointDegrees[i][k].toFixed(1)+'°');
+}
+function renderMedia(){
+ const gridLabels=$$('.rooms span').flatMap(room=>$$('.matrix-head div').map(item=>
+  [item.firstChild.textContent,item.lastChild.textContent,room.textContent].join(' · ')));
+ reel($('#variations'),gridLabels,4,3);
+ reel($('#lift'),['Without tactile guidance','With tactile guidance'],2);
+ reel($('#streams'),[cameras()[0],cameras()[2],cameras()[3]],3);
+ anglePlot();
+ tabs('#taskTabs','task',['Unscrew a cap','Open a fridge','Insert a test tube','Sort fruit'],()=>{
+  const root=$('#tasks');
+  root.dataset.clip=['cap','fridge','tube','fruit'][state.task];
+  reel(root,['Human demonstration','Physics simulation','Hardware replay'],3);
+ });
+}
+render();
+drawWaves();

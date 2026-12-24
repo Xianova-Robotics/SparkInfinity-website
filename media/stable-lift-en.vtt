@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00.320 --> 00:03.780
+Three robots. Three rooms.
+One human demonstration.
+
+00:04.140 --> 00:07.900
+SparkInfinity turns human touch
+into training data for robots.
+
+00:08.240 --> 00:11.750
+Switch robots, and you may have to
+repeat the teleoperation.
+
+00:11.750 --> 00:13.910
+Each arm has a different reach.
+
+00:14.360 --> 00:17.880
+And if the fingers miss their contacts,
+the carton slips away.
+
+00:18.140 --> 00:21.320
+Here, a person lifts a carton of coconut milk.
+
+00:21.320 --> 00:23.170
+Cameras track the motion.
+
+00:23.170 --> 00:25.960
+The glove records contact at each fingertip.
+
+00:26.180 --> 00:28.830
+We fit a hand model to the contact points,
+
+00:28.830 --> 00:31.320
+and track the object's position and orientation.
+
+00:31.690 --> 00:35.480
+Touch guides the robot's fingers
+to the same contact regions.
+
+00:35.480 --> 00:38.960
+We compare the simulated lift
+with the human demonstration.
+
+00:39.380 --> 00:42.400
+We transfer the grasp to different hands
+and a gripper.
+
+00:42.400 --> 00:45.130
+We keep only the motions
+that pass our checks.
+
+00:45.820 --> 00:47.480
+Where should the case start?
+
+00:47.480 --> 00:49.940
+We map the area each robot can reach,
+
+00:49.940 --> 00:51.980
+then sample positions on the table.
+
+00:52.330 --> 00:55.010
+The waist and arms adapt to each layout.
+
+00:55.010 --> 00:58.770
+The fingers keep their verified motion
+relative to the case.
+
+00:59.550 --> 01:02.630
+Here are nine variations
+of the same pick and place,
+
+01:02.630 --> 01:05.030
+across three robots and three rooms.
+
+01:05.480 --> 01:08.240
+For each motion, the head and wrist cameras
+
+01:08.240 --> 01:10.780
+stay in sync with the robot's joint angles.
+
+01:11.520 --> 01:14.680
+We tested four hands on 80 demonstrations.
+
+01:14.680 --> 01:17.480
+With touch, the success rate in simulation
+
+01:17.480 --> 01:20.610
+rose by 22.5 percentage points.
+
+01:21.390 --> 01:24.560
+On real hardware, the robot replays
+joint commands
+
+01:24.560 --> 01:27.160
+without visual or tactile feedback.

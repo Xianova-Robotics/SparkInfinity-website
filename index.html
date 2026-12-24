@@ -1,25 +1,192 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SparkInfinity</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="alternate" hreflang="en" href="en/">
-  <link rel="alternate" hreflang="zh-Hans" href="zh/">
-  <script>
-    const language = /^zh\b/i.test(navigator.language) ? 'zh' : 'en';
-    const entry = location.protocol === 'file:' ? '/index.html' : '/';
-    location.replace(language + entry + location.search + location.hash);
-  </script>
-  <style>
-    body {margin:15vh auto;text-align:center;font:18px system-ui,sans-serif}
-    img {width:min(72vw,320px);filter:brightness(0)}
-    a {display:inline-block;padding:1em;color:#161616}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>SparkInfinity — Visuo-Tactile Robot Data Synthesis</title>
+<meta name="description" content="Explore how SparkInfinity turns human demonstrations into dexterous manipulation data across robot hands, bodies and scenes.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
 </head>
 <body>
-  <img src="assets/brand.svg" alt="SparkInfinity">
-  <p><a href="en/index.html" lang="en">English</a><a href="zh/index.html" lang="zh-Hans">简体中文</a></p>
+<header>
+  <div class="nav-shell">
+    <a class="brand" href="#overview"><img src="wordmark.svg" alt="SparkInfinity"></a>
+    <nav id="main-nav">
+      <a class="current" href="#overview" data-zh="概览">Overview</a>
+      <a href="#abstract" data-zh="摘要">Abstract</a>
+      <a href="#touch" data-zh="为什么需要触觉">Why Touch?</a>
+      <a href="#method" data-zh="方法">How It Works</a>
+      <a href="#explore" data-zh="一对多扩展">One to Many</a>
+      <a href="#sample" data-zh="数据样本">Data Sample</a>
+    </nav>
+    <div class="nav-tools">
+      <button id="language" class="language" aria-label="切换中文"><i data-icon="globe"></i><span data-zh="EN">中文</span></button>
+      <a class="pill dark" href="SparkInfinity.pdf" target="_blank" rel="noopener"><i data-icon="paper"></i><span data-zh="论文">Paper</span></a>
+      <button id="menu" aria-controls="main-nav" aria-expanded="false" aria-label="Menu"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="overview" class="hero">
+    <canvas id="waves" aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1>Spark<span>Infinity</span></h1>
+      <p class="tagline" data-zh="一次人类演示，多种机器人操作轨迹">One Human Demonstration, Many Robot Trajectories</p>
+      <div class="logos"><img src="assets/xianova.png" alt="Xianova Robotics"><b></b><img src="assets/paxini.png" alt="PaXini AI"></div>
+    </div>
+    <div class="film hero-film" id="project-video">
+      <video src="media/stable-lift.mp4" poster="media/stable-lift.jpg" width="1920" height="1080" autoplay muted loop playsinline controls preload="auto" aria-label="SparkInfinity · Project video">
+        <track kind="captions" srclang="en" src="media/stable-lift-en.vtt" label="English">
+        <track kind="subtitles" srclang="zh" src="media/stable-lift-zh.vtt" label="简体中文">
+      </video>
+      <p class="video-error" hidden><span data-zh="播放失败。">Playback failed.</span> <a href="media/stable-lift.mp4" target="_blank" rel="noopener" data-zh="直接打开视频">Open the video directly</a></p>
+    </div>
+  </section>
+  <section id="abstract" class="block" aria-labelledby="abstract-title">
+    <div class="wrap abstract-layout">
+      <article>
+        <div class="abstract-heading">
+          <h2 id="abstract-title" data-zh="摘要">Abstract</h2>
+          <a class="pipeline-link" href="#pipeline"><i data-icon="flowchart"></i><span data-zh="查看图 5">View Figure 5</span></a>
+        </div>
+        <div class="abstract-text abstract-brief" lang="en">
+          <p><strong>SparkInfinity</strong> turns video and touch signals from one human demonstration into training data for multiple robots. It verifies each grasp in simulation, then reuses the hand and object trajectories to plan each robot’s upper-body motion.</p>
+          <p>Across 640 simulations with four dexterous hands, tactile guidance raised object tracking success from <strong>58.75% to 81.25%</strong>.</p>
+        </div>
+        <div class="abstract-text abstract-brief" lang="zh-CN">
+          <p><strong>SparkInfinity</strong> 将一次人类演示的视频和触觉信号转化为多种机器人的训练数据。系统先在仿真中验证抓取，再复用手与物体的运动轨迹，为不同机器人规划上身动作。</p>
+          <p>在四款灵巧手的 640 次仿真中，触觉引导使物体跟踪成功率从 <strong>58.75% 提升至 81.25%</strong>。</p>
+        </div>
+        <details class="abstract-full">
+          <summary>
+            <span class="read-more" data-zh="展开完整摘要">Read full abstract</span>
+            <span class="read-less" data-zh="收起完整摘要">Hide full abstract</span>
+            <i data-icon="chevron"></i>
+          </summary>
+        <div class="abstract-text" lang="en">
+          <p>Training general-purpose robot manipulation policies at scale requires physically realistic data across a wide range of robots, end effectors and visual environments. Teleoperation and centralized data collection are costly, tied to specific hardware and often limited to a few settings. Wearable and vision-only systems can capture human demonstrations without a robot, but differences in human and robot workspaces and a lack of contact dynamics make transfer to different hands unreliable.</p>
+          <p>We present <strong>SparkInfinity</strong>, a physics-constrained pipeline that combines vision and touch to turn wearable human demonstrations into robot manipulation data for policy training. It separates the problem into two stages.</p>
+          <p><strong>Phase 1</strong> maps glove kinematics and tactile readings onto a continuous MANO hand surface. We combine reconstructed hand motion, contact timing, synchronized multi-view RGB-D observations and 6D object trajectories to solve for physically feasible motion in free-body simulation. A common execution interface supports fully actuated hands (XHand1, Sharpa Wave, WUJI), an underactuated hand (PaXini DexH13) and parallel grippers (AG2F120S, EG2).</p>
+          <p><strong>Phase 2</strong> freezes each validated hand–object trajectory. Robot-specific workspace maps, touch-gated upper-body optimization and independent geometry checks adapt it to six platforms (AlphaBot2, O1, PaXini T21, Unitree G1, AGIBOT A3 and Robotera L7). We render synchronized views across scenes without projecting full-body human poses onto the robots.</p>
+          <p>Across 80 real tabletop demonstrations, the mean MANO finger-pad position residual relative to calibrated glove targets was 0.377 mm overall and 0.148 mm for active pads. In 640 MuJoCo Warp simulations across four dexterous hands, joint tactile guidance raised physical retargeting success from <strong>58.75% to 81.25%</strong> (+22.50 percentage points). Same-finger contact recall within 20 mm rose from 21.9% to 42.8%, and the mean longest pinch interruption fell by 49.5%, from 768 to 388 ms.</p>
+          <p>We conclude with practical lessons on tactile anchoring, resolving 6D pose ambiguities with vision and touch, and targeting data augmentation to reachable workspaces.</p>
+        </div>
+        <div class="abstract-text" lang="zh-CN">
+          <p>规模化训练通用机器人操作策略，离不开兼顾物理真实性与多样化本体、末端执行器及视觉环境的大规模数据集。然而，传统真机遥操作与集中式数采中心成本高昂、硬件割裂且采集背景单一；而便携式或纯视觉人体采集虽摆脱了真机束缚，却受限于人机工作空间失配与真实接触动力学缺失，难以可靠迁移至异构灵巧末端。</p>
+          <p>为此，我们提出 <strong>SparkInfinity</strong>——一套视触觉融合、物理约束且跨本体解耦的数据合成管线，能够将可穿戴人类视触觉演示高效转化为可直接用于策略训练的机器人操作数据集。SparkInfinity 采用两阶段解耦架构：</p>
+          <p>（i）<strong>阶段一（Phase 1）</strong>将手套运动学与触觉读数映射至连续的 MANO 手部表面，结合重建的手部运动、接触时序、同步多视角 RGB-D 与 6D 物体轨迹，在自由刚体物理仿真中求解统一执行契约下的物理重定向，覆盖全驱动灵巧手（XHand1、Sharpa Wave、WUJI）、欠驱动灵巧手（PaXini DexH13）及平行夹爪（AG2F120S、EG2）；</p>
+          <p>（ii）<strong>阶段二（Phase 2）</strong>将通过物理验收的执行结果封装为不可变物理源，在不依赖人体全身姿态投影的前提下，借助各本体专属工作空间图谱（Workspace Atlas）、触觉门控上身轨迹优化与独立几何验收，将其适配至六款双臂与人形平台（AlphaBot2、O1、PaXini T21、Unitree G1、AGIBOT A3、Robotera L7）并完成多场景同步渲染交付。</p>
+          <p>在 80 条真实桌面演示中，MANO 指腹相对标定手套目标的平均位置残差为 0.377 mm，活跃指腹为 0.148 mm。在四款灵巧手的 640 次 MuJoCo Warp 仿真中，联合触觉引导使物理重定向执行成功率由 <strong>58.75% 跃升至 81.25%</strong>（+22.50 个百分点），20 mm 同指接触召回率由 21.9% 几乎翻倍至 42.8%，并将最长捏持中断压缩近半（−49.5%，768 → 388 ms）。</p>
+          <p>最后，我们总结了触觉锚定、视触觉 6D 位姿消歧与可达空间定向增强三项一线工程经验。</p>
+        </div>
+        </details>
+      </article>
+      <figure class="paper-figure" id="system" data-page="2">
+        <button class="diagram" aria-haspopup="dialog" aria-labelledby="system-name system-zoom">
+          <img src="assets/system-overview.png" width="2716" height="2344" loading="lazy" alt="SparkInfinity system overview" data-alt-zh="SparkInfinity 系统概览，从视触觉采集到六种末端、跨本体合成、同步数据和触觉实验">
+        </button>
+        <figcaption>
+          <span class="diagram-name" id="system-name" data-zh="系统概览">System overview</span>
+          <button class="diagram-open" id="system-zoom" aria-haspopup="dialog"><i data-icon="zoom"></i><span data-zh="放大查看">Enlarge</span></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="touch" class="block">
+    <div class="wrap">
+      <div class="heading">
+        <span class="eyebrow" data-zh="为什么需要触觉">Why Touch?</span>
+        <h2 data-zh="手指碰到了，位置对了吗？">Did the fingers touch the right spot?</h2>
+        <p data-zh="对比同一时刻的两次独立仿真回放。即使都抓住物体，手指落点也可能相差几厘米。">Compare two simulation replays at the same instant. Even when both hands make contact, their fingertips can land centimeters apart.</p>
+      </div>
+      <div id="touchTabs" class="tabs"></div>
+      <div id="contact" aria-live="polite"></div>
+      <div class="summary">
+        <h3 data-zh="从单帧到 640 次仿真实验">Across 640 simulation runs</h3>
+        <p data-zh="80 条真实单手演示分别适配 4 款灵巧手，得到 320 组配对实验。每组分别关闭和开启触觉引导。">80 single-hand demonstrations across four dexterous hands form 320 pairs. Each pair was run with tactile guidance off and on.</p>
+        <div id="metrics"></div>
+        <details id="results">
+          <summary><span data-zh="按灵巧手查看跟踪成功率">Tracking success by hand</span><i data-icon="chevron"></i></summary>
+          <div id="chart"></div>
+          <p data-zh="联合触觉引导同时改变 MANO 拟合权重和物体表面的接触锚点。开启后，79 组从失败变为成功，7 组从成功变为失败。">Tactile guidance changes both MANO fitting weights and object-surface contact anchors. With guidance on, 79 pairs changed from failure to success and seven changed from success to failure.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="block tinted" id="method">
+    <div class="wrap">
+      <div class="heading">
+        <span class="eyebrow" data-zh="方法">How It Works</span>
+        <h2 data-zh="先求解抓取，再适配机器人。">Solve the grasp. Then fit the robot.</h2>
+        <p data-zh="每种末端单独求解手与物体的运动。轨迹通过物理验证后，换用不同的机器人本体时就可以复用。">Each hand or gripper gets its own motion. Once verified in physics simulation, that motion can be reused across robot bodies.</p>
+      </div>
+      <figure class="paper-figure" id="pipeline" data-page="12">
+        <button class="diagram" aria-haspopup="dialog" aria-labelledby="pipeline-name pipeline-zoom">
+          <img src="assets/figure-5.png" width="2800" height="1484" loading="lazy" alt="Each robot’s workspace map guides object placement. BodyFit adapts upper-body motion while preserving the grasp. Verified trajectories enter the library." data-alt-zh="根据各机器人的工作空间图谱筛选物体摆放位置。BodyFit 保持手物相对运动，调整上身姿态。通过验证的轨迹存入轨迹库。">
+        </button>
+        <figcaption>
+          <span class="diagram-name" id="pipeline-name" data-zh="图 5 · 工作空间感知的跨本体泛化与全身适配">Figure 5 · Workspace-aware generalization across robots and whole-body adaptation</span>
+          <button class="diagram-open" id="pipeline-zoom" aria-haspopup="dialog"><i data-icon="zoom"></i><span data-zh="放大查看">Enlarge</span></button>
+        </figcaption>
+      </figure>
+      <div class="method-layout">
+        <div id="steps"></div>
+        <div id="stepView" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="explore">
+    <div class="wrap">
+      <div class="heading">
+        <span class="eyebrow" data-zh="一对多扩展">One to Many</span>
+        <h2 data-zh="同一个文具盒，换种方式搬。">One pencil case, many ways to move it.</h2>
+        <p data-zh="以同一次人类演示为起点，对比末端的抓法、机器人的姿态和不同的场景布局。">Start with the same human demonstration. Compare the grasp, the robot’s posture and the surrounding scene.</p>
+        <button class="video-link" aria-haspopup="dialog" data-video-start="59"><i data-icon="play"></i><span data-zh="观看三款机器人在三个场景中的演示">Watch all nine variations</span><time datetime="PT59S">0:59</time></button>
+      </div>
+      <div id="exploreTabs" class="tabs"></div>
+      <div id="examples" aria-live="polite"></div>
+      <details id="coverage">
+        <summary><span data-zh="系统支持的 6 种末端与 6 款机器人">All six end effectors and six robot bodies</span><i data-icon="chevron"></i></summary>
+        <div id="catalog"></div>
+        <p data-zh="上方列出系统各自支持的末端和本体。图中为部分组合示例，灵巧手与夹爪用洗衣液壶任务展示。">These are the supported hands, grippers and bodies. The images show selected combinations, with the detergent jug task illustrating end effectors.</p>
+      </details>
+    </div>
+  </section>
+  <section class="block tinted" id="sample">
+    <div class="wrap">
+      <div class="heading">
+        <span class="eyebrow" data-zh="数据样本">Data Sample</span>
+        <h2 data-zh="四路相机，一条时间轴。">Four views, one timeline.</h2>
+        <p data-zh="查看 O1 在厨房搬运文具盒的合成数据。先看同一时刻的四个视角，再切换动作阶段。">Explore a synthesized episode of O1 moving the pencil case in a kitchen. Inspect a synchronized frame or select a phase of the task.</p>
+      </div>
+      <div id="sampleTabs" class="tabs"></div>
+      <div id="views" aria-live="polite"></div>
+      <div class="sample-meta">
+        <div><h3 data-zh="每条样本包含什么？">What comes with an episode?</h3>
+          <p data-zh="O1 与 Sharpa Wave · 厨房 · 仿真渲染">O1 with Sharpa Wave · Kitchen · Simulation</p></div>
+        <ul>
+          <li><i data-icon="camera"></i><span data-zh="同步 RGB 画面、相机内外参">Synchronized RGB frames and camera calibration</span></li>
+          <li><i data-icon="robot"></i><span data-zh="机器人关节、手指状态与双侧末端位姿">Joint and finger states, poses of both end effectors</span></li>
+          <li><i data-icon="cube"></i><span data-zh="物体轨迹、任务指令、源演示与变体标识">Object trajectory, instruction, source and variant IDs</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="closing" id="citation">
+    <div class="wrap">
+      <div><h3 data-zh="实验范围与局限">Scope and limitations</h3><p data-zh="定量结果来自第一阶段的单手桌面抓放仿真。片尾真机按关节指令开环回放，没有使用视觉或触觉反馈。真机策略效果仍待评估。">The reported metrics cover stage-one simulation of single-hand tabletop tasks. In the video, the robot replays joint commands on real hardware without visual or tactile feedback. Real-world policy performance remains to be evaluated.</p>
+        <button class="video-link" aria-haspopup="dialog" data-video-start="81"><i data-icon="play"></i><span data-zh="观看真机开环回放">Watch the hardware replay</span><time datetime="PT1M21S">1:21</time></button></div>
+      <div class="reference"><h3 data-zh="引用 SparkInfinity">Cite SparkInfinity</h3><p>SparkInfinity Technical Report Team<br>Xianova Robotics · PaXini AI</p>
+      <button class="pill outline open-cite"><i data-icon="quote"></i>BibTeX</button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#overview"><img src="wordmark.svg" alt="SparkInfinity"></a><a href="SparkInfinity.pdf" target="_blank" rel="noopener" data-zh="技术报告（中文 PDF）">Technical report (Chinese PDF)</a></div></footer>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-shell"><div class="modal-bar"><h3 id="modal-title"></h3><button class="close" aria-label="Close" autofocus><i data-icon="close"></i></button></div><div id="modal-body"></div></div></dialog>
 </body>
 </html>

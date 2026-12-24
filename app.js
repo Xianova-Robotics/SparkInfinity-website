@@ -400,28 +400,46 @@ function reel(root,labels,cols,rows=1){
   const toggle=root.querySelector('.toggle');
   const range=root.querySelector('input');
   const output=root.querySelector('output');
+  const sourceVid=root.id==='variations'?$('#source-video'):null;
   player={video,playing:autoMotion.matches,visible:false,clip:null};
   reels.set(root,player);
+  const syncSource=(force=false)=>{
+   if(!sourceVid)return;
+   if(sourceVid.readyState>=1 && (force || Math.abs(sourceVid.currentTime-video.currentTime)>0.3)){
+    const cap=sourceVid.duration||video.currentTime;
+    sourceVid.currentTime=Math.min(video.currentTime,cap);
+   }
+  };
   player.update=()=>{
    const active=player.visible && !modal.open && !document.hidden;
    if(active && !video.src){
     video.preload='auto';
     video.src='media/'+player.clip+'.mp4';
    }
+   if(active && sourceVid && !sourceVid.src){
+    sourceVid.preload='auto';
+    sourceVid.src='media/fruit-source.mp4';
+   }
    if(active && player.playing){
     video.play().catch(err=>{if(err.name!=='AbortError')player.playing=false});
-   }else video.pause();
+    if(sourceVid){syncSource();sourceVid.play().catch(()=>{})}
+   }else{
+    video.pause();
+    if(sourceVid)sourceVid.pause();
+   }
   };
   const sync=(time=video.currentTime)=>{
    range.value=time/(video.duration||1);
    output.value=time.toFixed(2)+' s';
    if(root.id==='streams')markFrame(Math.min(jointDegrees.length-1,Math.round(time*30)));
+   if(sourceVid && !video.paused)syncSource();
   };
   player.label=()=>{
    toggle.innerHTML=video.paused?icon('play'):'<span aria-hidden="true">Ⅱ</span>';
    toggle.setAttribute('aria-label',video.paused?'Play':'Pause');
    range.setAttribute('aria-label','Seek video');
   };
+  if(sourceVid)sourceVid.onloadedmetadata=()=>syncSource(true);
   video.onplay=video.onpause=player.label;
   video.ontimeupdate=video.onloadedmetadata=()=>sync();
   if(root.id==='streams' && video.requestVideoFrameCallback){
@@ -435,7 +453,9 @@ function reel(root,labels,cols,rows=1){
   range.oninput=()=>{
    player.playing=false;
    video.pause();
+   if(sourceVid)sourceVid.pause();
    if(video.duration)video.currentTime=range.value*video.duration;
+   syncSource(true);
    sync();
   };
   const observer=new IntersectionObserver(([entry])=>{
@@ -488,8 +508,22 @@ function zoomClip(video,label,i,cols,rows){
 function updateReels(){reels.forEach(player=>player.update())}
 document.addEventListener('visibilitychange',updateReels);
 new MutationObserver(updateReels).observe(modal,{attributes:true,attributeFilter:['open']});
-$('#source').onclick=()=>openModal('Fruit sorting · Human demonstration',
- '<video controls autoplay loop muted playsinline poster="media/fruit-source.jpg" src="media/fruit-source.mp4"></video>','film');
+$('#source').onclick=()=>{
+ const src=$('#source-video');
+ const start=src?src.currentTime:0;
+ openModal('Fruit sorting · Human demonstration',
+  '<video controls autoplay loop muted playsinline poster="media/fruit-source.jpg" src="media/fruit-source.mp4"></video>','film');
+ const large=$('#modal video');
+ if(large){
+  large.currentTime=start;
+  cleanup=()=>{
+   const player=reels.get($('#variations'));
+   if(src)src.currentTime=large.currentTime;
+   if(player)player.video.currentTime=large.currentTime;
+   large.pause();
+  };
+ }
+};
 
 function anglePlot(){
  const labels=['Left arm J4','Thumb MCP','Index MCP'];

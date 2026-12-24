@@ -94,16 +94,33 @@
         <span class="eyebrow">One to Many</span>
         <h2>Cross-Embodiment &amp; Multi-Scene Synthesis from One Demo</h2>
         <p>From a single human fruit-sorting demonstration, SparkInfinity synthesizes physics-verified rollouts across four robot–hand pairings and three visual environments—without collecting new robot data.</p>
-        <button class="video-link" id="source" aria-haspopup="dialog"><i data-icon="play"></i><span>Watch the human demonstration</span></button>
       </div>
-      <div class="matrix">
-        <div class="matrix-head">
-          <div>RobotEra L7<small>XHand1</small></div><div>PaXini T21<small>DexH13</small></div><div>O1<small>Sharpa Wave</small></div><div>AlphaBot2<small>AG2F120S</small></div>
+      <div class="generalize">
+        <div class="source-card" id="source-panel">
+          <div class="source-head">
+            <span class="source-badge">1 Human Input</span>
+            <strong>Fruit-Sorting Demo</strong>
+            <small>RGB-D + PaXini Ex2 tactile gloves</small>
+          </div>
+          <div class="source-screen">
+            <video id="source-video" playsinline muted loop preload="none" poster="media/fruit-source.jpg" aria-label="Fruit sorting · Human demonstration"></video>
+            <button type="button" id="source" class="source-zoom" aria-label="Enlarge human demonstration" aria-haspopup="dialog"><i data-icon="zoom"></i></button>
+          </div>
+          <p class="source-note">Synced live with all 12 rollouts</p>
         </div>
-        <div class="rooms"><span>Kitchen</span><span>Living room</span><span>Workshop</span></div>
-        <div class="reel" id="variations" data-clip="fruit-grid"></div>
+        <div class="generalize-arrow" aria-hidden="true">
+          <span>1 → 12</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </div>
+        <div class="matrix">
+          <div class="matrix-head">
+            <div>RobotEra L7<small>XHand1</small></div><div>PaXini T21<small>DexH13</small></div><div>O1<small>Sharpa Wave</small></div><div>AlphaBot2<small>AG2F120S</small></div>
+          </div>
+          <div class="rooms"><span>Kitchen</span><span>Living room</span><span>Workshop</span></div>
+          <div class="reel" id="variations" data-clip="fruit-grid"></div>
+        </div>
       </div>
-      <p class="caption matrix-hint">Select any tile to enlarge.</p>
+      <p class="caption matrix-hint">Shared timeline controls both the human demonstration and all 12 rollouts. Select any video to enlarge.</p>
       <div class="subheading">
         <h3>Decomposing Generalization Across Hands, Bodies, Layouts, and Scenes</h3>
         <p>Using a pencil-case manipulation task as a controlled case study, inspect how a single demonstration adapts across end effectors, robot bodies, tabletop placements, and scenes.</p>

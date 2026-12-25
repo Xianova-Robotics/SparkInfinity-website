@@ -9,9 +9,9 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261225a">
+<link rel="stylesheet" href="style.css?v=20261225e">
 <script defer src="angles.js"></script>
-<script defer src="app.js?v=20261225c"></script>
+<script defer src="app.js?v=20261225e"></script>
 </head>
 <body>
 <header>
@@ -140,6 +140,11 @@
           <h3>Higher Accuracy. More Natural Grasp Postures.</h3>
           <p>Across representative trials, corresponding vertices on the two fitted MANO hands differ by only 0.50–1.49 mm on average—yet kinematic retargeting alone causes robot fingertips to drift centimeters off target or hover without contact.</p>
           <p>Tactile gloves capture per-finger contact timing; projecting these signals onto the MANO surface and 6D object pose establishes explicit contact anchors that guide both precise tracking and realistic hand configurations.</p>
+          <div class="touch-stats">
+            <div><span>Tracking Success</span><strong>+22.5 pp</strong><small>58.75% → 81.25%</small></div>
+            <div><span>Contact Recall</span><strong>≈ 2.0×</strong><small>21.9% → 42.8%</small></div>
+            <div><span>Pinch Gap</span><strong>−49.5%</strong><small>768 → 388 ms</small></div>
+          </div>
         </div>
       </div>
       <div id="touchTabs" class="tabs"></div>

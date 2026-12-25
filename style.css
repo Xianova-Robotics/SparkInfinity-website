@@ -67,6 +67,11 @@ h3{font-size:clamp(24px,2vw,32px);letter-spacing:-.04em}
 .tabs button{font:700 15px/1.25 var(--title);color:#516078;letter-spacing:-.012em;border-radius:30px;padding:12px 21px;transition:background .2s,color .2s}
 .tabs button:hover{color:var(--blue)}
 .tabs button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 8px #14275518}
+.touch-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.touch-stats div{background:var(--wash);border:1px solid #dce6f9;border-radius:12px;padding:12px 10px;text-align:center}
+.touch-stats span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.touch-stats strong{display:block;font:700 20px/1.25 var(--title);color:var(--blue);margin:4px 0 2px;letter-spacing:-.03em}
+.touch-stats small{display:block;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
 .compare{display:grid;grid-template-columns:1fr 1fr .97fr;align-items:center;gap:24px}
 .compare .photo{border:1px solid var(--line);background:#fff;aspect-ratio:468/378}
 .compare img{object-fit:contain}
@@ -75,7 +80,8 @@ h3{font-size:clamp(24px,2vw,32px);letter-spacing:-.04em}
 .compare figcaption.off strong{color:#67758b}
 .annotation{padding-left:22px}
 .annotation h3{font-size:24px}
-.annotation p{margin:13px 0}
+.annotation p{margin:11px 0}
+.annotation .posture-tag{font:700 14px/1.4 var(--title);color:var(--blue);margin:8px 0 6px}
 .annotation .eyebrow{letter-spacing:0;text-transform:none;margin-bottom:10px}
 .annotation dl{padding:0;margin:14px 0 0;display:grid;gap:8px}
 .annotation dt{color:var(--muted);font-size:14px}

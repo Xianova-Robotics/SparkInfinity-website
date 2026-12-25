@@ -121,7 +121,7 @@ function placements(){
  const pins=labels.map(([left,top],i)=>`<button aria-label="${i+1} · ${records[897-i].join(' · ')}" style="left:${left}%;top:${top}%">${i+1}</button>`);
  $('#examples').innerHTML=`<div class="placements">
    <div><div class="tabletop"><svg aria-hidden="true">${shapes.join('')}</svg><span></span>${pins.join('')}</div>
-   <p class="caption">${'Select any numbered placement to inspect the adapted robot posture and object pose at t = 4.00 s.'}</p></div>
+   <p class="caption"><strong>Workspace Generalization</strong> — Object positions, orientations, and operating regions vary across reachable space. Select a numbered placement to inspect the pose at t = 4.00 s.</p></div>
    <div id="pose"></div></div>`;
  const buttons=$$('.tabletop button');
  const guides=$$('.tabletop g');
@@ -150,10 +150,10 @@ function examples(){
     ? bodyNames.map((name,j)=>frame(311+j,name))
     : [896,893,890].map(n=>frame(n,data[n][2],'',data[n].join(' · '))));
  const desc=[
- 'A unified execution interface retargets human demonstrations across six end effectors—including fully actuated dexterous hands, an underactuated hand, and parallel grippers.',
- 'Validated hand–object trajectories transfer across six dual-arm and humanoid platforms by adapting upper-body kinematics to each robot’s reachable workspace.',
+ '<strong>End-Effector Generalization</strong> — Different dexterous hands and parallel grippers execute the same grasp and manipulation task.',
+ '<strong>Robot Embodiment Generalization</strong> — Different dual-arm and humanoid robots perform the same manipulation by adapting upper-body kinematics.',
  null,
- 'Validated trajectories render cleanly across diverse visual environments with varied tabletop layouts and camera viewpoints.'
+ '<strong>Visual Environment Generalization</strong> — Rooms, backgrounds, furniture, textures, and lighting vary independently while preserving the verified motion.'
  ];
  const cls=i===0?'six-grid':(i===1?'six-grid robots-grid':'');
  $('#examples').innerHTML='<div class="examples-grid '+cls+'">'+frames.join('')+'</div><p class="caption">'+desc[i]+'</p>';

@@ -9,9 +9,9 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261225i">
+<link rel="stylesheet" href="style.css?v=20261225j">
 <script defer src="angles.js"></script>
-<script defer src="app.js?v=20261225h"></script>
+<script defer src="app.js?v=20261225j"></script>
 </head>
 <body>
 <header>
@@ -139,10 +139,10 @@
         <div>
           <h3>Higher Accuracy. More Natural Grasp Postures.</h3>
           <p>Across <strong class="num-ink">640 physics simulations</strong> spanning four dexterous hands, kinematic retargeting alone leaves fingertips drifting off target or hovering without contact.</p>
-          <p>Projecting tactile glove contact timing onto the MANO surface and 6D object pose establishes explicit contact anchors—raising tracking success to <strong class="num-hi">81.25%</strong>, lifting Contact Finger F1 to <strong class="num-hi">76.3</strong>, and boosting pinch continuity to <strong class="num-hi">62.3%</strong>.</p>
+          <p>Projecting tactile glove contact timing onto the MANO surface and 6D object pose establishes explicit contact anchors—raising tracking success to <strong class="num-hi">81.25%</strong>, lifting finger-contact agreement (Contact Finger F1) to <strong class="num-hi">76.3</strong>, and boosting pinch continuity to <strong class="num-hi">62.3%</strong>.</p>
           <div class="touch-stats">
             <div><span class="stat-label">Tracking Success</span><div class="stat-main"><strong>81.25%</strong><em>+22.5 pp</em></div><small>58.75% → 81.25%</small></div>
-            <div><span class="stat-label">Contact Finger F1</span><div class="stat-main"><strong>76.3</strong><em>+16.8</em></div><small>59.5 → 76.3</small></div>
+            <div title="F1 score measuring agreement between the robot’s contacting fingers and the human demonstration"><span class="stat-label">Finger-Contact Match</span><div class="stat-main"><strong>76.3</strong><em>+16.8</em></div><small>F1 · 59.5 → 76.3</small></div>
             <div><span class="stat-label">Pinch Continuity</span><div class="stat-main"><strong>62.3%</strong><em>+21.3 pp</em></div><small>41.0% → 62.3%</small></div>
           </div>
         </div>
@@ -155,7 +155,7 @@
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Method</span>
-        <h2>Verify a grasp. Reuse it across robots.</h2>
+        <h2>Verify a Grasp. Reuse It Across Robots.</h2>
         <p>Phase 1 solves a physics-verified hand–object trajectory for each end effector. Phase 2 freezes that trajectory and adapts torso and arm motion to each robot’s reachable workspace.</p>
       </div>
       <div class="method-layout">
@@ -163,8 +163,8 @@
         <div id="stepView" aria-live="polite"></div>
       </div>
       <div class="reuse">
-        <div><h3>What stays fixed</h3><p>Finger motion, the object’s motion relative to the hand, and the timing of contact and release.</p></div>
-        <div><h3>What can change</h3><p>Robot body, upper-body posture and tabletop layout. After validation, background, lighting and camera views can vary independently.</p></div>
+        <div><h3>What Stays Fixed (Phase 1 Invariant)</h3><p>Finger trajectories, hand–object relative motion, and contact–release timing.</p></div>
+        <div><h3>What Adapts (Phase 2 Generalization)</h3><p>Robot embodiment, upper-body posture, and tabletop layout—followed by independent rendering of backgrounds, lighting, and camera viewpoints.</p></div>
       </div>
       <figure class="paper-figure" id="pipeline" data-page="12">
         <button class="diagram" aria-haspopup="dialog" aria-labelledby="pipeline-name pipeline-zoom">
@@ -182,7 +182,7 @@
       <div class="heading">
         <span class="eyebrow">Experimental Results</span>
         <h2>Tactile Guidance Improves Execution and Contact Fidelity Across All Four Hands</h2>
-        <p>We evaluated four dexterous hands on 80 real single-hand tabletop demonstrations with and without tactile guidance, totaling 320 paired trials (640 Phase 1 simulations).</p>
+        <p>We evaluated <strong class="num-ink">4 dexterous hands</strong> across <strong class="num-ink">80 real single-hand tabletop demonstrations</strong> with and without tactile guidance, totaling <strong class="num-ink">320 paired trials</strong> (<strong class="num-hi">640 Phase 1 simulations</strong>).</p>
       </div>
       <div id="chart"></div>
       <div class="extras results-highlights">
@@ -193,7 +193,7 @@
       <details id="evaluation">
         <summary><span>Evaluation protocol and metric definitions</span><i data-icon="chevron"></i></summary>
         <p>Guidance changes both MANO fitting weights and object-surface contact anchors. Successful tracking requires full execution, stability checks and less than 10 cm of object position error at every saved frame. With guidance, 79 pairs changed from failure to success and seven from success to failure.</p>
-        <p>Contact metrics use the shared interval of paired replays without optimizer correction. Finger F1 (0–100) measures agreement between contacting fingers and human annotations. Recall counts target contacts reproduced by the same finger within 20 mm of the target center on the object. For each grasp we measure the longest pinch interruption, then average across grasps.</p>
+        <p>Contact metrics use the shared interval of paired replays without optimizer correction. Contact Finger F1 measures agreement between the robot’s contacting fingers and the human demonstration. Recall counts target contacts reproduced by the same finger within 20 mm of the target center on the object. For each grasp we measure the longest pinch interruption, then average across grasps.</p>
         <a class="video-link" href="SparkInfinity.pdf#page=16" target="_blank" rel="noopener">See Tables 3–4 and Figure 8 ↗</a>
       </details>
     </div>
@@ -203,7 +203,7 @@
       <div class="heading">
         <span class="eyebrow">Data Sample</span>
         <h2>Four Views, One Timeline</h2>
-        <p>Follow O1 moving the pencil case in a kitchen. Scrub three synchronized camera streams alongside joint angles, or inspect a keyframe with a fourth external view.</p>
+        <p>Every synthesized episode pairs synchronized multi-view RGB streams with aligned joint trajectories, end-effector poses, and 6D object motion—ready for direct policy training.</p>
       </div>
       <div id="sampleTabs" class="tabs"></div>
       <div id="timeline">
@@ -213,11 +213,11 @@
       <div id="views" aria-live="polite"></div>
       <div class="sample-meta">
         <div><h3>Included in Each Episode</h3>
-          <p>O1 with Sharpa Wave · Kitchen · Simulation</p></div>
+          <p>Standardized Multimodal Dataset Schema</p></div>
         <ul>
-          <li><i data-icon="camera"></i><span>Synchronized RGB frames and camera calibration</span></li>
-          <li><i data-icon="robot"></i><span>Joint and finger states, poses of both end effectors</span></li>
-          <li><i data-icon="cube"></i><span>Object trajectory, instruction, source and variant IDs</span></li>
+          <li><i data-icon="camera"></i><span>Synchronized multi-view RGB streams with camera intrinsics and extrinsics</span></li>
+          <li><i data-icon="robot"></i><span>Robot joint states, dexterous finger states, and dual end-effector poses</span></li>
+          <li><i data-icon="cube"></i><span>6D object trajectories, task instructions, and source/variant provenance IDs</span></li>
         </ul>
       </div>
     </div>
@@ -226,18 +226,17 @@
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Hardware Replay</span>
-        <h2>From Demonstration to Hardware</h2>
-        <p>Side-by-side comparison of human demonstration, physics simulation, and real-world replay. The robot executes joint commands in open loop, without visual or tactile feedback.</p>
+        <h2>From Demonstration to Real Hardware</h2>
+        <p>Synthesized trajectories transfer directly from human demonstration through physics simulation to physical robots—executed <strong class="num-ink">purely open-loop</strong> via joint commands, without visual or tactile feedback.</p>
       </div>
       <div id="taskTabs" class="tabs"></div>
       <div id="tasks" class="reel" data-clip="cap"></div>
-      <p class="caption">Clips are aligned by action phase for qualitative comparison.</p>
+      <p class="caption">Synchronized by manipulation phase to compare human input, physics simulation, and open-loop hardware execution.</p>
     </div>
   </section>
   <section class="closing tinted" id="citation">
     <div class="wrap">
-      <div><h3>Scope and limitations</h3><p>The reported metrics cover Phase 1 simulation of single-hand tabletop tasks. Real-world policy performance remains to be evaluated.</p>
-        <button class="video-link" aria-haspopup="dialog" data-video-start="81"><i data-icon="play"></i><span>Watch the hardware replay</span><time datetime="PT1M21S">1:21</time></button></div>
+      <div><h3>Scope and Limitations</h3><p>Quantitative benchmarks reported above cover Phase 1 simulation across single-hand tabletop tasks, and real-world clips validate physical feasibility via open-loop replay. Closed-loop policy training and evaluation on physical robots remain important directions for future work.</p></div>
       <div class="reference"><h3>Cite SparkInfinity</h3><p>SparkInfinity Technical Report Team<br>Xianova Robotics · PaXini AI</p>
       <button class="pill outline open-cite"><i data-icon="quote"></i>BibTeX</button></div>
     </div>

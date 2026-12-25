@@ -71,8 +71,8 @@ function metrics(){
   {title:'Object tracking success ↑',unit:'%',max:100,precision:2,
    summary:['58.75%','81.25%'],change:'+22.5 percentage points',
    pairs:[[72.5,91.25],[82.5,96.25],[38.75,66.25],[41.25,71.25]]},
-  {title:'Contact Finger F1 (0–100) ↑',unit:'',max:100,precision:1,
-   summary:['59.5','76.3'],change:'+16.8 points',
+  {title:'Contact Finger F1 ↑',unit:'',max:100,precision:1,
+   summary:['59.5','76.3'],change:'+16.8 · active-finger match vs. human',
    pairs:[[60.0,77.2],[71.4,81.8],[51.7,75.1],[54.8,71.0]]},
   {title:'Same-finger recall at 20 mm ↑',unit:'%',max:100,precision:1,
    summary:['21.9%','42.8%'],change:'+20.9 percentage points',
@@ -106,10 +106,10 @@ function metrics(){
 }
 function method(){
  const steps=[
- ['Phase 1 · Capture','Locate each fingertip contact','Align RGB-D video and Ex2 glove readings. Fit a MANO hand model and record where each finger touches the tracked object.','Glove measurements, the fitted hand and contact timing',[['glove0.webp','Ex2'],['glove2.webp','MANO'],['tactile2.jpg','Contact timing','wide']]],
- ['Phase 1 · Physics','Validate each grasp','Solve the motion for each hand or gripper in MuJoCo Warp. Keep trajectories that move the object through physical contact and pass tracking checks.','From a human grasp to XHand1, Sharpa Wave and AG2F120S',[[ 'ep1.webp','MANO'],['ep5.webp','XHand1'],['ep7.webp','Sharpa Wave'],['ep9.webp','AG2F120S']]],
- ['Phase 2 · BodyFit','Adapt the upper body','Find reachable layouts in the workspace atlas. Keep the verified hand–object motion fixed while fitting the torso and arms, then check collisions before rendering.','Workspace maps identify reachable positions for different robots.',[['atlas2.jpg','Workspace atlas','solo']]],
- ['Phase 2 · Rendering','Render synchronized views','Keep the accepted robot and object trajectories fixed. Render camera views in different rooms, aligned to the same joint-state clock.','O1 at 4.00 s. Head, external view and both wrists.',[888,887,886,885].map((v,i)=>[v,cameras()[i]])]
+ ['Phase 1 · Capture','Locate each fingertip contact','Align RGB-D video and Ex2 glove readings. Fit a MANO hand model and record where each finger touches the tracked object.','Synchronized glove kinematics, fitted MANO surface, and per-finger contact timing.',[['glove0.webp','Ex2'],['glove2.webp','MANO'],['tactile2.jpg','Contact timing','wide']]],
+ ['Phase 1 · Physics','Validate each grasp','Solve the motion for each hand or gripper in MuJoCo Warp. Keep trajectories that move the object through physical contact and pass tracking checks.','Physics-verified retargeting from a human grasp across dexterous hands and parallel grippers.',[[ 'ep1.webp','MANO'],['ep5.webp','XHand1'],['ep7.webp','Sharpa Wave'],['ep9.webp','AG2F120S']]],
+ ['Phase 2 · BodyFit','Adapt the upper body','Find reachable layouts in the workspace atlas. Keep the verified hand–object motion fixed while fitting the torso and arms, then check collisions before rendering.','Robot-specific workspace atlases identify reachable object placements before whole-body fitting.',[['atlas2.jpg','Workspace atlas','solo']]],
+ ['Phase 2 · Rendering','Render synchronized views','Freeze accepted robot and object trajectories and render synchronized multi-view RGB streams across diverse visual environments.','Synchronized four-camera rendering (head, external view, and both wrists) aligned to the same joint clock.',[888,887,886,885].map((v,i)=>[v,cameras()[i]])]
  ];
  tabs('#steps','method',steps.map(s=>'<small>'+s[0]+'</small><strong>'+s[1]+'</strong><span>'+s[2]+'</span>'),()=>{
  const s=steps[state.method];
@@ -179,7 +179,7 @@ function sample(){
  const files=i===0?[888,887,886,885]:[886-i*2,885-i*2];
  const labels=i===0?names:[names[0],names[2]];
  const keyframe=[120,65,96,120,194][i];
- const caption=i===0?'The external view is rendered from the same state as the three camera frames.':'Head and left-wrist keyframes from the report.';
+ const caption=i===0?'All four camera streams—head, external view, and both wrists—rendered synchronously from the same physical state.':'Synchronized head and left-wrist keyframes at each manipulation phase.';
  $('#views').innerHTML=`<div class="views-grid">${files.map((f,j)=>frame(f,labels[j],'',phases()[i+1]+' · '+labels[j])).join('')}</div>
    <p class="caption">${caption}</p>
    <button class="video-link" id="jump">${icon('play')}${'Inspect joint angles at'} ${(keyframe/30).toFixed(2)} s</button>`;

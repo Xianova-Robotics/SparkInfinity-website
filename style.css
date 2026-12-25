@@ -72,13 +72,14 @@ h3{font-size:clamp(24px,2vw,32px);letter-spacing:-.04em}
 .touch-stats span{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .touch-stats strong{display:block;font:700 20px/1.25 var(--title);color:var(--blue);margin:4px 0 2px;letter-spacing:-.03em}
 .touch-stats small{display:block;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
-.compare{display:grid;grid-template-columns:1fr 1fr 1.05fr;align-items:center;gap:24px}
+.compare{display:grid;grid-template-columns:1fr 1fr 1fr 1.18fr;align-items:center;gap:16px}
 .compare .photo{border:1px solid var(--line);background:#fff;aspect-ratio:468/378}
 .compare img{object-fit:contain}
-.compare figcaption{justify-content:center;gap:5px;font-size:15px}
+.compare figcaption{justify-content:center;gap:5px;font-size:14.5px}
+.compare figcaption.ref span{color:#0b6b63}
 .compare figcaption.on span{color:var(--blue)}
 .compare figcaption.off span{color:#b64538}
-.annotation{padding-left:18px}
+.annotation{padding-left:10px}
 .annotation h3{font-size:23px}
 .annotation p{margin:9px 0;font-size:14.5px;line-height:1.58}
 .annotation .posture-tag{font:700 14px/1.4 var(--title);color:var(--blue);margin:7px 0 4px}
@@ -169,7 +170,7 @@ pre{background:var(--wash);white-space:pre-wrap;overflow-wrap:anywhere;border:1p
 @media(max-width:1050px){
 :root{--nav:66px}
 .brand{font-size:21px}.brand img{width:156px}.nav-shell{width:94%}nav{gap:20px}nav a{font-size:14px}.nav-tools{gap:16px}
-.compare{grid-template-columns:1fr 1fr}.annotation{grid-column:1/-1;padding:8px 0 0}.annotation dl{display:flex;gap:30px}
+.compare{grid-template-columns:repeat(3,1fr)}.annotation{grid-column:1/-1;padding:8px 0 0}.annotation dl{display:flex;gap:30px}
 .wrap{width:90%}.block{padding:82px 0}.method-layout{gap:4%}
 }
 @media(max-width:1080px){

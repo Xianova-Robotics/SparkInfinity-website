@@ -57,7 +57,8 @@ function contact(){
  const i=state.touch;
  const [id,hand,sec,rec0,rec1,pos0,pos1,tag,message,fingers]=tests[i];
  const title=touchLabels()[i]+' · '+hand;
- const figs=['Without guidance','With guidance'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span></figcaption></figure>').join('');
+ const manoFig='<figure>'+photo('mano-'+id+'.jpg',title+' · MANO reference · '+sec+' s')+'<figcaption class="ref"><span>MANO reference</span></figcaption></figure>';
+ const figs=manoFig+['Without guidance','With guidance'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span></figcaption></figure>').join('');
  const fingerNames=['Thumb','Index','Middle'];
  const rows=fingers.map(([off,on],k)=>'<tr><th>'+fingerNames[k]+'</th><td>'+statusBadge[off]+'</td><td>'+statusBadge[on]+'</td></tr>').join('');
  $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">Replay frame · '+sec+' s</span><h3>'+title+'</h3><p class="posture-tag">'+tag+'</p><p>'+message+'</p><table class="finger-table" aria-label="Per-finger contact status within 20 mm"><thead><tr><th>Finger</th><th class="off">Off</th><th class="on">On</th></tr></thead><tbody>'+rows+'</tbody></table><dl class="compare-metrics"><div><dt>Recall ≤ 20 mm</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>Peak pos. error</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>Within 20 mm</span><span><b class="dot red"></b>Beyond 20 mm</span><span class="legend-sep"></span><span>'+statusBadge.ok+' ≤ 20 mm</span><span>'+statusBadge.x+' &gt; 20 mm</span><span>'+statusBadge.none+' No contact</span></div>';

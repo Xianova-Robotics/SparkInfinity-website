@@ -9,9 +9,9 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261225j">
+<link rel="stylesheet" href="style.css?v=20261225k">
 <script defer src="angles.js"></script>
-<script defer src="app.js?v=20261225j"></script>
+<script defer src="app.js?v=20261225k"></script>
 </head>
 <body>
 <header>
@@ -21,9 +21,8 @@
       <a class="current" href="#overview">Overview</a>
       <a href="#abstract">Abstract</a>
       <a href="#explore">One to Many</a>
-      <a href="#touch">Tactile Guidance</a>
       <a href="#method">Method</a>
-      <a href="#results">Results</a>
+      <a href="#touch">Tactile &amp; Results</a>
       <a href="#sample">Data Sample</a>
       <a href="#hardware">Hardware</a>
     </nav>
@@ -127,31 +126,7 @@
       <div id="examples" aria-live="polite"></div>
     </div>
   </section>
-  <section id="touch" class="block">
-    <div class="wrap">
-      <div class="heading">
-        <span class="eyebrow">Tactile Guidance</span>
-        <h2>Tactile Guidance Improves Both Grasp Accuracy and Contact Morphology</h2>
-        <p>Without tactile anchors, kinematic retargeting often produces hovering fingers, awkward postures, and unstable slips. Joint tactile guidance boosts execution accuracy across every dexterous hand while reshaping finger contact morphology into natural, force-bearing grasps.</p>
-      </div>
-      <div class="touch-intro">
-        <div class="reel" id="lift" data-clip="grasp"></div>
-        <div>
-          <h3>Higher Accuracy. More Natural Grasp Postures.</h3>
-          <p>Across <strong class="num-ink">640 physics simulations</strong> spanning four dexterous hands, kinematic retargeting alone leaves fingertips drifting off target or hovering without contact.</p>
-          <p>Projecting tactile glove contact timing onto the MANO surface and 6D object pose establishes explicit contact anchors—raising tracking success to <strong class="num-hi">81.25%</strong>, lifting finger-contact agreement (Contact Finger F1) to <strong class="num-hi">76.3</strong>, and boosting pinch continuity to <strong class="num-hi">62.3%</strong>.</p>
-          <div class="touch-stats">
-            <div><span class="stat-label">Tracking Success</span><div class="stat-main"><strong>81.25%</strong><em>+22.5 pp</em></div><small>58.75% → 81.25%</small></div>
-            <div title="F1 score measuring agreement between the robot’s contacting fingers and the human demonstration"><span class="stat-label">Finger-Contact Match</span><div class="stat-main"><strong>76.3</strong><em>+16.8</em></div><small>F1 · 59.5 → 76.3</small></div>
-            <div><span class="stat-label">Pinch Continuity</span><div class="stat-main"><strong>62.3%</strong><em>+21.3 pp</em></div><small>41.0% → 62.3%</small></div>
-          </div>
-        </div>
-      </div>
-      <div id="touchTabs" class="tabs"></div>
-      <div id="contact" aria-live="polite"></div>
-    </div>
-  </section>
-  <section class="block tinted" id="method">
+  <section class="block" id="method">
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Method</span>
@@ -177,28 +152,44 @@
       </figure>
     </div>
   </section>
-  <section class="block" id="results">
+  <section id="touch" class="block tinted">
     <div class="wrap">
       <div class="heading">
-        <span class="eyebrow">Experimental Results</span>
-        <h2>Tactile Guidance Improves Execution and Contact Fidelity Across All Four Hands</h2>
-        <p>We evaluated <strong class="num-ink">4 dexterous hands</strong> across <strong class="num-ink">80 real single-hand tabletop demonstrations</strong> with and without tactile guidance, totaling <strong class="num-ink">320 paired trials</strong> (<strong class="num-hi">640 Phase 1 simulations</strong>).</p>
+        <span class="eyebrow">Tactile Guidance &amp; Results</span>
+        <h2>Tactile Guidance Improves Both Grasp Accuracy and Contact Morphology</h2>
+        <p>Across <strong class="num-ink">640 Phase 1 simulations</strong> on <strong class="num-ink">4 dexterous hands</strong> (<strong class="num-ink">80 real demonstrations</strong>, 320 paired trials), explicit tactile contact anchors boost execution accuracy and reshape finger posture into natural, force-bearing grasps.</p>
       </div>
-      <div id="chart"></div>
-      <div class="extras results-highlights">
-        <div><b>Pinch Continuity ↑</b><div class="extra-val"><strong><span>41.0% → </span>62.3%</strong><em>+21.3 pp</em></div><p>Share of pinch-phase frames where the thumb and at least one target finger maintain simultaneous contact across 320 pairs.</p></div>
-        <div><b>Mean Contact Error ↓</b><div class="extra-val"><strong><span>23.98 → </span>18.91 mm</strong><em>−21.1%</em></div><p>Average distance to the target contact center across 314 paired trials with target-finger contact in both conditions.</p></div>
+      <div class="touch-intro">
+        <div class="reel" id="lift" data-clip="grasp"></div>
+        <div>
+          <h3>Higher Accuracy. More Natural Grasp Postures.</h3>
+          <p>Kinematic retargeting alone often leaves fingertips drifting centimeters off target or hovering without contact, causing grasps to slip during lift.</p>
+          <p>Projecting tactile glove contact timing onto the MANO surface and 6D object pose establishes explicit contact anchors—aligning active fingers with human grasp posture and keeping force-bearing contacts stable throughout execution.</p>
+        </div>
       </div>
-      <p class="caption">Tracking success measures optimized execution. Finger F1, contact recall, pinch continuity, contact error, and pinch gaps use the shared interval of independent replays.</p>
-      <details id="evaluation">
-        <summary><span>Evaluation protocol and metric definitions</span><i data-icon="chevron"></i></summary>
-        <p>Guidance changes both MANO fitting weights and object-surface contact anchors. Successful tracking requires full execution, stability checks and less than 10 cm of object position error at every saved frame. With guidance, 79 pairs changed from failure to success and seven from success to failure.</p>
-        <p>Contact metrics use the shared interval of paired replays without optimizer correction. Contact Finger F1 measures agreement between the robot’s contacting fingers and the human demonstration. Recall counts target contacts reproduced by the same finger within 20 mm of the target center on the object. For each grasp we measure the longest pinch interruption, then average across grasps.</p>
-        <a class="video-link" href="SparkInfinity.pdf#page=16" target="_blank" rel="noopener">See Tables 3–4 and Figure 8 ↗</a>
-      </details>
+      <div id="touchTabs" class="tabs"></div>
+      <div id="contact" aria-live="polite"></div>
+      <div class="results-block" id="results">
+        <div class="results-subhead">
+          <h3>Quantitative Results Across 640 Simulations</h3>
+          <p>Every single-hand demonstration was evaluated across all four dexterous hands with tactile guidance off and on (320 paired trials).</p>
+        </div>
+        <div id="chart"></div>
+        <div class="extras results-highlights">
+          <div><b>Pinch Continuity ↑</b><div class="extra-val"><strong><span>41.0% → </span>62.3%</strong><em>+21.3 pp</em></div><p>Share of pinch-phase frames where the thumb and at least one target finger maintain simultaneous contact across 320 pairs.</p></div>
+          <div><b>Mean Contact Error ↓</b><div class="extra-val"><strong><span>23.98 → </span>18.91 mm</strong><em>−21.1%</em></div><p>Average distance to the target contact center across 314 paired trials with target-finger contact in both conditions.</p></div>
+        </div>
+        <p class="caption">Tracking success measures optimized execution. Contact Finger F1, contact recall, pinch continuity, contact error, and pinch gaps use the shared interval of independent replays.</p>
+        <details id="evaluation">
+          <summary><span>Evaluation protocol and metric definitions</span><i data-icon="chevron"></i></summary>
+          <p>Guidance changes both MANO fitting weights and object-surface contact anchors. Successful tracking requires full execution, stability checks and less than 10 cm of object position error at every saved frame. With guidance, 79 pairs changed from failure to success and seven from success to failure.</p>
+          <p>Contact metrics use the shared interval of paired replays without optimizer correction. Contact Finger F1 measures agreement between the robot’s contacting fingers and the human demonstration. Recall counts target contacts reproduced by the same finger within 20 mm of the target center on the object. For each grasp we measure the longest pinch interruption, then average across grasps.</p>
+          <a class="video-link" href="SparkInfinity.pdf#page=16" target="_blank" rel="noopener">See Tables 3–4 and Figure 8 ↗</a>
+        </details>
+      </div>
     </div>
   </section>
-  <section class="block tinted" id="sample">
+  <section class="block" id="sample">
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Data Sample</span>
@@ -222,7 +213,7 @@
       </div>
     </div>
   </section>
-  <section id="hardware" class="block">
+  <section id="hardware" class="block tinted">
     <div class="wrap">
       <div class="heading">
         <span class="eyebrow">Hardware Replay</span>
@@ -234,7 +225,7 @@
       <p class="caption">Synchronized by manipulation phase to compare human input, physics simulation, and open-loop hardware execution.</p>
     </div>
   </section>
-  <section class="closing tinted" id="citation">
+  <section class="closing" id="citation">
     <div class="wrap">
       <div><h3>Scope and Limitations</h3><p>Quantitative benchmarks reported above cover Phase 1 simulation across single-hand tabletop tasks, and real-world clips validate physical feasibility via open-loop replay. Closed-loop policy training and evaluation on physical robots remain important directions for future work.</p></div>
       <div class="reference"><h3>Cite SparkInfinity</h3><p>SparkInfinity Technical Report Team<br>Xianova Robotics · PaXini AI</p>

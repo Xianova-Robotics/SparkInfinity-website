@@ -106,10 +106,8 @@ function metrics(){
 }
 function method(){
  const steps=[
- ['Phase 1 · Capture','Locate each fingertip contact','Align RGB-D video and Ex2 glove readings. Fit a MANO hand model and record where each finger touches the tracked object.','Synchronized glove kinematics, fitted MANO surface, and per-finger contact timing.',[['glove0.webp','Ex2'],['glove2.webp','MANO'],['tactile2.jpg','Contact timing','wide']]],
- ['Phase 1 · Physics','Validate each grasp','Solve the motion for each hand or gripper in MuJoCo Warp. Keep trajectories that move the object through physical contact and pass tracking checks.','Physics-verified retargeting from a human grasp across dexterous hands and parallel grippers.',[[ 'ep1.webp','MANO'],['ep5.webp','XHand1'],['ep7.webp','Sharpa Wave'],['ep9.webp','AG2F120S']]],
- ['Phase 2 · BodyFit','Adapt the upper body','Find reachable layouts in the workspace atlas. Keep the verified hand–object motion fixed while fitting the torso and arms, then check collisions before rendering.','Robot-specific workspace atlases identify reachable object placements before whole-body fitting.',[['atlas2.jpg','Workspace atlas','solo']]],
- ['Phase 2 · Rendering','Render synchronized views','Freeze accepted robot and object trajectories and render synchronized multi-view RGB streams across diverse visual environments.','Synchronized four-camera rendering (head, external view, and both wrists) aligned to the same joint clock.',[888,887,886,885].map((v,i)=>[v,cameras()[i]])]
+ ['Phase 1 · Capture & Physics','Contact-anchored grasp retargeting','Align RGB-D video and Ex2 tactile glove readings onto a MANO surface to extract per-finger contact anchors, then solve physically feasible grasps in MuJoCo Warp under a unified end-effector interface.','Synchronized glove kinematics, fitted MANO surface, and per-finger contact timing.',[['glove0.webp','Ex2'],['glove2.webp','MANO'],['tactile2.jpg','Contact timing','wide']]],
+ ['Phase 2 · Workspace-Aware BodyFit','Cross-embodiment adaptation & rendering','Freeze each validated hand–object trajectory, sample reachable placements from each robot’s workspace atlas, optimize collision-free upper-body motion, and render synchronized views across scenes.','Robot-specific workspace atlases identify reachable object placements before whole-body fitting.',[['atlas2.jpg','Workspace atlas','solo']]]
  ];
  tabs('#steps','method',steps.map(s=>'<small>'+s[0]+'</small><strong>'+s[1]+'</strong><span>'+s[2]+'</span>'),()=>{
  const s=steps[state.method];

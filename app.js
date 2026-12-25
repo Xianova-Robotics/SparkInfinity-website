@@ -42,18 +42,25 @@ function tabs(selector,key,labels,update){
  update();
 }
 const tests=[
- ['bin','XHand1','7.20',3,'0.8','67.8','104.2','53.8','Offset Rim Contact → Tight Handle Fit','Tactile guidance tightens all three fingers onto the handle rim with a cleaner grasp posture, reducing contact offsets from 26–36 mm to 5–19 mm.'],
- ['milk','Sharpa Wave','3.76',2,'0.0','56.3','131.1','60.8','Side Drift → Edge-Aligned Pinch','Without guidance, fingers drift across the flat side and slip during lift; tactile guidance aligns the finger pads around the carton edges for a stable pinch.'],
- ['cuc','DexH13','4.09',3,'21.6','76.9','153.9','61.5','Hovering Fingers → Opposing Pinch','Without guidance, three fingers hover off the object with only thumb contact; tactile guidance closes all fingers into a natural opposing pinch.'],
- ['jug','WUJI','5.72',2,'3.7','24.9','100.1','51.1','Outer-Wall Press → Handle Hook Grasp','Without guidance, fingers press awkwardly against the outer wall; tactile guidance routes the fingertips into the handle opening for a secure hook grasp.']
+ ['bin','XHand1','7.20','0.8','67.8','104.2','53.8','Offset Rim Contact → Tight Handle Fit','Tactile guidance tightens all three fingers onto the handle rim with a cleaner grasp posture, reducing contact offsets from 26–36 mm to 5–19 mm.',[['x','ok'],['x','ok'],['x','ok']]],
+ ['milk','Sharpa Wave','3.76','0.0','56.3','131.1','60.8','Side Drift → Edge-Aligned Pinch','Without guidance, fingers drift across the flat side and slip during lift; tactile guidance aligns the finger pads around the carton edges for a stable pinch.',[['none','x'],['x','ok'],['x','ok']]],
+ ['cuc','DexH13','4.09','21.6','76.9','153.9','61.5','Hovering Fingers → Opposing Pinch','Without guidance, three fingers hover off the object with only thumb contact; tactile guidance closes all fingers into a natural opposing pinch.',[['x','ok'],['none','ok'],['none','ok']]],
+ ['jug','WUJI','5.72','3.7','24.9','100.1','51.1','Outer-Wall Press → Handle Hook Grasp','Without guidance, fingers press awkwardly against the outer wall; tactile guidance routes the fingertips into the handle opening for a secure hook grasp.',[['x','ok'],['x','ok'],['x','none']]]
 ];
 function touchLabels(){return ['Storage bin','Milk carton','Cucumber','Detergent jug']}
+const statusBadge={
+ ok:'<span class="cbadge ok" aria-label="Matched within 20 mm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.6 11.6 12.6 4.8"/></svg></span>',
+ x:'<span class="cbadge bad" aria-label="Beyond 20 mm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"/></svg></span>',
+ none:'<span class="cbadge none" aria-label="No contact"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4.5 8h7"/></svg></span>'
+};
 function contact(){
  const i=state.touch;
- const [id,hand,sec,count,rec0,rec1,pos0,pos1,tag,message]=tests[i];
+ const [id,hand,sec,rec0,rec1,pos0,pos1,tag,message,fingers]=tests[i];
  const title=touchLabels()[i]+' · '+hand;
- const figs=['Guidance off','Guidance on'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span><strong>'+(j?count:0)+' / 3 matched</strong></figcaption></figure>').join('');
- $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">Replay frame · '+sec+' s</span><h3>'+title+'</h3><p class="posture-tag">'+tag+'</p><p>'+message+'</p><dl><div><dt>Recall within 20 mm · shared replay</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>Peak position error · optimization</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>Within 20 mm</span><span><b class="dot red"></b>Beyond 20 mm</span><span>No marker: no contact</span></div>';
+ const figs=['Without guidance','With guidance'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span></figcaption></figure>').join('');
+ const fingerNames=['Thumb','Index','Middle'];
+ const rows=fingers.map(([off,on],k)=>'<tr><th>'+fingerNames[k]+'</th><td>'+statusBadge[off]+'</td><td>'+statusBadge[on]+'</td></tr>').join('');
+ $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">Replay frame · '+sec+' s</span><h3>'+title+'</h3><p class="posture-tag">'+tag+'</p><p>'+message+'</p><table class="finger-table" aria-label="Per-finger contact status within 20 mm"><thead><tr><th>Finger</th><th class="off">Off</th><th class="on">On</th></tr></thead><tbody>'+rows+'</tbody></table><dl class="compare-metrics"><div><dt>Recall ≤ 20 mm</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>Peak pos. error</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>Within 20 mm</span><span><b class="dot red"></b>Beyond 20 mm</span><span class="legend-sep"></span><span>'+statusBadge.ok+' ≤ 20 mm</span><span>'+statusBadge.x+' &gt; 20 mm</span><span>'+statusBadge.none+' No contact</span></div>';
 }
 // Tables 3–4 give the unrounded tracking labels and the recall values.
 // The per-hand longest interruptions are the means displayed in Figure 8.

@@ -52,7 +52,13 @@ function contact(){
  const i=state.touch;
  const [id,hand,sec,count,rec0,rec1,pos0,pos1]=tests[i];
  const title=touchLabels()[i]+' · '+hand;
- const message=i===0?'Three fingers touch the handle in both replays. With guidance, distances to the target contacts fall from 26–36 mm to 5–19 mm.':('With tactile guidance, '+count+' of 3 target fingers make contact within 20 mm of their annotated regions at this frame.');
+ const messages=[
+  'Tactile guidance tightens all three fingers onto the handle rim with a cleaner grasp posture, reducing contact offsets from 26–36 mm to 5–19 mm.',
+  'Without guidance, fingers drift across the flat side and slip during lift; tactile guidance aligns the finger pads around the carton edges for a stable pinch.',
+  'Without guidance, three fingers hover off the object with only thumb contact; tactile guidance closes the fingers into a natural opposing pinch (3/3 matched).',
+  'Without guidance, fingers press awkwardly against the outer wall; tactile guidance routes the fingertips into the handle opening for a secure hook grasp.'
+ ];
+ const message=messages[i];
  const figs=['Guidance off','Guidance on'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span><strong>'+(j?count:0)+' / 3 '+'matched'+'</strong></figcaption></figure>').join('');
  $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">'+'Replay frame'+' · '+sec+' s</span><h3>'+title+'</h3><p>'+message+'</p><dl><div><dt>'+'Recall within 20 mm · shared replay'+'</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>'+'Peak position error · optimization'+'</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>'+'Within 20 mm'+'</span><span><b class="dot red"></b>'+'Beyond 20 mm'+'</span><span>'+'No marker: no contact'+'</span></div>';
 }

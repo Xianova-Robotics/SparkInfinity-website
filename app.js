@@ -121,7 +121,7 @@ function placements(){
  const pins=labels.map(([left,top],i)=>`<button aria-label="${i+1} · ${records[897-i].join(' · ')}" style="left:${left}%;top:${top}%">${i+1}</button>`);
  $('#examples').innerHTML=`<div class="placements">
    <div><div class="tabletop"><svg aria-hidden="true">${shapes.join('')}</svg><span></span>${pins.join('')}</div>
-   <p class="caption">${'Select a layout to inspect the pencil case pose at t = 4.00 s.'}</p></div>
+   <p class="caption">${'Select any numbered placement to inspect the adapted robot posture and object pose at t = 4.00 s.'}</p></div>
    <div id="pose"></div></div>`;
  const buttons=$$('.tabletop button');
  const guides=$$('.tabletop g');
@@ -144,17 +144,19 @@ function examples(){
  const i=state.explore;
  if(i===2)return placements();
  const data=scenes();
- const frames=i===0?[5,7,9].map((n,j)=>frame('ep'+n+'.webp',hands[j],'cutout')):(i===1?[896,895]:[896,893,890]).map(n=>frame(n,data[n][i===1?0:2],'',data[n].join(' · ')));
+ const frames=i===0
+  ? hands.map((name,j)=>frame('hand'+(j*2+5)+'.webp',name,'cutout'))
+  : (i===1
+    ? bodyNames.map((name,j)=>frame(311+j,name))
+    : [896,893,890].map(n=>frame(n,data[n][2],'',data[n].join(' · '))));
  const desc=[
- 'Under a unified execution interface, the same human demonstration transfers to both multi-fingered dexterous hands (XHand1, Sharpa Wave) and a parallel gripper (AG2F120S).',
- 'PaXini T21 and O1 both mount Sharpa Wave in the kitchen—highlighting how Phase 2 adapts shoulder, elbow, and wrist postures to each robot’s kinematics.',
+ 'A unified execution interface retargets human demonstrations across six end effectors—including fully actuated dexterous hands, an underactuated hand, and parallel grippers.',
+ 'Validated hand–object trajectories transfer across six dual-arm and humanoid platforms by adapting upper-body kinematics to each robot’s reachable workspace.',
  null,
- 'PaXini T21 with Sharpa Wave rendered across three visual environments with varied tabletop layouts and camera viewpoints.'
+ 'Validated trajectories render cleanly across diverse visual environments with varied tabletop layouts and camera viewpoints.'
  ];
- $('#examples').innerHTML='<div class="examples-grid '+(i===1?'dual':'')+'">'+frames.join('')+'</div><p class="caption">'+desc[i]+'</p>';
-}
-function catalog(){
- $('#catalog').innerHTML='<div class="catalog-grid">'+hands.map((name,i)=>frame('hand'+(i*2+5)+'.webp',name,'cutout')).join('')+'</div><div class="catalog-grid">'+bodyNames.map((name,i)=>frame(311+i,name)).join('')+'</div>'
+ const cls=i===0?'six-grid':(i===1?'six-grid robots-grid':'');
+ $('#examples').innerHTML='<div class="examples-grid '+cls+'">'+frames.join('')+'</div><p class="caption">'+desc[i]+'</p>';
 }
 function phases(){return ['Playback','All views','Approach','Grasp','Transfer','Release']}
 function cameras(){return ['Head','External view','Left wrist','Right wrist']}
@@ -187,7 +189,6 @@ function render(){
  tabs('#touchTabs','touch',touchLabels(),contact);
  metrics();method();
  tabs('#exploreTabs','explore',['Hands','Robots','Layouts','Scenes'],examples);
- catalog();
  tabs('#sampleTabs','sample',phases(),sample);
  renderMedia();
 }

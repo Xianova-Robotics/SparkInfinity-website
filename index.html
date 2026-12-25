@@ -9,9 +9,9 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261224b">
+<link rel="stylesheet" href="style.css?v=20261225a">
 <script defer src="angles.js"></script>
-<script defer src="app.js?v=20261224a"></script>
+<script defer src="app.js?v=20261225a"></script>
 </head>
 <body>
 <header>
@@ -100,7 +100,6 @@
           <div class="source-head">
             <span class="source-kicker">1 Human Input</span>
             <strong>Human Demonstration</strong>
-            <small>RGB-D + Ex2 Gloves</small>
           </div>
           <div class="source-screen">
             <video id="source-video" playsinline muted loop preload="none" poster="media/fruit-source.jpg" aria-label="Fruit sorting · Human demonstration"></video>
@@ -121,17 +120,11 @@
       </div>
       <p class="caption matrix-hint">Shared timeline controls both the human demonstration and all 12 rollouts. Select any video to enlarge.</p>
       <div class="subheading">
-        <h3>Decomposing Generalization Across Hands, Bodies, Layouts, and Scenes</h3>
+        <h3>Decomposing Generalization Across Hands, Robots, Layouts, and Scenes</h3>
         <p>A single human demonstration decouples and generalizes independently across four axes—end effectors, robot kinematics, tabletop layouts, and visual scenes.</p>
-        <button class="video-link" aria-haspopup="dialog" data-video-start="59"><i data-icon="play"></i><span>Watch all nine variations</span><time datetime="PT59S">0:59</time></button>
       </div>
       <div id="exploreTabs" class="tabs"></div>
       <div id="examples" aria-live="polite"></div>
-      <details id="coverage">
-        <summary><span>Supported Hardware: 6 End Effectors &amp; 6 Robot Platforms</span><i data-icon="chevron"></i></summary>
-        <div id="catalog"></div>
-        <p>Supported end effectors and robot platforms. The images show representative combinations, with the detergent-jug task illustrating each end effector.</p>
-      </details>
     </div>
   </section>
   <section id="touch" class="block">

@@ -26,7 +26,7 @@ Media and data
 The 90-second stable-lift film has chapter links at 14.2, 59 and 81 seconds.
 The grasp clip compares two Sharpa Wave simulations at half speed.
 The fruit-grid and fruit-source clips show fruit sorting. The grid preserves
-the column order of Episode82-Grid. The cap, fridge, dish soap and fruit clips
+the column order of Episode82-Grid. The cap, fridge, dish soap and test tube clips
 align human, simulation and hardware footage by action phase for comparison.
 
 The pencil-case layout map uses positions and orientations at frame 120

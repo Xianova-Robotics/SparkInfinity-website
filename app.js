@@ -559,9 +559,9 @@ function renderMedia(){
  reel($('#lift'),['Without tactile guidance','With tactile guidance'],2);
  reel($('#streams'),[cameras()[0],cameras()[2],cameras()[3]],3);
  anglePlot();
- tabs('#taskTabs','task',['Unscrew a cap','Open a fridge','Insert a test tube','Sort fruit'],()=>{
+ tabs('#taskTabs','task',['Unscrew a cap','Open a fridge','Pour dish soap','Sort fruit'],()=>{
   const root=$('#tasks');
-  root.dataset.clip=['cap','fridge','tube','fruit'][state.task];
+  root.dataset.clip=['cap','fridge','pour','fruit'][state.task];
   reel(root,['Human demonstration','Physics simulation','Hardware replay'],3);
  });
 }

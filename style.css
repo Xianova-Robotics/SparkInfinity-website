@@ -87,6 +87,7 @@ nav a.current:after{transform:scaleX(1)}
 }
 @media(min-width:881px) and (min-height:580px) and (prefers-reduced-motion:no-preference){
  #overview::after{content:"";display:block;height:clamp(360px,56svh,650px)}
+ #overview.scene-tour::after{height:clamp(760px,100svh,1080px)}
  .hero{position:sticky;top:calc(var(--nav) + 1px);min-height:calc(100svh - var(--nav) - 1px)}
  .showcase{--pan:.75s cubic-bezier(.35,0,.18,1);transition:--scene-shift var(--pan)}
  .scene-view{transition:transform var(--pan)}

@@ -25,6 +25,11 @@ demo/                EP144 replay, poster and local Three.js distribution
 
 Interactive overview
 --------------------
+On desktop, scroll down to center the camera and then change the robot,
+the room and the bottle position in sequence. Scrolling up reverses the
+changes. The sequence uses normal page scrolling and is skipped when
+reduced motion is enabled.
+
 Click or tap the robot, background or yogurt bottle to cycle through four
 robots, four rooms and three bottle positions. Drag to orbit, pinch or hold
 Shift while scrolling to zoom. The mouse wheel and vertical swipes scroll

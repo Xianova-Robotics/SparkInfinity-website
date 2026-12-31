@@ -194,13 +194,16 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
   }
   new ResizeObserver(resize).observe(canvas);
   resize();
-  async function select(s){
-    const id=++request;
+  function resources(s){
     const bot=robots[s.robot];
-    const [robot,clip,obj,tex,cap,panorama,wood]=await Promise.all([
+    return Promise.all([
       asset(bot+'.mesh'),asset(bot+'-'+positions[s.position]+'.track'),asset('bottle.mesh'),
       asset('tex11.webp'),asset('tex12.webp'),asset(rooms[s.room]+'.webp'),asset('plywood.webp')
     ]);
+  }
+  async function select(s){
+    const id=++request;
+    const [robot,clip,obj,tex,cap,panorama,wood]=await resources(s);
     if(id!==request)return false;
     highlight('');
     if(!reduced && settings){
@@ -356,5 +359,5 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
     if(target)onClick(target);
   };
   canvas.onwheel=e=>{if(!e.shiftKey)return;e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.001),.56,1.54);dirty=true};
-  return {render,select,reset,toggleClose(){close=!close;zoom=1;dirty=true;return close}};
+  return {render,select,preload:resources,reset,toggleClose(){close=!close;zoom=1;dirty=true;return close}};
 }

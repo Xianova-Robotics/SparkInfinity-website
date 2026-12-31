@@ -75,9 +75,53 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
   sun.shadow.bias=-.00014;sun.shadow.normalBias=.0008;
   const rim=new T.DirectionalLight(0xd6ecff,1.7);rim.position.set(1.5,-2,1);
   world.add(ambient,sun,rim);
-  const room=new T.Mesh(new T.SphereGeometry(4.5,96,48),new T.MeshBasicMaterial({side:T.BackSide}));
-  room.rotation.order='ZXY';room.rotation.x=PI/2;room.position.z=.54;
+  // Inner wall limits in Blender coordinates, ceiling height and wall facing
+  // the table. The capture point was (0, 0, 1.32), 54 cm above the tabletop.
+  const bounds={
+    kitchen:[-3.29,3.70,-7.15,2.98,3.10,PI/2],
+    living:[-3.60,3.70,-6.65,3.00,3.60,0],
+    tool:[-6.51,6.41,-5.97,2.57,3.58,0],
+    factory:[-6.20,4.75,-6.32,2.495,3.60,-PI/2]
+  };
+  // Reproject each panorama onto flat walls so their lines share the
+  // tabletop's vanishing points as the camera moves off the capture point.
+  const center=new V(),size=new V(),eye=new V();
+  const room=new T.Mesh(new T.BoxGeometry(),new T.ShaderMaterial({
+    side:T.BackSide,depthWrite:false,
+    uniforms:{panorama:{value:null},size:{value:size},center:{value:center},eye:{value:eye}},
+    vertexShader:`
+      uniform vec3 size, center, eye;
+      varying vec3 ray;
+      void main(){
+        ray=position*size+center;
+        vec3 offset=position*size-clamp(eye-center,-.48*size,.48*size);
+        gl_Position=projectionMatrix*vec4(mat3(modelViewMatrix)*offset,1.);
+      }`,
+    fragmentShader:`
+      uniform sampler2D panorama;
+      varying vec3 ray;
+      void main(){
+        vec3 d=normalize(ray);
+        vec2 uv=vec2(atan(-d.x,-d.y),2.*asin(d.z))/6.28318530718+.5;
+        // Keep the longitude seam out of the mip level calculation.
+        vec2 dx=fract(dFdx(uv)+.5)-.5,dy=fract(dFdy(uv)+.5)-.5;
+        gl_FragColor=textureGrad(panorama,uv,dx,dy);
+        #include <colorspace_fragment>
+      }`
+  }));
+  room.frustumCulled=false;room.renderOrder=-1;
   world.add(room);
+  function setRoom(name,panorama){
+    const [x0,x1,y0,y1,h,yaw]=bounds[name];
+    // Extend the projection below the floor so cabinets and shelves standing
+    // in front of a wall stay on one plane all the way down to their feet.
+    const floor=-1;
+    size.set(x1-x0,y1-y0,h-floor);
+    center.set((x0+x1)/2,(y0+y1)/2,(h+floor)/2-1.32);
+    room.rotation.z=yaw;
+    panorama.wrapS=T.RepeatWrapping;
+    room.material.uniforms.panorama.value=panorama;
+  }
   const table=new T.Mesh(new T.BoxGeometry(1.62,.96,.04),new T.MeshStandardMaterial({roughness:.59}));
   table.position.set(0,.351,-.021);table.receiveShadow=true;world.add(table);
   const legs=new T.Group();world.add(legs);
@@ -178,9 +222,7 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
       }
       world.add(bottle);
     }
-    room.material.map=panorama;
-    panorama.repeat.x=-1;panorama.offset.x=1;
-    room.rotation.z=-PI/2+[1.39,-.50,.86,-1.02][s.room];
+    setRoom(rooms[s.room],panorama);
     wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(1.4,1);
     table.material.map=s.room<2?wood:null;table.material.needsUpdate=true;
     table.material.color.set([0xf4e1ca,0xfff7ed,0xadb8c4,0x929ca6][s.room]);
@@ -227,6 +269,8 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
     const phi=close?el+.115:el;
     camera.position.set(Math.sin(az)*Math.cos(phi),Math.cos(az)*Math.cos(phi),Math.sin(phi)).multiplyScalar(radius).add(aim);
     camera.lookAt(aim);
+    eye.copy(camera.position).applyAxisAngle(camera.up,-room.rotation.z);
+    eye.z-=.54;
     renderer.render(world,camera);
     if(fadePending){
       fadePending=false;

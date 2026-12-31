@@ -49,7 +49,7 @@ nav a.current:after{transform:scaleX(1)}
 .paper-links .pill{font-size:16px}
 .showcase{position:absolute;z-index:-1;inset:0;user-select:none;-webkit-user-select:none}
 .showcase>*{position:absolute;pointer-events:none}
-.scene-view{inset:0;background:url(demo/poster.jpg) center/cover no-repeat}
+.scene-view{inset:0;background:url(demo/poster.jpg?v=ep144-4) center/cover no-repeat}
 .showcase canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .showcase.ready #scene{opacity:1;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;transition:opacity .3s}
 #scene:focus-visible{outline:3px solid #85adff;outline-offset:-3px}

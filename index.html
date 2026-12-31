@@ -9,10 +9,10 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ep144-1">
+<link rel="stylesheet" href="style.css?v=ep144-2">
 <script defer src="angles.js"></script>
-<script defer src="app.js?v=ep144-1"></script>
-<script type="module" src="demo/app.js"></script>
+<script defer src="app.js?v=ep144-2"></script>
+<script type="module" src="demo/app.js?v=ep144-2"></script>
 </head>
 <body>
 <header>
@@ -34,26 +34,30 @@
   </div>
 </header>
 <main>
-  <section id="overview" class="hero">
-    <canvas id="waves" aria-hidden="true"></canvas>
-    <div class="intro">
-      <h1><span class="project-name">Spark<span>Infinity</span><span class="sr-only">:</span></span>
-        <span class="paper-title">Large-Scale Synthesis of <span>Cross-Embodiment</span> Robotic Dexterous Manipulation Data from Human Visuo-Tactile Demonstrations</span></h1>
-      <div class="logos"><img src="assets/xianova.png" alt="Xianova Robotics"><b></b><img src="assets/paxini.png" alt="PaXini AI"></div>
-      <div class="paper-links">
-        <a class="pill blue" href="SparkInfinity.pdf" target="_blank" rel="noopener"><i data-icon="paper"></i>Read paper</a>
-        <button class="pill outline" data-video-start="0" aria-haspopup="dialog"><i data-icon="play"></i>Watch video</button>
+  <section id="overview">
+    <div class="hero">
+      <canvas id="waves" aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1><span class="project-name">Spark<span>Infinity</span><span class="sr-only">:</span></span>
+          <span class="paper-title">Large-Scale Synthesis of <span>Cross-Embodiment</span> Robotic Dexterous Manipulation Data from Human Visuo-Tactile Demonstrations</span></h1>
+        <div class="logos"><img src="assets/xianova.png" alt="Xianova Robotics"><b></b><img src="assets/paxini.png" alt="PaXini AI"></div>
+        <div class="paper-links">
+          <a class="pill blue" href="SparkInfinity.pdf" target="_blank" rel="noopener"><i data-icon="paper"></i>Read paper</a>
+          <button class="pill outline" data-video-start="0" aria-haspopup="dialog"><i data-icon="play"></i>Watch video</button>
+        </div>
       </div>
-    </div>
-    <div class="showcase">
-      <canvas id="scene" tabindex="0" aria-label="Interactive 3D replay of a robot unscrewing a yogurt bottle cap" aria-describedby="scene-help"></canvas>
-      <canvas id="transition" aria-hidden="true"></canvas>
-      <div class="scene-caption">
-        <div id="setting" aria-live="polite">RobotEra L7 · XHand1 · Kitchen</div>
-        <div id="guide"><i data-icon="cursor"></i><span>Click the robot, bottle or background to change it</span></div>
+      <div class="showcase">
+        <div class="scene-view">
+          <canvas id="scene" tabindex="0" aria-label="Interactive 3D replay of a robot unscrewing a yogurt bottle cap" aria-describedby="scene-help"></canvas>
+          <canvas id="transition" aria-hidden="true"></canvas>
+        </div>
+        <div class="scene-caption">
+          <div id="setting" aria-live="polite">RobotEra L7 · XHand1 · Kitchen</div>
+          <div id="guide"><i data-icon="cursor"></i><span>Click the robot, bottle or background to change it</span></div>
+        </div>
+        <span id="hint" aria-hidden="true"></span>
+        <span class="sr-only" id="scene-help">Click the robot, bottle or background to switch it. Drag to orbit. Press R for robot, P for bottle position, B for background, Space to pause or play, C for close-up and Escape to reset the view.</span>
       </div>
-      <span id="hint" aria-hidden="true"></span>
-      <span class="sr-only" id="scene-help">Click the robot, bottle or background to switch it. Drag to orbit. Press R for robot, P for bottle position, B for background, Space to pause or play, C for close-up and Escape to reset the view.</span>
     </div>
   </section>
   <section id="abstract" class="block" aria-labelledby="abstract-title">

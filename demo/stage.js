@@ -61,7 +61,6 @@ function unpack(buffer,bottle){
 }
 export function createStage(canvas,onClick,hover,overlay,reduced){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=T.PCFSoftShadowMap;
   const world=new T.Scene(), camera=new T.PerspectiveCamera(34,1,.012,30);
@@ -118,10 +117,17 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
     fadePending=true;
   }
   const reset=()=>{az=-.37;el=.253;zoom=1;close=false;dirty=true};
+  let framingAspect=1;
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
-    renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;
+    // Cap the pixel budget on high-density screens. Keep the entire robot
+    // inside the visible part of a split layout, even on portrait tablets.
+    const ratio=Math.min(window.devicePixelRatio||1,1.7,Math.sqrt(4000000/(w*h)));
+    renderer.setDrawingBufferSize(w,h,ratio);
+    camera.aspect=w/h;
+    framingAspect=camera.aspect*(Number(getComputedStyle(canvas).getPropertyValue('--frame-share'))||1);
+    camera.updateProjectionMatrix();dirty=true;
   }
   new ResizeObserver(resize).observe(canvas);
   resize();
@@ -197,7 +203,7 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
       aim.copy(body.position).lerp(cap.position,.66);
       aim.z=Math.max(.117,aim.z+.026);
     }else aim.set([-.025,-.137,0,.108][r],-.145,[.283,.285,.283,.300][r]);
-    const radius=(close?.675:[1.70,1.77,1.81,1.87][r])*zoom*clamp((close?.72:.78)/camera.aspect,1,1.42);
+    const radius=(close?.675:[1.70,1.77,1.81,1.87][r])*zoom*clamp((close?.72:.78)/framingAspect,1,1.42);
     const phi=close?el+.115:el;
     camera.position.set(Math.sin(az)*Math.cos(phi),Math.cos(az)*Math.cos(phi),Math.sin(phi)).multiplyScalar(radius).add(aim);
     camera.lookAt(aim);

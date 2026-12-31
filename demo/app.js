@@ -15,11 +15,21 @@ let desired={robot:0,room:0,position:1}, shown=null;
 let options, stage, previous=0, clock=15.6, version=0, playing=!reduced;
 let visible=false, frame=0, started=false;
 
+// Separate thresholds keep small scroll reversals from toggling the intro.
+const hero=main.closest('.hero');
+function followScroll(){
+  const y=window.scrollY;
+  if(y>32||y<8)hero.classList.toggle('expanded',y>32);
+  hint.classList.remove('visible');
+}
+window.addEventListener('scroll',followScroll,{passive:true});
+followScroll();
+
 function hover(key,e){
   hint.classList.toggle('visible',Boolean(key));
   if(!key)return;
   hint.textContent=prompts[key];
-  const rect=canvas.getBoundingClientRect();
+  const rect=main.getBoundingClientRect();
   const x=Math.min(rect.width-hint.offsetWidth-12,e.clientX-rect.left+18);
   hint.style.transform='translate('+x+'px,'+Math.max(12,e.clientY-rect.top-32)+'px)';
 }
@@ -45,6 +55,7 @@ async function change(key){
     setting.textContent=[labels[shown.robot],hands[shown.robot],roomNames[shown.room],placement[shown.position]].filter(Boolean).join(' · ');
     stage.render(clock);
     guide.textContent=instruction;
+    if(key)main.classList.add('interacted');
     main.classList.add('ready');
     update();
   }catch(error){
@@ -71,7 +82,7 @@ async function start(){
   started=true;
   try{
     if(!window.DecompressionStream||!window.WebGL2RenderingContext)throw Error('WebGL 2 or gzip decoding unavailable');
-    const {createStage,rooms,robots,positions}=await import('./stage.js');
+    const {createStage,rooms,robots,positions}=await import('./stage.js?v=ep144-2');
     options={robot:robots,room:rooms,position:positions};
     stage=createStage(canvas,change,hover,main.querySelector('#transition'),reduced);
     await change();

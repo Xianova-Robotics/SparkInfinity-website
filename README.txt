@@ -15,6 +15,7 @@ Files
 -----
 index.html           Page structure, project video, abstract and paper links
 style.css            Typography, colors and responsive layout
+story.css            Responsive layouts for the sections below the overview
 app.js               Interactive charts, galleries, diagrams and video controls
 angles.js            217 samples of left J4 and thumb and index MCP angles in degrees
 SparkInfinity.pdf    English technical report
@@ -33,8 +34,8 @@ the left and right arrow keys to step by 0.2 seconds.
 
 The browser loads assets on demand. WebGL 2 and DecompressionStream are
 required for interaction. Other browsers show a static frame. Reduced motion
-starts the replay paused. The inline film is below the abstract and the
-Watch video link opens the same film with its English caption track.
+starts the replay paused. Watch video opens the full film with English captions.
+Project video under the three-panel comparison expands the same film inline.
 
 EP144 uses recorded poses, with two additional layouts computed offline
 using inverse kinematics. These are illustrative and have not been checked
@@ -47,7 +48,7 @@ compression. See demo/stage.js for the lossless decoder.
 
 Media and data
 --------------
-The 90-second stable-lift film has chapter links at 14.2, 59 and 81 seconds.
+The full 90-second project video and its English captions are in media/.
 The grasp clip compares two Sharpa Wave simulations at half speed.
 The fruit-grid and fruit-source clips show fruit sorting. The grid preserves
 the column order of Episode82-Grid. The cap, fridge, dish soap and test tube clips

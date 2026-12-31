@@ -2,6 +2,13 @@
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const icons={
+ expand:'<path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ up:'<path d="M5 19 19 5M6 5h13v13"/>',
+ cam:'<rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/>',
+ arrow:'<path d="M2 12h19m-8-8 8 8-8 8"/>',
+ adjust:'<path d="M3 6h5m6 0h7M3 17h11m6 0h1"/><circle cx="11" cy="6" r="3"/><circle cx="17" cy="17" r="3"/>',
+ lock:'<rect x="4" y="10" rx="2" width="16" height="12"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/>',
  cursor:'<path d="m3 3 7 18 3-8 8-3Z"/><path d="m14 14 6 6"/>',
  flowchart:'<rect x="2" y="9" width="6" height="6" rx="1.4"/><rect x="16" y="3" width="6" height="6" rx="1.4"/><rect x="16" y="15" width="6" height="6" rx="1.4"/><path d="M8 12h4m4-6h-4v12h4"/>',
  minus:'<path d="M5 12h14"/>',
@@ -20,7 +27,7 @@ const icons={
 };
 function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>'}
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
-const state={touch:1,method:0,explore:0,sample:0,task:0,layout:1};
+const state={touch:0,explore:0,task:0,layout:1};
 const bodyNames=['Unitree G1','AGIBOT A3 Ultra','PaXini T21','O1','AlphaBot2','RobotEra L7'];
 const hands=['XHand1','Sharpa Wave','AG2F120S','WUJI','PaXini DexH13','EG2'];
 const imagePath=n=>"assets/"+(typeof n==="number"?n+".jpeg":n);
@@ -43,18 +50,18 @@ function tabs(selector,key,labels,update){
  update();
 }
 const tests=[
- ['bin','XHand1','7.20','0.8','67.8','104.2','53.8','Offset Rim Contact → Tight Handle Fit','Tactile guidance tightens all three fingers onto the handle rim with a cleaner grasp posture, reducing contact offsets from 26–36 mm to 5–19 mm.',[['x','ok'],['x','ok'],['x','ok']]],
  ['milk','Sharpa Wave','3.76','0.0','56.3','131.1','60.8','Side Drift → Edge-Aligned Pinch','Without guidance, fingers drift across the flat side and slip during lift; tactile guidance aligns the finger pads around the carton edges for a stable pinch.',[['none','x'],['x','ok'],['x','ok']]],
+ ['bin','XHand1','7.20','0.8','67.8','104.2','53.8','Offset Rim Contact → Tight Handle Fit','Tactile guidance tightens all three fingers onto the handle rim with a cleaner grasp posture, reducing contact offsets from 26–36 mm to 5–19 mm.',[['x','ok'],['x','ok'],['x','ok']]],
  ['cuc','DexH13','4.09','21.6','76.9','153.9','61.5','Hovering Fingers → Opposing Pinch','Without guidance, three fingers hover off the object with only thumb contact; tactile guidance closes all fingers into a natural opposing pinch.',[['x','ok'],['none','ok'],['none','ok']]],
  ['jug','WUJI','5.72','3.7','24.9','100.1','51.1','Outer-Wall Press → Handle Hook Grasp','Without guidance, fingers press awkwardly against the outer wall; tactile guidance routes the fingertips into the handle opening for a secure hook grasp.',[['x','ok'],['x','ok'],['x','none']]]
 ];
-function touchLabels(){return ['Storage bin','Milk carton','Cucumber','Detergent jug']}
+function touchLabels(){return ['Milk carton','Storage bin','Cucumber','Detergent jug']}
 const statusBadge={
  ok:'<span class="cbadge ok" aria-label="Matched within 20 mm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.6 11.6 12.6 4.8"/></svg></span>',
  x:'<span class="cbadge bad" aria-label="Beyond 20 mm"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"/></svg></span>',
  none:'<span class="cbadge none" aria-label="No contact"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4.5 8h7"/></svg></span>'
 };
-function contact(){
+function contactDetails(){
  const i=state.touch;
  const [id,hand,sec,rec0,rec1,pos0,pos1,tag,message,fingers]=tests[i];
  const title=touchLabels()[i]+' · '+hand;
@@ -62,7 +69,7 @@ function contact(){
  const figs=manoFig+['Without guidance','With guidance'].map((label,j)=>'<figure>'+photo(id+(j+1)+'.jpg',title+' · '+label+' · '+sec+' s')+'<figcaption class="'+(j?'on':'off')+'"><span>'+label+'</span></figcaption></figure>').join('');
  const fingerNames=['Thumb','Index','Middle'];
  const rows=fingers.map(([off,on],k)=>'<tr><th>'+fingerNames[k]+'</th><td>'+statusBadge[off]+'</td><td>'+statusBadge[on]+'</td></tr>').join('');
- $('#contact').innerHTML='<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">Replay frame · '+sec+' s</span><h3>'+title+'</h3><p class="posture-tag">'+tag+'</p><p>'+message+'</p><table class="finger-table" aria-label="Per-finger contact status within 20 mm"><thead><tr><th>Finger</th><th class="off">Off</th><th class="on">On</th></tr></thead><tbody>'+rows+'</tbody></table><dl class="compare-metrics"><div><dt>Recall ≤ 20 mm</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>Peak pos. error</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>Within 20 mm</span><span><b class="dot red"></b>Beyond 20 mm</span><span class="legend-sep"></span><span>'+statusBadge.ok+' ≤ 20 mm</span><span>'+statusBadge.x+' &gt; 20 mm</span><span>'+statusBadge.none+' No contact</span></div>';
+ return '<div class="compare">'+figs+'<div class="annotation"><span class="eyebrow">Replay frame · '+sec+' s</span><h3>'+title+'</h3><p class="posture-tag">'+tag+'</p><p>'+message+'</p><table class="finger-table" aria-label="Per-finger contact status within 20 mm"><thead><tr><th>Finger</th><th class="off">Off</th><th class="on">On</th></tr></thead><tbody>'+rows+'</tbody></table><dl class="compare-metrics"><div><dt>Recall ≤ 20 mm</dt><dd>'+rec0+'% → '+rec1+'%</dd></div><div><dt>Peak pos. error</dt><dd>'+pos0+' → '+pos1+' mm</dd></div></dl></div></div><div class="legend"><span><b class="dot"></b>Within 20 mm</span><span><b class="dot red"></b>Beyond 20 mm</span><span class="legend-sep"></span><span>'+statusBadge.ok+' ≤ 20 mm</span><span>'+statusBadge.x+' &gt; 20 mm</span><span>'+statusBadge.none+' No contact</span></div>';
 }
 // Tables 3–4 give the unrounded tracking labels and the recall values.
 // The per-hand longest interruptions are the means displayed in Figure 8.
@@ -95,7 +102,7 @@ function metrics(){
     <div class="plot"><span class="axis">${max}${unit}</span>${bars.join('')}<span class="axis">0</span></div></figure>`;
  });
  $('#chart').innerHTML=`<div class="legend"><span><b class="dot off"></b>${labels[0]}</span><span><b class="dot on"></b>${labels[1]}</span></div><div class="plots">${charts.join('')}</div>`;
- // Highlight the same robot across all three measures.
+ // Highlight the same robot across all four measures.
  const pairs=$$('.pair');
  function highlight(id){
   pairs.forEach(el=>el.classList.toggle('muted',id!=null && el.dataset.hand!==id));
@@ -103,16 +110,6 @@ function metrics(){
  pairs.forEach(el=>{
   el.onmouseenter=el.onfocus=()=>highlight(el.dataset.hand);
   el.onmouseleave=el.onblur=()=>highlight();
- });
-}
-function method(){
- const steps=[
- ['Phase 1 · Capture & Physics','Contact-anchored grasp retargeting','Align RGB-D video and Ex2 tactile glove readings onto a MANO surface to extract per-finger contact anchors, then solve physically feasible grasps in MuJoCo Warp under a unified end-effector interface.','Synchronized glove kinematics, fitted MANO surface, and per-finger contact timing.',[['glove0.webp','Ex2'],['glove2.webp','MANO'],['tactile2.jpg','Contact timing','wide']]],
- ['Phase 2 · Workspace-Aware BodyFit','Cross-embodiment adaptation & rendering','Freeze each validated hand–object trajectory, sample reachable placements from each robot’s workspace atlas, optimize collision-free upper-body motion, and render synchronized views across scenes.','Robot-specific workspace atlases identify reachable object placements before whole-body fitting.',[['atlas2.jpg','Workspace atlas','solo']]]
- ];
- tabs('#steps','method',steps.map(s=>'<small>'+s[0]+'</small><strong>'+s[1]+'</strong><span>'+s[2]+'</span>'),()=>{
- const s=steps[state.method];
- $('#stepView').innerHTML='<div class="step-art">'+s[4].map(img=>photo(...img)).join('')+'</div><p>'+s[3]+'</p>'
  });
 }
 // Frame 120 in figure5-multiview-synthesis/layouts.csv, shared table coordinates.
@@ -159,47 +156,91 @@ function examples(){
     ? bodyNames.map((name,j)=>frame(311+j,name))
     : [896,893,890].map(n=>frame(n,data[n][2],'',data[n].join(' · '))));
  const desc=[
- '<strong>End-Effector Generalization</strong> — Different dexterous hands and parallel grippers execute the same grasp and manipulation task.',
- '<strong>Robot Embodiment Generalization</strong> — Different dual-arm and humanoid robots perform the same manipulation by adapting upper-body kinematics.',
+ '<strong>End-Effector Generalization</strong> — Examples of dexterous hands and parallel grippers supported by the retargeting pipeline.',
+ '<strong>Robot Embodiment Generalization</strong> — Each robot adapts its upper-body motion to the verified grasp.',
  null,
- '<strong>Visual Environment Generalization</strong> — Rooms, backgrounds, furniture, textures, and lighting vary independently while preserving the verified motion.'
+ '<strong>Visual Environment Generalization</strong> — The same hand and robot are shown across different rooms and layouts.'
  ];
  const cls=i===0?'six-grid':(i===1?'six-grid robots-grid':'');
  $('#examples').innerHTML='<div class="examples-grid '+cls+'">'+frames.join('')+'</div><p class="caption">'+desc[i]+'</p>';
 }
-function phases(){return ['Playback','All views','Approach','Grasp','Transfer','Release']}
 function cameras(){return ['Head','External view','Left wrist','Right wrist']}
-function sample(){
- const i=state.sample-1;
- $('#timeline').hidden=i>=0;
- $('#views').hidden=i<0;
- if(i<0)return;
- const names=cameras();
- const files=i===0?[888,887,886,885]:[886-i*2,885-i*2];
- const labels=i===0?names:[names[0],names[2]];
- const keyframe=[120,65,96,120,194][i];
- const caption=i===0?'All four camera streams—head, external view, and both wrists—rendered synchronously from the same physical state.':'Synchronized head and left-wrist keyframes at each manipulation phase.';
- $('#views').innerHTML=`<div class="views-grid">${files.map((f,j)=>frame(f,labels[j],'',phases()[i+1]+' · '+labels[j])).join('')}</div>
-   <p class="caption">${caption}</p>
-   <button class="video-link" id="jump">${icon('play')}${'Inspect joint angles at'} ${(keyframe/30).toFixed(2)} s</button>`;
- $('#jump').onclick=()=>{
-  const player=reels.get($('#streams'));
-  player.playing=false;
-  player.video.pause();
-  $('#sampleTabs button').click();
-  player.visible=true;
-  player.update();
-  player.video.currentTime=keyframe/30;
-  $('#timeline').scrollIntoView({block:'center'});
-  $('#streams .toggle').focus({preventScroll:true});
+const cases={
+ milk:'With touch, the index and middle fingers reach the carton’s edges within 20 mm of their target locations. The thumb still falls outside that range.',
+ bin:'Without guidance, the fingers miss their targets by 26–36 mm. With touch, all three fingertips settle along the handle rim, just 5–19 mm from their targets.',
+ cuc:'With guidance off, only the thumb touches the cucumber. With touch, the fingers close around it and all three target fingers come within 20 mm of their reference locations.',
+ jug:'The fingertips initially press against the outside wall. With touch, the thumb and index finger match their targets at the handle. The middle finger makes no contact.'
+};
+function contact(){
+ const [id,hand,sec]=tests[state.touch];
+ const fingers=tests[state.touch].at(-1);
+ const title=touchLabels()[state.touch];
+ const cards=['Guidance off','Guidance on'].map((label,j)=>{
+  const count=fingers.filter(pair=>pair[j]==='ok').length;
+  return `<button class="pic" aria-haspopup="dialog" aria-label="Enlarge ${title}, ${label}, ${count} of 3 fingers matched">
+   <span class="stamp"><s></s>${label}</span><img src="assets/${id}${j+1}.jpg" width="468" height="378" alt="${title} · ${label}">
+   <span class="matched"><strong>${count} / 3</strong> target fingers matched</span></button>`;
+ });
+ $('#contact').innerHTML=`<div class="tactile"><div class="duo">${cards.join('')}
+  <div class="keys"><span><s class="mint"></s>Within 20 mm</span><span><s class="red"></s>Beyond 20 mm</span>
+  <button aria-haspopup="dialog">${icon('expand')} Enlarge</button></div>
+  </div><div class="case"><div class="time">${hand} <em> / </em> ${sec} s</div>
+  <h3>Where the fingers land</h3><p>${cases[id]}</p><div class="inline">
+  ${id==='milk'?`<button class="link" id="lift">Watch the lift ${icon('play')}</button><small>0.5× speed</small>`:
+  `<button class="link" id="inspect">See contact details ${icon('up')}</button>`}</div></div></div>`;
+ const details=()=>openModal(title+' · Finger contacts',contactDetails(),'contact-modal');
+ $$('#contact .duo button,#inspect').forEach(btn=>btn.onclick=details);
+ if($('#lift'))$('#lift').onclick=()=>{
+  openModal('Milk carton · Sharpa Wave · 0.5× speed',
+   '<video muted autoplay loop controls playsinline src="media/grasp.mp4"></video><div class="lift-labels"><b>Guidance off</b><b>Guidance on</b></div>','lift-modal');
  };
+}
+
+function fourViews(){
+ const names=cameras();
+ openModal('Pick and place · Frame 120 · 4.00 s',
+  '<div class="views-grid">'+[888,887,886,885].map((n,i)=>frame(n,names[i])).join('')+'</div><button class="video-link" id="jump">Inspect joint angles at 4.00 s</button>','views-modal');
+ $('#jump').onclick=()=>{modal.close();seekFrame(120);$('#streams').scrollIntoView({block:'center'})};
+}
+function seekFrame(i){
+ const player=reels.get($('#streams'));
+ player.seek(Math.max(0,Math.min(i,jointDegrees.length-1))/30);
+}
+const keyframes=[65,96,120,194];
+function sample(){
+ const labels=['Approach','Grasp','Transfer','Release'];
+ $('.phase').innerHTML=keyframes.map((n,i)=>
+  `<button style="left:${n/(jointDegrees.length-1)*100}%" title="Frame ${n} · ${(n/30).toFixed(2)} s">${labels[i]}</button>`).join('');
+ $$('.phase button').forEach((btn,i)=>btn.onclick=()=>seekFrame(keyframes[i]));
+ const plot=$('.waveform');
+ function seek(e){
+  const box=plot.getBoundingClientRect();
+  seekFrame(Math.round((e.clientX-box.left)/box.width*(jointDegrees.length-1)));
+ }
+ plot.onpointerdown=e=>{if(e.button===0){plot.setPointerCapture(e.pointerId);seek(e)}};
+ plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))seek(e)};
 }
 function render(){
  tabs('#touchTabs','touch',touchLabels(),contact);
- metrics();method();
+ metrics();
  tabs('#exploreTabs','explore',['Hands','Robots','Layouts','Scenes'],examples);
- tabs('#sampleTabs','sample',phases(),sample);
  renderMedia();
+ sample();
+ $$('.story button[aria-controls]').forEach(btn=>{
+  const pane=document.getElementById(btn.getAttribute('aria-controls'));
+  btn.onclick=()=>{
+   pane.hidden=!pane.hidden;
+   btn.setAttribute('aria-expanded',String(!pane.hidden));
+   if(pane===heroFilm){
+    if(pane.hidden)inlineFilm.pause();
+    else{
+     inlineFilm.play().catch(()=>{});
+     pane.scrollIntoView({block:'center'});
+    }
+   }else if(!pane.hidden && pane.getBoundingClientRect().top>innerHeight*.68)btn.scrollIntoView({block:'start'});
+  };
+ });
+ $$('[data-view]').forEach(btn=>btn.onclick=()=>btn.dataset.view==='four'?fourViews():showDiagram(document.getElementById(btn.dataset.view)));
 }
 const menu=$('#menu');
 function menuOpen(open){
@@ -210,7 +251,8 @@ function menuOpen(open){
 menu.onclick=()=>menuOpen(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('click',e=>{if(!e.composedPath().includes(menu))menuOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)});
-const links=$$('nav a');
+// Keep the original header order while following the sections in reading order.
+const links=$$('main section').map(section=>$('nav a[href="#'+section.id+'"]')).filter(Boolean);
 function activeNav(){
  const active=links.filter(link=>$(link.hash).getBoundingClientRect().top<=window.innerHeight*.33).pop()||links[0];
  links.forEach(link=>{link.classList.toggle('current',link===active);if(link===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')})
@@ -220,6 +262,7 @@ window.addEventListener('scroll',activeNav,{passive:true});activeNav();
 const modal=$('#modal');
 let cleanup=null;
 function openModal(title,body,style=''){
+ if(!inlineFilm.paused)inlineFilm.pause();
  modal.className=style;
  $('#modal-title').textContent=title;
  $('#modal-body').innerHTML=body;
@@ -286,11 +329,19 @@ function showDiagram(figure){
  resize(1);
  if(base<620){resize(Math.ceil(900/base));view.scrollLeft=0;view.scrollTop=0}
 }
-$$('.paper-figure').forEach(figure=>{
- figure.querySelectorAll('button').forEach(trigger=>trigger.onclick=()=>showDiagram(figure));
-});
 document.addEventListener('click',event=>{
  const img=event.target.closest('.photo')?.querySelector('img');
+ if(img&&modal.open){
+  const body=$('#modal-body');
+  const detail=document.createElement('button');
+  detail.className='image-detail';
+  detail.innerHTML='<img class="full-image" src="'+img.getAttribute('src')+'" alt="'+img.alt+'">Return to comparison';
+  const content=Array.from(body.childNodes);
+  body.replaceChildren(detail);
+  detail.focus();
+  detail.onclick=()=>{body.replaceChildren(...content);img.closest('button').focus()};
+  return;
+ }
  if(img)openModal(img.alt,'<img class="full-image" src="'+img.getAttribute('src')+'" alt="'+img.alt+'">');
 });
 const bib='@techreport{sparkinfinity2026,\n  title = {SparkInfinity: Large-Scale Synthesis of Cross-Embodiment Robotic Dexterous Manipulation Data from Human Visuo-Tactile Demonstrations},\n  author = {{SparkInfinity Technical Report Team}},\n  institution = {Xianova Robotics and PaXini AI},\n  year = {2026}\n}';
@@ -319,31 +370,10 @@ function connectVideo(root){
  return video;
 }
 const heroFilm=$('#project-video');
-const preview=connectVideo(heroFilm);
-
-// Suspend only playback we can resume. A manual pause survives scrolling.
-let visible=!('IntersectionObserver' in window), resume=matchMedia('(prefers-reduced-motion: no-preference)').matches;
-function updatePlayback(){
- const active=(visible&&!document.hidden&&!modal.open)||document.fullscreenElement===preview||document.pictureInPictureElement===preview;
- if(!active){
-  if(!preview.paused){resume=true;preview.pause()}
- }else if(resume){
-  resume=false;
-  preview.play().catch(()=>{}); // A browser may require a manual tap.
- }
-}
-preview.addEventListener('play',()=>{resume=false;updatePlayback()});
-if('IntersectionObserver' in window){
- new IntersectionObserver(([entry])=>{
-  visible=entry.isIntersecting;
-  updatePlayback();
- },{rootMargin:'-60px 0px 0px 0px'}).observe(preview);
-}
-document.addEventListener('visibilitychange',updatePlayback);
-preview.addEventListener('leavepictureinpicture',updatePlayback);
-new MutationObserver(updatePlayback).observe(modal,{attributes:true,attributeFilter:['open']});
-updatePlayback();
-
+const inlineFilm=connectVideo(heroFilm);
+new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting && document.pictureInPictureElement!==inlineFilm)inlineFilm.pause();
+}).observe(heroFilm);
 function playProject(start){
  // Keep the reader's place in the article when opening a later chapter.
  const copy=heroFilm.cloneNode(true);
@@ -397,17 +427,23 @@ function reel(root,labels,cols,rows=1){
  if(!player){
   root.innerHTML=`<div class="screen"><video playsinline muted loop preload="none"></video><div class="tiles"></div></div>
    <div class="panel-labels"></div><div class="transport"><button class="toggle"></button>
-   <input type="range" value="0" min="0" max="1" step="0.001"><output></output></div>`;
+   <input type="range" value="0" min="0" max="1" step="0.001"><output aria-live="off"></output><button class="expand-film" aria-label="Enlarge all views">${icon("expand")}</button></div>`;
   const video=root.querySelector('video');
   const toggle=root.querySelector('.toggle');
   const range=root.querySelector('input');
   const output=root.querySelector('output');
   const sourceVid=root.id==='variations'?$('#source-video'):null;
-  player={video,playing:autoMotion.matches,visible:false,clip:null};
+  const isSample=root.id==='streams';
+  player={video,output,range,playing:autoMotion.matches,visible:false,clip:null};
   reels.set(root,player);
+  root.querySelector('.expand-film').onclick=()=>{
+   const title=sourceVid?'Fruit sorting · All twelve views':video.getAttribute('aria-label');
+   zoomClip(video,title,0,1,1);
+  };
+  if(sourceVid)$('#matrix-controls').append(root.querySelector('.transport'));
   const syncSource=(force=false)=>{
    if(!sourceVid)return;
-   if(sourceVid.readyState>=1 && (force || Math.abs(sourceVid.currentTime-video.currentTime)>0.3)){
+   if(sourceVid.readyState>=1 && (force || Math.abs(sourceVid.currentTime-video.currentTime)>0.08)){
     const cap=sourceVid.duration||video.currentTime;
     sourceVid.currentTime=Math.min(video.currentTime,cap);
    }
@@ -431,9 +467,12 @@ function reel(root,labels,cols,rows=1){
    }
   };
   const sync=(time=video.currentTime)=>{
-   range.value=time/(video.duration||1);
-   output.value=time.toFixed(2)+' s';
-   if(root.id==='streams')markFrame(Math.min(jointDegrees.length-1,Math.round(time*30)));
+   const last=jointDegrees.length-1;
+   const frame=Math.min(last,Math.floor(time*30+0.0001));
+   range.value=isSample?frame/last:time/(video.duration||1);
+   range.style.setProperty('--fill',range.value*100+'%');
+   output.value=time.toFixed(2)+' / '+(video.duration||0).toFixed(2)+' s';
+   if(isSample)markFrame(frame);
    if(sourceVid && !video.paused)syncSource();
   };
   player.label=()=>{
@@ -443,8 +482,9 @@ function reel(root,labels,cols,rows=1){
   };
   if(sourceVid)sourceVid.onloadedmetadata=()=>syncSource(true);
   video.onplay=video.onpause=player.label;
-  video.ontimeupdate=video.onloadedmetadata=()=>sync();
-  if(root.id==='streams' && video.requestVideoFrameCallback){
+  video.onloadedmetadata=video.onseeked=()=>sync();
+  if(!video.requestVideoFrameCallback)video.ontimeupdate=()=>sync();
+  if(video.requestVideoFrameCallback){
    function followFrame(now,frame){
     sync(frame.mediaTime);
     video.requestVideoFrameCallback(followFrame);
@@ -452,13 +492,24 @@ function reel(root,labels,cols,rows=1){
    video.requestVideoFrameCallback(followFrame);
   }
   toggle.onclick=()=>{player.playing=video.paused;player.update()};
-  range.oninput=()=>{
+  player.seek=time=>{
    player.playing=false;
    video.pause();
    if(sourceVid)sourceVid.pause();
-   if(video.duration)video.currentTime=range.value*video.duration;
+   video.currentTime=time;
    syncSource(true);
    sync();
+  };
+  if(isSample)range.step='any';
+  range.oninput=()=>{
+   const fraction=Number(range.value);
+   if(isSample)seekFrame(Math.round(fraction*(jointDegrees.length-1)));
+   else if(video.duration)player.seek(fraction*video.duration);
+  };
+  range.onkeydown=e=>{
+   if(!isSample||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();
+   seekFrame(Math.round(range.value*(jointDegrees.length-1))+(e.key==='ArrowLeft'?-1:1));
   };
   const observer=new IntersectionObserver(([entry])=>{
    player.visible=entry.isIntersecting;
@@ -473,8 +524,9 @@ function reel(root,labels,cols,rows=1){
   video.poster='media/'+clip+'.jpg';
   video.removeAttribute('src');
   video.load();
-  root.querySelector('output').value='0.00 s';
-  root.querySelector('input').value=0;
+  player.output.value='0.00 s';
+  player.range.style.setProperty('--fill','0%');
+  player.range.value=0;
   player.update();
  }
  player.label();
@@ -496,16 +548,24 @@ function zoomClip(video,label,i,cols,rows){
  const ratio=video.closest('.screen').getBoundingClientRect();
  const aspect=ratio.width/ratio.height*rows/cols;
  const start=video.currentTime;
+ const player=reels.get(video.closest('.reel'));
  openModal(label,`<div class="crop" style="aspect-ratio:${aspect};max-width:${aspect*65}dvh">
-  <video autoplay muted loop playsinline src="media/${video.closest('.reel').dataset.clip}.mp4" style="width:${100*cols}%;left:-${100*(i%cols)}%;top:-${100*Math.floor(i/cols)}%"></video>
+  <video muted loop playsinline src="media/${video.closest('.reel').dataset.clip}.mp4" style="width:${100*cols}%;left:-${100*(i%cols)}%;top:-${100*Math.floor(i/cols)}%"></video>
  </div><button class="video-link zoom-toggle"></button>`,'detail-film');
  const large=$('.crop video');
  large.currentTime=start;
+ if(player.playing)large.play().catch(()=>{});
  const btn=$('.zoom-toggle');
  large.onplay=large.onpause=()=>btn.textContent=large.paused?'Play':'Pause';
  large.onpause();
  btn.onclick=()=>large.paused?large.play():large.pause();
- cleanup=()=>{video.currentTime=large.currentTime;large.pause()};
+ cleanup=()=>{
+  if(large.readyState){
+   video.currentTime=large.currentTime;
+   if(video.closest('#variations'))$('#source-video').currentTime=large.currentTime;
+  }
+  large.pause();
+ };
 }
 function updateReels(){reels.forEach(player=>player.update())}
 document.addEventListener('visibilitychange',updateReels);
@@ -514,10 +574,11 @@ $('#source').onclick=()=>{
  const src=$('#source-video');
  const start=src?src.currentTime:0;
  openModal('Fruit sorting · Human demonstration',
-  '<video controls autoplay loop muted playsinline poster="media/fruit-source.jpg" src="media/fruit-source.mp4"></video>','film');
+  '<video controls loop muted playsinline poster="media/fruit-source.jpg" src="media/fruit-source.mp4"></video>','film');
  const large=$('#modal video');
  if(large){
   large.currentTime=start;
+  if(reels.get($('#variations')).playing)large.play().catch(()=>{});
   cleanup=()=>{
    const player=reels.get($('#variations'));
    if(src)src.currentTime=large.currentTime;
@@ -542,21 +603,42 @@ function anglePlot(){
 }
 function markFrame(i){
  if(!jointDegrees[i]||!$('#cursor'))return;
+ const phase=keyframes.reduce((selected,n,j)=>i>=n?j:selected,-1);
+ $$('.phase button').forEach((btn,j)=>btn.classList.toggle('selected',phase===j));
+ $('#streams input').setAttribute('aria-valuetext','Frame '+i+', '+(i/30).toFixed(2)+' seconds');
  $('#cursor').setAttribute('transform','translate('+i*4+' 0)');
  $$('.traces b').forEach((el,k)=>el.textContent=jointDegrees[i][k].toFixed(1)+'°');
 }
 function renderMedia(){
- const gridLabels=$$('.rooms span').flatMap(room=>$$('.matrix-head div').map(item=>
-  [item.firstChild.textContent,item.lastChild.textContent,room.textContent].join(' · ')));
+ const gridLabels=$$('.row b').flatMap(room=>$$('.col b').map(item=>
+  [item.querySelector("span").textContent,item.querySelector("small").textContent,room.textContent].join(' · ')));
  reel($('#variations'),gridLabels,4,3);
- reel($('#lift'),['Without tactile guidance','With tactile guidance'],2);
+ const stages=['Human demonstration','Physics simulation','Open-loop hardware replay'];
+ reel($('#capclip'),stages,3);
  reel($('#streams'),[cameras()[0],cameras()[2],cameras()[3]],3);
  anglePlot();
- tabs('#taskTabs','task',['Unscrew a cap','Open a fridge','Pour dish soap','Insert a test tube'],()=>{
+ tabs('#taskTabs','task',['Insert a test tube','Open a fridge','Pour dish soap'],()=>{
   const root=$('#tasks');
-  root.dataset.clip=['cap','fridge','pour','tube-glove'][state.task];
-  reel(root,['Human demonstration','Physics simulation','Hardware replay'],3);
+  root.dataset.clip=['tube-glove','fridge','pour'][state.task];
+  reel(root,stages,3);
  });
+}
+// Preserve bookmarks to figures and the project video in the new layout.
+function revealTarget(){
+ const id=location.hash.slice(1);
+ if(!['system','pipeline','project-video','full-abstract','by-hand','evaluation','schema','setups'].includes(id))return;
+ if(id==='system'||id==='pipeline'){
+  if(!modal.open)showDiagram(document.getElementById(id));
+  return;
+ }
+ const target=document.getElementById(id);
+ const pane=id==='evaluation'?$('#by-hand'):target;
+ pane.hidden=false;
+ $('.story button[aria-controls="'+pane.id+'"]').setAttribute('aria-expanded','true');
+ if(id==='evaluation')target.open=true;
+ target.scrollIntoView({block:'start'});
 }
 render();
 drawWaves();
+window.addEventListener('hashchange',revealTarget);
+revealTarget();

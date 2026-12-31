@@ -10,9 +10,9 @@
 <link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=ep144-4">
-<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="story.css?v=2">
 <script defer src="angles.js"></script>
-<script defer src="app.js?v=story-1"></script>
+<script defer src="app.js?v=story-2"></script>
 <script type="module" src="demo/app.js?v=ep144-4"></script>
 </head>
 <body>
@@ -61,8 +61,53 @@
       </div>
     </div>
   </section>
+  <div class="film hero-film" id="project-video">
+    <video src="media/stable-lift.mp4" poster="media/stable-lift.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="SparkInfinity · Project video">
+      <track kind="captions" srclang="en" src="media/stable-lift-en.vtt" label="English">
+    </video>
+    <p class="video-error" hidden><span>Playback failed.</span> <a href="media/stable-lift.mp4" target="_blank" rel="noopener">Open the video directly</a></p>
+  </div>
+  <section id="abstract" class="block" aria-labelledby="abstract-title">
+    <div class="wrap abstract-layout">
+      <article>
+        <div class="abstract-heading">
+          <h2 id="abstract-title">Abstract</h2>
+          <a class="pipeline-link" href="#pipeline"><i data-icon="flowchart"></i><span>View Figure 5</span></a>
+        </div>
+        <div class="abstract-text abstract-brief" lang="en">
+          <p>Collecting demonstrations by teleoperation often means repeating the same task for each robot. Even when a robot copies the motion of a human hand, a small shift in fingertip contact can make the object slip.</p>
+          <p><strong>SparkInfinity</strong> combines camera observations with tactile glove readings to recover where and when each finger touches the object. It solves and verifies a grasp in simulation for each hand or gripper.</p>
+          <p>Robots sharing the same end effector can reuse this verified grasp by adapting their upper bodies to reachable layouts across diverse scenes. Across 640 simulations on four dexterous hands, tactile guidance raises object tracking success from <strong>58.75% to 81.25%</strong>.</p>
+        </div>
+        <details class="abstract-full" id="full-abstract">
+          <summary>
+            <span class="read-more">Read full abstract</span>
+            <span class="read-less">Hide full abstract</span>
+            <i data-icon="chevron"></i>
+          </summary>
+        <div class="abstract-text" lang="en">
+          <p>Training general-purpose robot manipulation policies at scale requires physically realistic data across a wide range of robots, end effectors and visual environments. Teleoperation and centralized data collection are costly, tied to specific hardware and often limited to a few settings. Wearable and vision-only systems can capture human demonstrations without a robot, but differences in human and robot workspaces and a lack of contact dynamics make transfer to different hands unreliable.</p>
+          <p>We present <strong>SparkInfinity</strong>, a physics-constrained pipeline that combines vision and touch to turn wearable human demonstrations into robot manipulation data for policy training. It separates the problem into two stages.</p>
+          <p><strong>Phase 1</strong> maps glove kinematics and tactile readings onto a continuous MANO hand surface. We combine reconstructed hand motion, contact timing, synchronized multi-view RGB-D observations and 6D object trajectories to solve for physically feasible motion in free-body simulation. A common execution interface supports fully actuated hands (XHand1, Sharpa Wave, WUJI), an underactuated hand (PaXini DexH13) and parallel grippers (AG2F120S, EG2).</p>
+          <p><strong>Phase 2</strong> freezes each validated hand–object trajectory. Robot-specific workspace maps, touch-gated upper-body optimization and independent geometry checks adapt it to six platforms (AlphaBot2, O1, PaXini T21, Unitree G1, AGIBOT A3 and RobotEra L7). We render synchronized views across scenes without projecting full-body human poses onto the robots.</p>
+          <p>Across 80 real tabletop demonstrations, the mean MANO finger-pad position residual relative to calibrated glove targets was 0.377 mm overall and 0.148 mm for active pads. In 640 MuJoCo Warp simulations across four dexterous hands, joint tactile guidance raised physical retargeting success from <strong>58.75% to 81.25%</strong> (+22.50 percentage points). Same-finger contact recall within 20 mm rose from 21.9% to 42.8%, and the mean longest pinch interruption fell by 49.5%, from 768 to 388 ms.</p>
+          <p>We conclude with practical lessons on tactile anchoring, resolving 6D pose ambiguities with vision and touch, and targeting data augmentation to reachable workspaces.</p>
+        </div>
+        </details>
+      </article>
+      <figure class="paper-figure" id="system" data-page="2">
+        <button class="diagram" aria-haspopup="dialog" aria-labelledby="system-name system-zoom">
+          <img src="assets/system-overview.png" width="2716" height="2344" loading="lazy" alt="SparkInfinity system overview">
+        </button>
+        <figcaption>
+          <span class="diagram-name" id="system-name">System overview</span>
+          <button class="diagram-open" id="system-zoom" aria-haspopup="dialog"><i data-icon="zoom"></i><span>Enlarge</span></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
   <div class="story">
-    <section id="abstract">
+    <section id="task-overview">
       <article>
         <div class="head">
           <div class="over">Task overview &nbsp;·&nbsp; Unscrewing a bottle cap</div>
@@ -73,85 +118,7 @@
           </p>
         </div>
         <div class="reel" id="capclip" data-clip="cap"></div>
-        <div class="undercap">
-          <span>Clips align by task phase. The robot replays commands without visual or tactile feedback.</span>
-          <div class="links">
-            <button class="link" aria-controls="project-video" aria-expanded="false">
-              <i data-icon="play"></i>
-              Project video · 1:30
-            </button>
-            <button class="link" aria-controls="full-abstract" aria-expanded="false">
-              Read abstract
-              <i data-icon="down"></i>
-            </button>
-            <button class="link" aria-haspopup="dialog" data-view="system">
-              System overview
-              <i data-icon="up"></i>
-            </button>
-          </div>
-        </div>
-
-        <div class="film hero-film" id="project-video" hidden>
-          <video
-            src="media/stable-lift.mp4"
-            poster="media/stable-lift.jpg"
-            width="1920"
-            height="1080"
-            muted
-            loop
-            playsinline
-            controls
-            preload="none"
-            aria-label="SparkInfinity · Project video"
-          >
-            <track kind="captions" srclang="en" src="media/stable-lift-en.vtt" label="English" />
-          </video>
-          <p class="video-error" hidden>
-            <span>Playback failed.</span>
-            <a href="media/stable-lift.mp4" target="_blank" rel="noopener">Open the video directly</a>
-          </p>
-        </div>
-
-        <div class="fold" id="full-abstract" hidden>
-          <h3>Abstract</h3>
-          <div class="abstract-text" lang="en">
-            <p>
-              Training general-purpose robot manipulation policies at scale requires physically realistic data across a wide range of robots, end effectors and
-              visual environments. Teleoperation and centralized data collection are costly, tied to specific hardware and often limited to a few settings.
-              Wearable and vision-only systems can capture human demonstrations without a robot, but differences in human and robot workspaces and a lack of
-              contact dynamics make transfer to different hands unreliable.
-            </p>
-            <p>
-              We present
-              <strong>SparkInfinity</strong>, a physics-constrained pipeline that combines vision and touch to turn wearable human demonstrations into robot manipulation data for policy
-              training. It separates the problem into two stages.
-            </p>
-            <p>
-              <strong>Phase 1</strong>
-              maps glove kinematics and tactile readings onto a continuous MANO hand surface. We combine reconstructed hand motion, contact timing, synchronized
-              multi-view RGB-D observations and 6D object trajectories to solve for physically feasible motion in free-body simulation. A common execution
-              interface supports fully actuated hands (XHand1, Sharpa Wave, WUJI), an underactuated hand (PaXini DexH13) and parallel grippers (AG2F120S, EG2).
-            </p>
-            <p>
-              <strong>Phase 2</strong>
-              freezes each validated hand–object trajectory. Robot-specific workspace maps, touch-gated upper-body optimization and independent geometry checks
-              adapt it to six platforms (AlphaBot2, O1, PaXini T21, Unitree G1, AGIBOT A3 and RobotEra L7). We render synchronized views across scenes without
-              projecting full-body human poses onto the robots.
-            </p>
-            <p>
-              Across 80 real tabletop demonstrations, the mean MANO finger-pad position residual relative to calibrated glove targets was 0.377 mm overall and
-              0.148 mm for active pads. In 640 MuJoCo Warp simulations across four dexterous hands, joint tactile guidance raised physical retargeting success
-              from
-              <strong>58.75% to 81.25%</strong>
-              (+22.50 percentage points). Same-finger contact recall within 20 mm rose from 21.9% to 42.8%, and the mean longest pinch interruption fell by 49.5%,
-              from 768 to 388 ms.
-            </p>
-            <p>
-              We conclude with practical lessons on tactile anchoring, resolving 6D pose ambiguities with vision and touch, and targeting data augmentation to
-              reachable workspaces.
-            </p>
-          </div>
-        </div>
+        <p class="hardwarecaption">Clips align by task phase. The robot replays commands without visual or tactile feedback.</p>
       </article>
     </section>
     <section id="touch" class="wash">
@@ -315,11 +282,16 @@
               <p>Arm motion, torso posture and object placement</p>
             </div>
           </div>
-          <button class="link" aria-haspopup="dialog" data-view="pipeline">
-            View Figure 5
-            <i data-icon="up"></i>
-          </button>
         </div>
+        <figure class="paper-figure" id="pipeline" data-page="12">
+          <button class="diagram" aria-haspopup="dialog" aria-labelledby="pipeline-name pipeline-zoom">
+            <img src="assets/figure-5.png" width="2800" height="1484" loading="lazy" alt="Each robot’s workspace map guides object placement. BodyFit adapts upper-body motion while preserving the grasp. Verified trajectories enter the library.">
+          </button>
+          <figcaption>
+            <span class="diagram-name" id="pipeline-name">Figure 5 · Workspace-aware generalization and whole-body adaptation</span>
+            <button class="diagram-open" id="pipeline-zoom" aria-haspopup="dialog"><i data-icon="zoom"></i><span>Enlarge</span></button>
+          </figcaption>
+        </figure>
       </article>
     </section>
     <section id="explore" class="wash">
@@ -492,26 +464,6 @@
     </section>
   </div>
 </main>
-<div hidden>
-  <figure class="paper-figure" id="system" data-page="2">
-    <img src="assets/system-overview.png" width="2716" height="2344" loading="lazy" alt="SparkInfinity system overview" />
-    <figcaption>
-      <span class="diagram-name" id="system-name">System overview</span>
-    </figcaption>
-  </figure>
-  <figure class="paper-figure" id="pipeline" data-page="12">
-    <img
-      src="assets/figure-5.png"
-      width="2800"
-      height="1484"
-      loading="lazy"
-      alt="Each robot’s workspace map guides object placement. BodyFit adapts upper-body motion while preserving the grasp. Verified trajectories enter the library."
-    />
-    <figcaption>
-      <span class="diagram-name" id="pipeline-name">Figure 5 · Workspace-aware generalization across robots and whole-body adaptation</span>
-    </figcaption>
-  </figure>
-</div>
 <dialog id="modal" aria-labelledby="modal-title"><div class="modal-shell"><div class="modal-bar"><h3 id="modal-title"></h3><button class="close" aria-label="Close" autofocus><i data-icon="close"></i></button></div><div id="modal-body"></div></div></dialog>
 </body>
 </html>

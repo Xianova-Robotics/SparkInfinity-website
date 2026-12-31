@@ -35,7 +35,8 @@ the left and right arrow keys to step by 0.2 seconds.
 The browser loads assets on demand. WebGL 2 and DecompressionStream are
 required for interaction. Other browsers show a static frame. Reduced motion
 starts the replay paused. Watch video opens the full film with English captions.
-Project video under the three-panel comparison expands the same film inline.
+The same film is visible directly below the interactive overview. The abstract
+and system overview follow it. Figure 5 appears in the Method section.
 
 EP144 uses recorded poses, with two additional layouts computed offline
 using inverse kinematics. These are illustrative and have not been checked

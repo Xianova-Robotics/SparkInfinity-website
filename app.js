@@ -231,16 +231,13 @@ function render(){
   btn.onclick=()=>{
    pane.hidden=!pane.hidden;
    btn.setAttribute('aria-expanded',String(!pane.hidden));
-   if(pane===heroFilm){
-    if(pane.hidden)inlineFilm.pause();
-    else{
-     inlineFilm.play().catch(()=>{});
-     pane.scrollIntoView({block:'center'});
-    }
-   }else if(!pane.hidden && pane.getBoundingClientRect().top>innerHeight*.68)btn.scrollIntoView({block:'start'});
+   if(!pane.hidden && pane.getBoundingClientRect().top>innerHeight*.68)btn.scrollIntoView({block:'start'});
   };
  });
- $$('[data-view]').forEach(btn=>btn.onclick=()=>btn.dataset.view==='four'?fourViews():showDiagram(document.getElementById(btn.dataset.view)));
+ $('[data-view="four"]').onclick=fourViews;
+ $$('.paper-figure').forEach(figure=>{
+  figure.querySelectorAll('button').forEach(btn=>btn.onclick=()=>showDiagram(figure));
+ });
 }
 const menu=$('#menu');
 function menuOpen(open){
@@ -262,7 +259,6 @@ window.addEventListener('scroll',activeNav,{passive:true});activeNav();
 const modal=$('#modal');
 let cleanup=null;
 function openModal(title,body,style=''){
- if(!inlineFilm.paused)inlineFilm.pause();
  modal.className=style;
  $('#modal-title').textContent=title;
  $('#modal-body').innerHTML=body;
@@ -370,10 +366,31 @@ function connectVideo(root){
  return video;
 }
 const heroFilm=$('#project-video');
-const inlineFilm=connectVideo(heroFilm);
-new IntersectionObserver(([entry])=>{
- if(!entry.isIntersecting && document.pictureInPictureElement!==inlineFilm)inlineFilm.pause();
-}).observe(heroFilm);
+const preview=connectVideo(heroFilm);
+
+// Suspend only playback we can resume. A manual pause survives scrolling.
+let visible=!('IntersectionObserver' in window), resume=matchMedia('(prefers-reduced-motion: no-preference)').matches;
+function updatePlayback(){
+ const active=(visible&&!document.hidden&&!modal.open)||document.fullscreenElement===preview||document.pictureInPictureElement===preview;
+ if(!active){
+  if(!preview.paused){resume=true;preview.pause()}
+ }else if(resume){
+  resume=false;
+  preview.play().catch(()=>{}); // A browser may require a manual tap.
+ }
+}
+preview.addEventListener('play',()=>{resume=false;updatePlayback()});
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  updatePlayback();
+ },{rootMargin:'-60px 0px 0px 0px'}).observe(preview);
+}
+document.addEventListener('visibilitychange',updatePlayback);
+preview.addEventListener('leavepictureinpicture',updatePlayback);
+new MutationObserver(updatePlayback).observe(modal,{attributes:true,attributeFilter:['open']});
+updatePlayback();
+
 function playProject(start){
  // Keep the reader's place in the article when opening a later chapter.
  const copy=heroFilm.cloneNode(true);
@@ -623,14 +640,16 @@ function renderMedia(){
   reel(root,stages,3);
  });
 }
-// Preserve bookmarks to figures and the project video in the new layout.
+// Native anchors handle the visible film and diagrams. Reveal nested content for deep links.
 function revealTarget(){
  const id=location.hash.slice(1);
- if(!['system','pipeline','project-video','full-abstract','by-hand','evaluation','schema','setups'].includes(id))return;
- if(id==='system'||id==='pipeline'){
-  if(!modal.open)showDiagram(document.getElementById(id));
+ if(id==='full-abstract'){
+  const details=$('#full-abstract');
+  details.open=true;
+  details.scrollIntoView({block:'start'});
   return;
  }
+ if(!['by-hand','evaluation','schema','setups'].includes(id))return;
  const target=document.getElementById(id);
  const pane=id==='evaluation'?$('#by-hand'):target;
  pane.hidden=false;

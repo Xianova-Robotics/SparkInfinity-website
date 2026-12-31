@@ -82,7 +82,7 @@ async function start(){
   started=true;
   try{
     if(!window.DecompressionStream||!window.WebGL2RenderingContext)throw Error('WebGL 2 or gzip decoding unavailable');
-    const {createStage,rooms,robots,positions}=await import('./stage.js?v=ep144-2');
+    const {createStage,rooms,robots,positions}=await import('./stage.js?v=ep144-3');
     options={robot:robots,room:rooms,position:positions};
     stage=createStage(canvas,change,hover,main.querySelector('#transition'),reduced);
     await change();

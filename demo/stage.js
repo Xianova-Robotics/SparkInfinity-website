@@ -92,7 +92,22 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
   }));world.add(contact);
   const q=new T.Quaternion(),p=new V(),aim=new V();
   let model,bottle,track,stride,settings,request=0,drag=null,close=false,zoom=1,dirty=true;
-  let az=-.37,el=.253;
+  const viewStyle=getComputedStyle(canvas);
+  const angled={az:-.37,el:.253}, front={az:0,el:.16};
+  let side=1,az=angled.az,el=angled.el;
+  // The layout pan and camera orbit share one easing curve. Blend from the
+  // current orbit so reversing scroll or dragging never snaps the camera.
+  function followLayout(){
+    const next=Number(viewStyle.getPropertyValue('--scene-shift')||1);
+    if(next===side)return;
+    const returning=next>side;
+    const target=returning?angled:front;
+    const t=returning?(next-side)/(1-side):(side-next)/side;
+    az=T.MathUtils.lerp(az,target.az,t);
+    el=T.MathUtils.lerp(el,target.el,t);
+    side=next;
+    dirty=true;
+  }
   let highlighted='',hotTimer,fadePending=false,fromTrack=null,moveStart=0;
   const tweenPos=new V(),tweenRot=new T.Quaternion();
   function highlight(key,e){
@@ -116,7 +131,11 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
     overlay.getContext('2d',{alpha:false}).drawImage(canvas,0,0);
     fadePending=true;
   }
-  const reset=()=>{az=-.37;el=.253;zoom=1;close=false;dirty=true};
+  function reset(){
+    az=T.MathUtils.lerp(front.az,angled.az,side);
+    el=T.MathUtils.lerp(front.el,angled.el,side);
+    zoom=1;close=false;dirty=true;
+  }
   let framingAspect=1;
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -126,7 +145,7 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
     const ratio=Math.min(window.devicePixelRatio||1,1.7,Math.sqrt(4000000/(w*h)));
     renderer.setDrawingBufferSize(w,h,ratio);
     camera.aspect=w/h;
-    framingAspect=camera.aspect*(Number(getComputedStyle(canvas).getPropertyValue('--frame-share'))||1);
+    framingAspect=camera.aspect*(Number(viewStyle.getPropertyValue('--frame-share'))||1);
     camera.updateProjectionMatrix();dirty=true;
   }
   new ResizeObserver(resize).observe(canvas);
@@ -186,6 +205,7 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
   }
   let previous=-1;
   function render(seconds){
+    followLayout();
     if(!track||(!dirty&&!fromTrack&&seconds===previous))return;
     if(fromTrack){
       blend=T.MathUtils.smootherstep(performance.now()-moveStart,0,360);
@@ -202,7 +222,7 @@ export function createStage(canvas,onClick,hover,overlay,reduced){
     if(close){
       aim.copy(body.position).lerp(cap.position,.66);
       aim.z=Math.max(.117,aim.z+.026);
-    }else aim.set([-.025,-.137,0,.108][r],-.145,[.283,.285,.283,.300][r]);
+    }else aim.set([-.025,-.137,0,.108][r]*side,-.145,[.283,.285,.283,.300][r]);
     const radius=(close?.675:[1.70,1.77,1.81,1.87][r])*zoom*clamp((close?.72:.78)/framingAspect,1,1.42);
     const phi=close?el+.115:el;
     camera.position.set(Math.sin(az)*Math.cos(phi),Math.cos(az)*Math.cos(phi),Math.sin(phi)).multiplyScalar(radius).add(aim);

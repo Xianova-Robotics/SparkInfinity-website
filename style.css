@@ -410,6 +410,39 @@ dialog.film{width:min(95vw,1200px,calc((94dvh - 88px) * 16 / 9 + 40px));max-heig
  .hero-film video{border-radius:12px}
 }
 
+/* The desktop film and abstract share the same outer edges. */
+.film-heading,#system-name b{display:none}
+@media(min-width:1021px){
+ .hero-film{width:100%;margin:0;padding-top:51px;scroll-margin-top:0;background:linear-gradient(#f6f9ff,#fff 520px)}
+ #project-video>:not(:fullscreen),.abstract-layout{width:min(84%,1180px);margin-inline:auto}
+ .hero-film .film-heading{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+ .film-heading h2{font:700 14px/1.4 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+ .film-heading span{flex:1;height:1px;background:#d6e0f1}
+ .film-heading time{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2;color:#52647f}
+ .film-heading svg{width:17px;height:17px}
+ .hero-film video:not(:fullscreen){border-radius:16px;box-shadow:0 2px 5px #0a2c5810,0 10px 28px #172f5512,0 0 0 1px #dae4f0}
+ #abstract{padding:68px 0 60px;background:white}
+ .abstract-layout{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(36px,4.6vw,66px);align-items:start}
+ .abstract-layout article{align-self:start}
+ .abstract-heading{margin-bottom:22px}
+ .abstract-heading h2{font-size:45px}
+ .abstract-heading .pipeline-link{display:none}
+ .abstract-brief{font-size:clamp(15.5px,1.22vw,17px);letter-spacing:-.01em}
+ .abstract-text p:not(:last-child){margin-bottom:17px}
+ .abstract-full{margin-top:18px}
+ .abstract-full summary{font-weight:700}
+ .abstract-full summary svg{width:17px}
+ #system{position:static}
+ #system .diagram{padding:12px;border-radius:14px;box-shadow:0 4px 18px #223e6b09}
+ #system figcaption{margin:14px 0 0}
+ #system-name{font-family:Inter,sans-serif;font-weight:400;letter-spacing:-.01em;color:#4a5c77}
+ #system-name b{display:inline;color:var(--ink)}
+}
+@media(min-width:1021px) and (max-height:840px){
+ .hero-film{padding-top:20px}
+ .hero-film .film-heading{margin-bottom:8px}
+}
+
 /* Keep the report's type, section rhythm and blue accents. */
 @media(min-width:1081px){nav{gap:clamp(13px,1.65vw,28px)}}
 nav a{white-space:nowrap}

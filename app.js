@@ -634,6 +634,8 @@ function renderMedia(){
  reel($('#capclip'),stages,3);
  reel($('#streams'),[cameras()[0],cameras()[2],cameras()[3]],3);
  anglePlot();
+ reel($('#fridge-replay'),['Simulation','Physical robot'],2);
+ reel($('#blocks-replay'),['Kinematic replay','Physical robot'],2);
  tabs('#taskTabs','task',['Insert a test tube','Open a fridge','Pour dish soap'],()=>{
   const root=$('#tasks');
   root.dataset.clip=['tube-glove','fridge','pour'][state.task];

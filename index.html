@@ -10,9 +10,9 @@
 <link rel="preload" href="assets/Manrope_700Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Inter_400Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=ep144-4">
-<link rel="stylesheet" href="story.css?v=2">
+<link rel="stylesheet" href="story.css?v=3">
 <script defer src="angles.js"></script>
-<script defer src="app.js?v=story-2"></script>
+<script defer src="app.js?v=story-3"></script>
 <script type="module" src="demo/app.js?v=ep144-4"></script>
 </head>
 <body>
@@ -413,11 +413,25 @@
     </section>
     <section id="hardware" class="wash">
       <article>
-        <div class="space">
-          <div>
-            <div class="over">Hardware replay</div>
-            <h2>More Tasks on Real Robots</h2>
+        <div class="head">
+          <div class="over">Hardware replay</div>
+          <h2>More Tasks on Real Robots</h2>
+          <p>Compare each motion with the physical robot at the same stage of the task. Select either view to enlarge it.</p>
+        </div>
+        <div class="hardware-pairs">
+          <div id="load-fridge" role="group" aria-labelledby="fridge-title">
+            <h3 id="fridge-title">Open and load the fridge</h3>
+            <p>Tianji Marvin · XHand1</p>
+            <div class="reel" id="fridge-replay" data-clip="load-fridge"></div>
           </div>
+          <div id="stack-blocks" role="group" aria-labelledby="blocks-title">
+            <h3 id="blocks-title">Stack blocks with both arms</h3>
+            <p>Dual UR7e · DexH13</p>
+            <div class="reel" id="blocks-replay" data-clip="stack-blocks"></div>
+          </div>
+        </div>
+        <div class="space">
+          <h3>From demonstration to hardware</h3>
           <div class="tabs" id="taskTabs"></div>
         </div>
         <div class="reel" id="tasks" data-clip="tube-glove"></div>

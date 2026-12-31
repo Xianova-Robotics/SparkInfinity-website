@@ -84,6 +84,17 @@
 .story .info{font-size:15px;color:var(--sec);margin:0 0 32px}
 .story .info span:before{content:'·';margin:0 13px}
 .story #hardware article{padding-bottom:70px}
+.hardware-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-bottom:1px solid #d7e1f3;padding-bottom:32px;margin-bottom:42px}
+.hardware-pairs h3{font-size:clamp(21px,1.85vw,27px);letter-spacing:-.032em}
+.hardware-pairs p{margin:7px 0 18px;font-size:15px;color:var(--sec)}
+.hardware-pairs .screen{aspect-ratio:214/81}
+.story .hardware-pairs .panel-labels span:before{display:none}
+.story .hardware-pairs .panel-labels{font-size:clamp(14px,1.13vw,16px);margin-bottom:0}
+@media(max-width:840px){
+ .hardware-pairs{grid-template-columns:1fr;gap:28px;padding-bottom:22px;margin-bottom:30px}
+ .hardware-pairs p{margin:5px 0 12px;font-size:14px}
+ .story .hardware-pairs .panel-labels{font-size:13px}
+}
 .story .hardwarecaption{text-align:center;margin:10px auto 0}
 .story #citation article{padding:60px 0 27px}
 .story .bottom{justify-content:space-between;align-items:start;gap:100px}

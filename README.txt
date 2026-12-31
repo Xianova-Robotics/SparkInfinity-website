@@ -54,6 +54,10 @@ The grasp clip compares two Sharpa Wave simulations at half speed.
 The fruit-grid and fruit-source clips show fruit sorting. The grid preserves
 the column order of Episode82-Grid. The cap, fridge, dish soap and test tube clips
 align human, simulation and hardware footage by action phase for comparison.
+The hardware section also pairs simulation and real footage of Tianji Marvin
+loading the fridge (load-fridge.mp4), and kinematic replay and real footage
+of two UR7e arms stacking blocks (stack-blocks.mp4). Each pair shares one
+timeline and can be inspected one view at a time.
 
 The pencil-case layout map uses positions and orientations at frame 120
 from layouts.csv. The sample clip combines the head and wrist cameras from

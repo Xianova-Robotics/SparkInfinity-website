@@ -21,17 +21,18 @@ angles.js            217 samples of left J4 and thumb and index MCP angles in de
 SparkInfinity.pdf    English technical report
 assets/              Paper figures, logos, fonts and licenses
 media/               Videos, posters and bilingual subtitles
-demo/                EP144 replay, poster and local Three.js distribution
+demo/                Interactive 3D replays, poster and local Three.js distribution
 
 Interactive overview
 --------------------
 On desktop, scroll down to center the camera and then change the robot,
-the room and the bottle position in sequence. Scrolling up reverses the
+the room and the task in sequence. Scrolling up reverses the
 changes. The sequence uses normal page scrolling and is skipped when
 reduced motion is enabled.
 
-Click or tap the robot, background or yogurt bottle to cycle through four
-robots, four rooms and three bottle positions. Drag to orbit, pinch or hold
+Click a task object to advance to the next task, the robot to cycle
+through the available robot and hand combinations, or the background
+to change rooms. Drag to orbit, pinch or hold
 Shift while scrolling to zoom. The mouse wheel and vertical swipes scroll
 the article. With the scene focused, press R, B or P to cycle, C for close-up,
 Escape to reset the camera, Space to toggle playback, Home to restart or
@@ -43,12 +44,22 @@ starts the replay paused. Watch video opens the film with selectable Chinese and
 The same film is visible directly below the interactive overview. The abstract
 and system overview follow it. Figure 5 appears in the Method section.
 
-EP144 uses recorded poses, with two additional layouts computed offline
-using inverse kinematics. These are illustrative and have not been checked
-for collisions or dynamics. The rooms are panoramas. Mesh and track files
-in demo/assets use gzip inside .bin files. Serve them as binary files with
-no Content-Encoding. Tracks store 919 frames at 30 Hz, with xyz and xyzw
-per link, then the bottle and cap. Each Float32 channel is reinterpreted
+The overview uses recorded kinematic replays and panoramic rooms.
+The available combinations depend on the episode.
+
+- EP144, bottle cap. RobotEra L7, PaXini T21, O1 and AlphaBot2.
+  O1 uses the corrected supporting arm from the kinematic grasp revision.
+  Frames 312–768 preserve the original twisting arm, bottle and cap
+  while skipping the wide arm motions before and after manipulation.
+- EP39, block stacking. O1 with XHand1 or dual UR7e with DexH13.
+- EP76, fridge loading. Tianji Marvin with XHand1 or WUJI 2.3.
+- EP739, test tube insertion. RobotEra L7, PaXini T21, O1, AlphaBot2
+  and dual UR7e, all with DexH13.
+
+Mesh and track files in demo/assets use gzip inside .bin files. Serve
+them as binary files with no Content-Encoding. See demo/tasks.js for
+frame counts, frame rates and camera framing. Tracks store xyz and xyzw
+per link, then per object part. Each Float32 channel is reinterpreted
 as little-endian Uint32, differenced over time and grouped by byte before
 compression. See demo/stage.js for the lossless decoder.
 

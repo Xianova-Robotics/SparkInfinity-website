@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="story.css?v=3">
 <script defer src="angles.js"></script>
 <script defer src="app.js?v=story-3"></script>
-<script type="module" src="demo/app.js?v=tour-1"></script>
+<script type="module" src="demo/app.js?v=tasks-1"></script>
 </head>
 <body>
 <header>
@@ -49,15 +49,15 @@
       </div>
       <div class="showcase">
         <div class="scene-view">
-          <canvas id="scene" tabindex="0" aria-label="Interactive 3D replay of a robot unscrewing a yogurt bottle cap" aria-describedby="scene-help"></canvas>
+          <canvas id="scene" tabindex="0" aria-label="Interactive 3D robot tasks: unscrew a cap, stack blocks, open a fridge and insert a test tube" aria-describedby="scene-help"></canvas>
           <canvas id="transition" aria-hidden="true"></canvas>
         </div>
         <div class="scene-caption">
-          <div id="setting" aria-live="polite">RobotEra L7 · XHand1 · Kitchen</div>
-          <div id="guide"><i data-icon="cursor"></i><span>Click the robot, bottle or background to change it</span></div>
+          <div id="setting" aria-live="polite">Unscrew the cap · RobotEra L7 · XHand1 · Kitchen</div>
+          <div id="guide"><i data-icon="cursor"></i><span>Click the object to switch tasks, or click the robot or background</span></div>
         </div>
         <span id="hint" aria-hidden="true"></span>
-        <span class="sr-only" id="scene-help">On desktop, scroll to change the robot, room and bottle position in turn. Click the robot, bottle or background to switch it. Drag to orbit. Press R for robot, P for bottle position, B for background, Space to pause or play, C for close-up and Escape to reset the view.</span>
+        <span class="sr-only" id="scene-help">On desktop, scroll to change the robot, room and task in turn. Click an object to switch tasks, the robot to change the robot or hand, or the background to change rooms. Drag to orbit. Press R for robot, P for task, B for background, Space to pause or play, C for close-up and Escape to reset the view.</span>
       </div>
     </div>
   </section>
@@ -455,8 +455,7 @@
           <div>
             <h4>Scope and limitations</h4>
             <p>
-              Our benchmark covers single-hand retargeting in simulation. The two alternative bottle positions in the interactive demo are inverse kinematics
-              previews without collision or dynamics validation. Closed-loop policy evaluation remains future work.
+              Our benchmark covers single-hand retargeting in simulation. The interactive overview shows kinematic replays. The available robot and hand combinations vary by task. Closed-loop policy evaluation remains future work.
             </p>
           </div>
           <div>

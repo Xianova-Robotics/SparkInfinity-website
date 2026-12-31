@@ -1,0 +1,174 @@
+WEBVTT
+
+00:18.267 --> 00:22.300
+How much robot training data can
+one human demonstration produce?
+
+00:22.567 --> 00:25.300
+It starts with a person
+pushing a rolling rack.
+
+00:26.700 --> 00:29.567
+Watch the hand on the rail
+as the robot changes.
+
+00:31.133 --> 00:34.067
+Each body needs a different
+reach, a different step.
+
+00:35.400 --> 00:37.033
+Some robots walk.
+
+00:37.033 --> 00:39.100
+Others move on wheels.
+
+00:40.333 --> 00:42.633
+The same demonstration guides them all.
+
+00:44.467 --> 00:46.367
+The base changes how they move.
+
+00:47.033 --> 00:48.900
+The gripper opens and closes.
+
+00:50.933 --> 00:54.367
+Watch the fingers flex,
+one by one, then move together.
+
+00:55.733 --> 00:58.133
+To open a bottle, one hand holds it steady
+
+00:58.133 --> 00:59.833
+while the other turns the cap.
+
+01:02.533 --> 01:05.700
+We adapt the motion to the
+joints and reach of each robot.
+
+01:07.167 --> 01:10.933
+The same action transfers across
+very different robot designs.
+
+01:12.433 --> 01:15.433
+Change the scene, and one
+example becomes many.
+
+01:16.867 --> 01:20.833
+Now follow a single motion capture
+of a person walking with a tray.
+
+01:22.067 --> 01:24.967
+In simulation, we adapt
+the steps, the turn,
+
+01:24.967 --> 01:27.667
+and the support of both
+hands to each robot.
+
+01:28.367 --> 01:30.267
+Move the starting point.
+
+01:30.267 --> 01:32.767
+Change the direction of travel.
+
+01:33.133 --> 01:34.633
+Shape matters.
+
+01:34.633 --> 01:38.667
+A flat platter and a deep basket
+have different contact surfaces.
+
+01:39.033 --> 01:42.100
+Each shape needs a stable
+fit across both palms.
+
+01:43.700 --> 01:45.333
+Vary the color and the room,
+
+01:45.333 --> 01:47.733
+and the same skill looks different again.
+
+01:49.367 --> 01:52.000
+For every shape, we check
+for interpenetration
+
+01:52.000 --> 01:54.800
+and test whether both hands
+can support the load.
+
+01:55.433 --> 01:58.467
+At each step, we check
+foot contact and balance.
+
+01:59.133 --> 02:01.467
+Combine those changes,
+and a single recording
+
+02:01.467 --> 02:04.000
+becomes a growing library of training data.
+
+02:04.000 --> 02:06.167
+New settings. New paths.
+
+02:06.167 --> 02:08.133
+No need to record the task again.
+
+02:09.133 --> 02:10.967
+As new robots enter the scene,
+
+02:10.967 --> 02:13.200
+we can keep generating new examples.
+
+02:16.300 --> 02:20.033
+Reaching up, bending down,
+and keeping a grip take the whole body.
+
+02:22.100 --> 02:23.600
+Set the cup down.
+
+02:23.600 --> 02:25.633
+Lift the saucer by its rim.
+
+02:27.367 --> 02:30.167
+One hand steadies the
+cup as the other pours.
+
+02:32.033 --> 02:36.033
+One gripper holds the bowl.
+The other stirs.
+
+02:37.633 --> 02:41.800
+Standing up, turning, and reaching
+become one continuous motion.
+
+02:43.967 --> 02:47.067
+Every task opens up another
+set of possibilities.
+
+02:47.967 --> 02:50.900
+New bodies, new objects, new environments.
+
+02:52.100 --> 02:55.833
+Now follow a twist of the wrist from
+the real world into simulation.
+
+02:55.833 --> 02:58.967
+We capture how the hands hold
+the bottle and turn the cap.
+
+02:59.933 --> 03:03.733
+In simulation, we adapt the reach
+and the turn for each robot.
+
+03:04.500 --> 03:07.300
+Then we take the motion
+back to physical hardware.
+
+03:07.867 --> 03:11.333
+Different arms. Different hands.
+
+03:11.333 --> 03:13.333
+The same cap comes off.
+
+03:47.067 --> 03:49.600
+Cross-embodiment, by Xianova.

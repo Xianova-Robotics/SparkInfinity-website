@@ -20,7 +20,7 @@ app.js               Interactive charts, galleries, diagrams and video controls
 angles.js            217 samples of left J4 and thumb and index MCP angles in degrees
 SparkInfinity.pdf    English technical report
 assets/              Paper figures, logos, fonts and licenses
-media/               Videos, posters and English captions
+media/               Videos, posters and bilingual subtitles
 demo/                EP144 replay, poster and local Three.js distribution
 
 Interactive overview
@@ -39,7 +39,7 @@ the left and right arrow keys to step by 0.2 seconds.
 
 The browser loads assets on demand. WebGL 2 and DecompressionStream are
 required for interaction. Other browsers show a static frame. Reduced motion
-starts the replay paused. Watch video opens the full film with English captions.
+starts the replay paused. Watch video opens the film with selectable Chinese and English subtitles.
 The same film is visible directly below the interactive overview. The abstract
 and system overview follow it. Figure 5 appears in the Method section.
 
@@ -54,7 +54,9 @@ compression. See demo/stage.js for the lossless decoder.
 
 Media and data
 --------------
-The full 90-second project video and its English captions are in media/.
+The homepage uses media/sparkinfinity-project.mp4 (230.5 seconds, 1080p)
+and its matching poster and WebVTT tracks. The original 90-second version
+remains available in media/stable-lift.mp4.
 The grasp clip compares two Sharpa Wave simulations at half speed.
 The fruit-grid and fruit-source clips show fruit sorting. The grid preserves
 the column order of Episode82-Grid. The cap, fridge, dish soap and test tube clips

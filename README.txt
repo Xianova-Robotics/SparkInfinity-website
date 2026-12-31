@@ -20,6 +20,30 @@ angles.js            217 samples of left J4 and thumb and index MCP angles in de
 SparkInfinity.pdf    English technical report
 assets/              Paper figures, logos, fonts and licenses
 media/               Videos, posters and English captions
+demo/                EP144 replay, poster and local Three.js distribution
+
+Interactive overview
+--------------------
+Click or tap the robot, background or yogurt bottle to cycle through four
+robots, four rooms and three bottle positions. Drag to orbit, pinch or hold
+Shift while scrolling to zoom. The mouse wheel and vertical swipes scroll
+the article. With the scene focused, press R, B or P to cycle, C for close-up,
+Escape to reset the camera, Space to toggle playback, Home to restart or
+the left and right arrow keys to step by 0.2 seconds.
+
+The browser loads assets on demand. WebGL 2 and DecompressionStream are
+required for interaction. Other browsers show a static frame. Reduced motion
+starts the replay paused. The inline film is below the abstract and the
+Watch video link opens the same film with its English caption track.
+
+EP144 uses recorded poses, with two additional layouts computed offline
+using inverse kinematics. These are illustrative and have not been checked
+for collisions or dynamics. The rooms are panoramas. Mesh and track files
+in demo/assets use gzip inside .bin files. Serve them as binary files with
+no Content-Encoding. Tracks store 919 frames at 30 Hz, with xyz and xyzw
+per link, then the bottle and cap. Each Float32 channel is reinterpreted
+as little-endian Uint32, differenced over time and grouped by byte before
+compression. See demo/stage.js for the lossless decoder.
 
 Media and data
 --------------

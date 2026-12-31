@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const icons={
+ cursor:'<path d="m3 3 7 18 3-8 8-3Z"/><path d="m14 14 6 6"/>',
  flowchart:'<rect x="2" y="9" width="6" height="6" rx="1.4"/><rect x="16" y="3" width="6" height="6" rx="1.4"/><rect x="16" y="15" width="6" height="6" rx="1.4"/><path d="M8 12h4m4-6h-4v12h4"/>',
  minus:'<path d="M5 12h14"/>',
  plus:'<path d="M5 12h14M12 5v14"/>',
@@ -321,7 +322,7 @@ const heroFilm=$('#project-video');
 const preview=connectVideo(heroFilm);
 
 // Suspend only playback we can resume. A manual pause survives scrolling.
-let visible=true, resume=true;
+let visible=!('IntersectionObserver' in window), resume=matchMedia('(prefers-reduced-motion: no-preference)').matches;
 function updatePlayback(){
  const active=(visible&&!document.hidden&&!modal.open)||document.fullscreenElement===preview||document.pictureInPictureElement===preview;
  if(!active){
@@ -365,30 +366,22 @@ $$('[data-video-start]').forEach(btn=>btn.onclick=()=>playProject(Number(btn.dat
 function drawWaves(){
  const c=$('#waves'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight,d=Math.min(window.devicePixelRatio||1,2);
  c.width=w*d;c.height=h*d;ctx.scale(d,d);
- const small=w<690;
- for(let side=0;side<2;side++){
- ctx.save();if(side){ctx.translate(w,0);ctx.scale(-1,1)}
- const extent=small?w*.32:Math.min(w*.39,810);
- const step=small?4.6:6.3;
- const mid=small?152:$('.hero-film').offsetTop-66;
+ if(!w||!h)return;
+ const extent=Math.min(w*.39,810);
  for(let row=0;row<41;row++){
- const b=row/40;
- ctx.beginPath();
- for(let x=0;x<=extent;x+=step){
- const p=x/extent;
- const f=side?1:-1;
- const a=p*5.4+(side?2.55:1.1);
- const y=mid+(small?.51:1)*(Math.sin(a+b*1.8)*65+Math.sin(p*2.5+1.5*b+f)*42+(b-.5)*(188+58*Math.cos(p*5+f))+p*71-48);
- const r=(1.43-.33*Math.sin(a+3*b))*(1-.83*p)*(small?.69:1);
- ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI)
- }
- const gradient=ctx.createLinearGradient(0,0,extent,0);
- const col=(side?b>.55:b<.52)?'41,131,251':'106,93,250';
- const opacity=(.2+.30*Math.sin(b*Math.PI))*(small?.58:1);
- gradient.addColorStop(0,'rgba('+col+','+opacity+')');gradient.addColorStop(.54,'rgba('+col+','+opacity*.55+')');gradient.addColorStop(1,'rgba('+col+',0)');
- ctx.fillStyle=gradient;ctx.fill()
- }
- ctx.restore()
+  const b=row/40;
+  ctx.beginPath();
+  for(let x=0;x<=extent;x+=6.3){
+   const p=x/extent,a=p*5.4+1.1;
+   const y=h-80+Math.sin(a+b*1.8)*65+Math.sin(p*2.5+1.5*b-1)*42+(b-.5)*(188+58*Math.cos(p*5-1))+p*71;
+   const r=(1.43-.33*Math.sin(a+3*b))*(1-.83*p);
+   ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI)
+  }
+  const gradient=ctx.createLinearGradient(0,0,extent,0);
+  const col=b<.52?'41,131,251':'106,93,250';
+  const opacity=.2+.30*Math.sin(b*Math.PI);
+  gradient.addColorStop(0,'rgba('+col+','+opacity+')');gradient.addColorStop(.54,'rgba('+col+','+opacity*.55+')');gradient.addColorStop(1,'rgba('+col+',0)');
+  ctx.fillStyle=gradient;ctx.fill()
  }
 }
 new ResizeObserver(drawWaves).observe($('.hero'));
